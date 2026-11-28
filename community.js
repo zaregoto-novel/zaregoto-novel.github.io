@@ -5,7 +5,20 @@ const status=$("community-status"),form=$("post-form"),send=$("send"),refresh=$(
 const say=(s,err=false)=>{status.textContent=s;status.classList.toggle("community-error",err)};
 form.addEventListener("submit",e=>e.preventDefault());
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
-const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=reject;document.head.append(s)});
+const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");let done=false;const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);if(!ok)s.remove();ok?resolve():reject(new Error("読み込み失敗: "+new URL(url).hostname))};const timer=setTimeout(()=>finish(false),12000);s.onload=()=>finish(true);s.onerror=()=>finish(false);document.head.append(s)});
+async function loadSupabase(){
+ for(const url of ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2"]){
+  try{if(typeof window.supabase?.createClient==="function")return window.supabase;await load(url);if(typeof window.supabase?.createClient==="function")return window.supabase}catch{}
+ }
+ throw new Error("Supabaseライブラリを読み込めません。ブラウザーの通信制限をご確認ください。");
+}
+async function loadTurnstile(){
+ if(!window.turnstile)await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
+ if(typeof window.turnstile?.ready!=="function")throw new Error("Turnstileライブラリが利用できません");
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error("Turnstile認証の準備がタイムアウトしました")),15000);window.turnstile.ready(()=>{clearTimeout(timer);resolve()})});
+}
+function captchaError(code){return "CAPTCHA認証エラー ("+String(code||"不明")+")。"+(String(code)==="110200"?"Cloudflareで zaregoto-novel.github.io が許可されているか確認してください。":"再読み込みしても続く場合はエラー番号をお知らせください。")}
+
 let db,widget,token="",session=null,submitting=false,reading=false,stamp="",open=false;
 const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
 const enabled=()=>{send.disabled=!open||submitting||(!session&&!token)};
@@ -38,8 +51,8 @@ posts.append(a)}
 async function artData(file){
 if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024)throw Error("対応画像はJPEG・PNG・WebP（10MBまで）です。");
 const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>40000000)throw Error("画像が大きすぎます。");let scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);for(const q of [.85,.7,.55,.4]){const d=c.toDataURL("image/jpeg",q);if(d.length<=700000)return d}throw Error("画像をさらに小さくしてください。")}finally{bitmap.close()}}
-try{await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");db=supabase.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;refresh.disabled=false;refresh.onclick=()=>read(true);
-if(!session){await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");await new Promise(resolve=>turnstile.ready(resolve));widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;enabled()},"expired-callback":()=>{token="";enabled()},"error-callback":()=>{token="";enabled()}})}
+try{const sdk=await loadSupabase();db=sdk.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;refresh.disabled=false;refresh.onclick=()=>read(true);
+if(!session){await loadTurnstile();widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;enabled()},"expired-callback":()=>{token="";enabled()},"error-callback":code=>{token="";enabled();say(captchaError(code),true);return true}})}
 enabled();await read(true);
 setInterval(()=>{if(!document.hidden){if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})}},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
@@ -49,5 +62,5 @@ const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").valu
 $("message").value="";if($("subject"))$("subject").value="";if($("art")){$("art").value="";$("preview").hidden=true}
 say(room==="art"?"投稿を受け付けました。管理人の確認後に公開されます。":"投稿を受け付けました。自動判定により確認待ちになる場合があります。");await read(true);
 }catch(e){await checkOpen().catch(()=>{open=false});if(open)say("投稿できませんでした。入力内容・認証・投稿間隔を確認してください。",true)}finally{submitting=false;enabled()}});
-}catch(e){say("交流機能の接続を確認できません。管理人による設定が必要です。",true)}
+}catch(e){say("交流機能の初期化エラー: "+(e instanceof Error?e.message:"不明なエラー"),true);console.error("Community initialization",e)}
 })();
