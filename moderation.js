@@ -4,12 +4,32 @@ const $=id=>document.getElementById(id),cfg=window.COMMUNITY_CONFIG||{},status=$
 form.addEventListener("submit",e=>e.preventDefault());
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
 const say=s=>status.textContent=s;
-const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");let done=false;const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);if(!ok)s.remove();ok?resolve():reject(new Error("読み込み失敗: "+new URL(url).hostname))};const timer=setTimeout(()=>finish(false),12000);s.onload=()=>finish(true);s.onerror=()=>finish(false);s.src=url;document.head.append(s)});
 async function loadSupabase(){if(typeof window.NovelDB?.createClient!=="function")throw Error("サイト内接続プログラムが読み込まれていません");return window.NovelDB}
-async function loadTurnstile(){
- if(!window.turnstile)await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
- if(typeof window.turnstile?.ready!=="function")throw new Error("Turnstileライブラリが利用できません");
- await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error("Turnstile認証の準備がタイムアウトしました")),15000);window.turnstile.ready(()=>{clearTimeout(timer);resolve()})});
+let turnstileLoading;
+function loadTurnstile(){
+ if(turnstileLoading)return turnstileLoading;
+ turnstileLoading=new Promise((resolve,reject)=>{
+  const s=document.createElement("script");
+  let finished=false;
+  const finish=(error)=>{
+   if(finished)return;
+   finished=true;clearTimeout(timer);
+   if(error){s.remove();reject(error)}
+   else resolve();
+  };
+  const timer=setTimeout(()=>finish(new Error("Cloudflare認証の準備がタイムアウトしました")),25000);
+  // Cloudflare invokes this callback after the explicit-render API is ready.
+  // Do not call turnstile.ready() on a dynamically loaded asynchronous script.
+  window.novelTurnstileLoaded=()=>{
+   if(typeof window.turnstile?.render!=="function")finish(new Error("Turnstileの描画機能が利用できません"));
+   else finish(null);
+  };
+  s.onerror=()=>finish(new Error("Cloudflare認証プログラムの通信に失敗しました"));
+  s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=novelTurnstileLoaded";
+  s.async=true;
+  document.head.append(s);
+ });
+ return turnstileLoading;
 }
 function captchaError(code){return "CAPTCHA認証エラー ("+String(code||"不明")+")。"+(String(code)==="110200"?"Cloudflareで zaregoto-novel.github.io が許可されているか確認してください。":"再読み込みしても続く場合はエラー番号をお知らせください。")}
 
