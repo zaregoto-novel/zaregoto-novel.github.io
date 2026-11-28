@@ -1,2 +1,2 @@
-// Set only PUBLIC project URL, publishable key and Turnstile site key. Never put a secret key here.
-window.COMMUNITY_CONFIG = {url:"",key:"",turnstileSiteKey:""};
+// Public configuration only. Never put a database password, secret key or service_role key here.
+window.COMMUNITY_CONFIG = {url:"https://uwmrcmbuyujzckonmgbc.supabase.co",key:"",turnstileSiteKey:"0x4AAAAAAGXUGV3fLVou4nBl"};
