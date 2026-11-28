@@ -1,0 +1,4 @@
+# 交流機能の初期設定（管理者用）
+現時点は未接続。読者の投稿は受け付けない。専用Supabaseプロジェクトを作り、community-schema.sql をSQL Editorで実行する。匿名ログインを有効にし、Cloudflare Turnstileのサイトキーとシークレットを発行し、Supabase AuthのCAPTCHA保護を設定する。Turnstile許可ホストは現在のGitHub Pagesホストと移転先。シークレットはSupabase側のみに保存し、GitHubに書かない。community-config.js には公開可能なURL、publishable key、Turnstile site keyのみを入れる。匿名認証、読み取り、投稿、画像承認、連投制限、非公開処理をテストしてから受付開始のお知らせに変える。匿名利用は実名・メール登録不要だが、裏側で匿名認証IDが生成される。画像は承認前非公開。SQL Editorから確認・承認・非公開にできるが、画像確認専用管理画面は未実装。チャットは24時間分のみ表示され、古いデータは定期削除が必要。無料枠を超えないよう監視する。スパム・大量通信防止は完全ではない。
+## URL移転
+個人アカウントの名称は変更しない。新しい無料Organizationを作り、利用可能な名前を確認する。organization名.github.ioのリポジトリへ現在の全ファイルを移行し、Pagesをmain/rootで公開。旧URLの案内は新サイトの公開確認後に変更する。過去の公開コミットや旧URLから個人名が判明する可能性がある。カウンターの共通キーは維持するが、ブラウザーの管理者モードは新URLで再設定する。
