@@ -5,12 +5,7 @@ form.addEventListener("submit",e=>e.preventDefault());
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
 const say=s=>status.textContent=s;
 const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");let done=false;const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);if(!ok)s.remove();ok?resolve():reject(new Error("読み込み失敗: "+new URL(url).hostname))};const timer=setTimeout(()=>finish(false),12000);s.onload=()=>finish(true);s.onerror=()=>finish(false);document.head.append(s)});
-async function loadSupabase(){
- for(const url of ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2"]){
-  try{if(typeof window.supabase?.createClient==="function")return window.supabase;await load(url);if(typeof window.supabase?.createClient==="function")return window.supabase}catch{}
- }
- throw new Error("Supabaseライブラリを読み込めません。ブラウザーの通信制限をご確認ください。");
-}
+async function loadSupabase(){if(typeof window.NovelDB?.createClient!=="function")throw Error("サイト内接続プログラムが読み込まれていません");return window.NovelDB}
 async function loadTurnstile(){
  if(!window.turnstile)await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
  if(typeof window.turnstile?.ready!=="function")throw new Error("Turnstileライブラリが利用できません");
@@ -49,7 +44,7 @@ async function read(){
  }
 }
 try{
- stage="Supabaseライブラリ";say("Supabaseに接続準備中…");const sdk=await loadSupabase();
+ stage="サイト内接続プログラム";say("Supabaseに接続準備中…");const sdk=await loadSupabase();
  stage="Supabase初期化";db=sdk.createClient(cfg.url,cfg.key,{auth:{storageKey:"novel-moderator-session",persistSession:false,autoRefreshToken:false}});
  stage="Cloudflare認証読み込み";say("CAPTCHA認証を準備中…");await loadTurnstile();
  stage="Cloudflareウィジェット";
@@ -58,9 +53,9 @@ try{
  say("CAPTCHA認証が完了したらログインしてください。");
  form.addEventListener("submit",async e=>{e.preventDefault();if(busy||!token)return;busy=true;setEnabled();try{
  const r=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value,options:{captchaToken:token}});$("password").value="";token="";
- if(r.error||!await check()){await db.auth.signOut({scope:"local"});throw Error("Unauthorized")}
+ if(r.error)throw Error("ログイン失敗 ("+(r.error.code||"unknown")+")");if(!await check()){await db.auth.signOut({scope:"local"});throw Error("管理人権限を確認できません")}
  logged=true;form.hidden=true;tools.hidden=false;say("管理者ログイン成功");await switchState();await read();
- }catch{showLogin();say("認証に失敗しました。管理者アカウントと権限を確認してください。")}finally{busy=false;setEnabled()}});
+ }catch(e){$("password").value="";showLogin();say("認証に失敗しました。"+(e instanceof Error?e.message:"管理者権限を確認してください。"))}finally{busy=false;setEnabled()}});
  $("pause").onclick=()=>setOpen(false);$("resume").onclick=()=>setOpen(true);$("reload").onclick=()=>{switchState();read()};$("room").onchange=()=>{$("pending").checked=$("room").value==="art";read()};$("pending").onchange=read;
  $("logout").onclick=async()=>{logged=false;generation++;posts.replaceChildren();try{await db.auth.signOut({scope:"local"})}finally{showLogin();say("ログアウトしました。")}};
 }catch(e){say("管理画面の初期化エラー［"+stage+"］: "+(e instanceof Error?e.message:"不明なエラー"));console.error("Community initialization",e)}
