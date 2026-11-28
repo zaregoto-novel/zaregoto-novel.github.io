@@ -14,8 +14,7 @@ function plan({now,last,owner,ownerDay}){
 (async function startCounter(){
  const digits=document.getElementById("access-counter-digits");
  const status=document.getElementById("access-counter-status");
- const ownerNote=document.getElementById("access-counter-owner");
- if(!digits||!status||!ownerNote)return;
+ if(!digits||!status)return;
  const ns="zaregoto-novel-1474590211";
  const base="https://abacus.jasoncameron.dev/";
  const key="zaregoto-counter-v1:";
@@ -45,7 +44,7 @@ function plan({now,last,owner,ownerDay}){
      if(!write("owner",hash==="#owner-counter"?"yes":"no"))status.textContent="ブラウザー設定を保存できません";
      history.replaceState(history.state,"",location.pathname+location.search);
    }
-   ownerNote.hidden=read("owner")!=="yes";
+
  }
  async function run(){
    setup();
