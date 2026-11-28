@@ -4,9 +4,22 @@ const $=id=>document.getElementById(id),cfg=window.COMMUNITY_CONFIG||{},status=$
 form.addEventListener("submit",e=>e.preventDefault());
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
 const say=s=>status.textContent=s;
-const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=reject;document.head.append(s)});
+const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");let done=false;const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);if(!ok)s.remove();ok?resolve():reject(new Error("読み込み失敗: "+new URL(url).hostname))};const timer=setTimeout(()=>finish(false),12000);s.onload=()=>finish(true);s.onerror=()=>finish(false);document.head.append(s)});
+async function loadSupabase(){
+ for(const url of ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2"]){
+  try{if(typeof window.supabase?.createClient==="function")return window.supabase;await load(url);if(typeof window.supabase?.createClient==="function")return window.supabase}catch{}
+ }
+ throw new Error("Supabaseライブラリを読み込めません。ブラウザーの通信制限をご確認ください。");
+}
+async function loadTurnstile(){
+ if(!window.turnstile)await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
+ if(typeof window.turnstile?.ready!=="function")throw new Error("Turnstileライブラリが利用できません");
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error("Turnstile認証の準備がタイムアウトしました")),15000);window.turnstile.ready(()=>{clearTimeout(timer);resolve()})});
+}
+function captchaError(code){return "CAPTCHA認証エラー ("+String(code||"不明")+")。"+(String(code)==="110200"?"Cloudflareで zaregoto-novel.github.io が許可されているか確認してください。":"再読み込みしても続く場合はエラー番号をお知らせください。")}
+
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
-let db,token="",widget,logged=false,busy=false,generation=0,switchBusy=false;
+let stage="初期化",db,token="",widget,logged=false,busy=false,generation=0,switchBusy=false;
 const setEnabled=()=>{$("signin").disabled=busy||!token};
 async function check(){const r=await db.rpc("community_is_moderator");return !r.error&&r.data===true}
 function showLogin(){logged=false;generation++;posts.replaceChildren();tools.hidden=true;form.hidden=false;$("email").disabled=false;$("password").disabled=false;token="";if(widget!==undefined)turnstile.reset(widget);setEnabled()}
@@ -36,13 +49,13 @@ async function read(){
  }
 }
 try{
- await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
- db=supabase.createClient(cfg.url,cfg.key,{auth:{storageKey:"novel-moderator-session",persistSession:false,autoRefreshToken:false}});
- await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
- await new Promise(resolve=>turnstile.ready(resolve));
- widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;setEnabled()},"expired-callback":()=>{token="";setEnabled()},"error-callback":()=>{token="";setEnabled()}});
+ stage="Supabaseライブラリ";say("Supabaseに接続準備中…");const sdk=await loadSupabase();
+ stage="Supabase初期化";db=sdk.createClient(cfg.url,cfg.key,{auth:{storageKey:"novel-moderator-session",persistSession:false,autoRefreshToken:false}});
+ stage="Cloudflare認証読み込み";say("CAPTCHA認証を準備中…");await loadTurnstile();
+ stage="Cloudflareウィジェット";
+ widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;setEnabled();say("認証確認済み。管理者アカウントでログインしてください。")},"expired-callback":()=>{token="";setEnabled()},"error-callback":code=>{token="";setEnabled();say(captchaError(code));return true}});
  $("email").disabled=false;$("password").disabled=false;
- say("専用管理者アカウントでログインしてください。");
+ say("CAPTCHA認証が完了したらログインしてください。");
  form.addEventListener("submit",async e=>{e.preventDefault();if(busy||!token)return;busy=true;setEnabled();try{
  const r=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value,options:{captchaToken:token}});$("password").value="";token="";
  if(r.error||!await check()){await db.auth.signOut({scope:"local"});throw Error("Unauthorized")}
@@ -50,5 +63,5 @@ try{
  }catch{showLogin();say("認証に失敗しました。管理者アカウントと権限を確認してください。")}finally{busy=false;setEnabled()}});
  $("pause").onclick=()=>setOpen(false);$("resume").onclick=()=>setOpen(true);$("reload").onclick=()=>{switchState();read()};$("room").onchange=()=>{$("pending").checked=$("room").value==="art";read()};$("pending").onchange=read;
  $("logout").onclick=async()=>{logged=false;generation++;posts.replaceChildren();try{await db.auth.signOut({scope:"local"})}finally{showLogin();say("ログアウトしました。")}};
-}catch{say("管理画面に接続できません。")}
+}catch(e){say("管理画面の初期化エラー［"+stage+"］: "+(e instanceof Error?e.message:"不明なエラー"));console.error("Community initialization",e)}
 })();
