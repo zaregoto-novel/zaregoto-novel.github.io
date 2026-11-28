@@ -5,7 +5,7 @@ const status=$("community-status"),form=$("post-form"),send=$("send"),refresh=$(
 const say=(s,err=false)=>{status.textContent=s;status.classList.toggle("community-error",err)};
 form.addEventListener("submit",e=>e.preventDefault());
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
-const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");let done=false;const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);if(!ok)s.remove();ok?resolve():reject(new Error("読み込み失敗: "+new URL(url).hostname))};const timer=setTimeout(()=>finish(false),12000);s.onload=()=>finish(true);s.onerror=()=>finish(false);document.head.append(s)});
+const load=url=>new Promise((resolve,reject)=>{const s=document.createElement("script");let done=false;const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);if(!ok)s.remove();ok?resolve():reject(new Error("読み込み失敗: "+new URL(url).hostname))};const timer=setTimeout(()=>finish(false),12000);s.onload=()=>finish(true);s.onerror=()=>finish(false);s.src=url;document.head.append(s)});
 async function loadSupabase(){if(typeof window.NovelDB?.createClient!=="function")throw Error("サイト内接続プログラムが読み込まれていません");return window.NovelDB}
 async function loadTurnstile(){
  if(!window.turnstile)await load("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit");
