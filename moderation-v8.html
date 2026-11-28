@@ -1,0 +1,125 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>交流管理室｜世界の果てに、戯言を。</title><link rel="stylesheet" href="retro.css"><style>body{margin:0;line-height:1.7}main{max-width:760px}.community-form select{font:inherit;padding:5px}.mod-actions{display:flex;gap:8px;flex-wrap:wrap}.mod-actions button:last-child{color:#a8321c}</style></head><body><header><a href="index.html">TOPへ戻る</a></header><main><h1>管理人専用・交流管理室</h1><p style="font-size:12px">接続プログラム Ver.8（2026-11-29）</p><p id="status" role="status" class="community-notice">Ver.8：認証の準備中です。</p><p id="login-error" role="alert" hidden style="border:2px solid #a8321c;color:#a8321c;padding:12px;background:#fffef4;white-space:pre-wrap"></p><section class="retro-panel"><form id="login" class="community-form"><label>管理者メールアドレス<input id="email" type="email" autocomplete="username" required disabled></label><label>パスワード<input id="password" type="password" autocomplete="current-password" required disabled></label><div id="captcha"></div><button id="signin" disabled>ログイン</button></form><div id="tools" hidden><p>管理者認証済み</p><button id="logout">ログアウト</button><div class="community-notice" style="margin:14px 0"><h2 style="font-size:18px;margin:0 0 8px">緊急停止スイッチ（全交流ページ）</h2><p id="switch-state" role="status">確認中</p><div class="mod-actions"><button type="button" id="pause" disabled style="background:#a8321c;color:white;font-weight:bold">全掲示板・チャットを停止</button><button type="button" id="resume" disabled>投稿・閲覧を再開</button></div><p>停止中は新規投稿と投稿一覧の取得をサーバー側で拒否・停止します。小説・TOPは閲覧できます。</p></div><p><label>掲示板 <select id="room"><option value="art">ファンアート</option><option value="review">感想</option><option value="talk">雑談</option><option value="chat">チャット</option></select></label> <label><input id="pending" type="checkbox" checked> 承認待ち・自動隔離のみ</label> <button id="reload">再読み込み</button></p><div id="posts"></div></div></section><p>公開承認前に画像・文章を確認してください。削除した投稿は復元できません。</p></main><script>
+// Public configuration only. Never put a database password, secret key or service_role key here.
+window.COMMUNITY_CONFIG = {url:"https://uwmrcmbuyujzckonmgbc.supabase.co",key:"sb_publishable_bxQsz7jVbNBNJ3daosSLAg_un3XWfMM",turnstileSiteKey:"0x4AAAAAAGXUGV3fLVou4nBl"};
+
+</script><script>
+"use strict";
+// Small REST client for this site's fixed RPC/auth operations. No external SDK.
+window.NovelDB=Object.freeze({createClient(url,key,options={}){
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error("公開接続設定が不正です");
+ const persist=options.auth?.persistSession!==false;
+ const storageKey="novel-community-session-v1:"+url;
+ let current=null,refreshing=null;
+ function valid(s){return !!(s&&typeof s.access_token==="string"&&typeof s.refresh_token==="string"&&Number.isFinite(s.expires_at))}
+ function getStored(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"null");return valid(s)?s:null}catch{return null}}
+ if(persist)current=getStored();
+ function save(s){current=valid(s)?s:null;if(persist)try{if(current)localStorage.setItem(storageKey,JSON.stringify(current));else localStorage.removeItem(storageKey)}catch{}}
+ async function request(path,body,bearer,method="POST"){
+  try{
+   const headers={apikey:key,"Content-Type":"application/json"};
+   if(bearer)headers.Authorization="Bearer "+bearer;
+   const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(15000)});
+   const raw=await r.text();let data=null;try{data=raw?JSON.parse(raw):null}catch{}
+   if(!r.ok)return {data:null,error:{message:"HTTP "+r.status,code:typeof data?.code==="string"?data.code:typeof data?.error_code==="string"?data.error_code:"http_error",status:r.status}};
+   return {data,error:null};
+  }catch{return {data:null,error:{message:"Supabaseへの通信に失敗しました",code:"network_error"}}}
+ }
+ function sessionFrom(data){if(!data||typeof data.access_token!=="string"||typeof data.refresh_token!=="string")return null;const s={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Number(data.expires_at)||Math.floor(Date.now()/1000)+Number(data.expires_in||3600)};return valid(s)?s:null}
+ async function authRequest(path,body){const r=await request(path,body);if(r.error)return {data:{session:null},error:r.error};const s=sessionFrom(r.data);if(!s)return {data:{session:null},error:{code:"missing_session",message:"認証セッションがありません"}};save(s);return {data:{session:s},error:null}}
+ async function ensure(){
+  if(refreshing)return refreshing;
+  async function work(){
+   if(persist){const latest=getStored();if(latest)current=latest}
+   if(!current||current.expires_at>Math.floor(Date.now()/1000)+60)return {data:{session:current},error:null};
+   const r=await request("/auth/v1/token?grant_type=refresh_token",{refresh_token:current.refresh_token});
+   if(r.error){if(r.error.status===400||r.error.status===401||r.error.status===403)save(null);return {data:{session:null},error:r.error}}
+   const s=sessionFrom(r.data);save(s);return {data:{session:s},error:s?null:{code:"missing_session",message:"再認証してください"}};
+  }
+  refreshing=(persist&&navigator.locks?.request?navigator.locks.request(storageKey,work):work()).finally(()=>{refreshing=null});return refreshing;
+ }
+ const allowed=new Set(["community_status","community_list","community_post","community_is_moderator","community_set_enabled","community_moderation_list","community_moderate"]);
+ return {
+  auth:{
+   getSession:ensure,
+   signInAnonymously({options}={}){if(!persist||!options?.captchaToken)return Promise.resolve({data:{session:null},error:{code:"captcha_required"}});return authRequest("/auth/v1/signup",{data:{},gotrue_meta_security:{captcha_token:options.captchaToken}})},
+   signInWithPassword({email,password,options}){if(persist||!options?.captchaToken)return Promise.resolve({data:{session:null},error:{code:"captcha_required"}});return authRequest("/auth/v1/token?grant_type=password",{email,password,gotrue_meta_security:{captcha_token:options.captchaToken}})},
+   async signOut(){const token=current?.access_token;save(null);if(token)return request("/auth/v1/logout?scope=local",undefined,token);return {error:null}}
+  },
+  async rpc(name,args={}){if(!allowed.has(name))return {data:null,error:{code:"unknown_rpc"}};const s=await ensure();if(s.error)return {data:null,error:s.error};return request("/rest/v1/rpc/"+name,args,s.data.session?.access_token)}
+ };
+}});
+
+</script><script>
+window.novelCaptchaReady=new Promise((resolve,reject)=>{let finished=false;const finish=(err)=>{if(finished)return;finished=true;clearTimeout(timer);err?reject(err):resolve()};const timer=setTimeout(()=>finish(new Error("Cloudflare認証の準備がタイムアウトしました")),25000);window.novelTurnstileLoaded=()=>finish(null);window.novelTurnstileFailed=()=>finish(new Error("Cloudflare認証の通信に失敗しました"));});
+</script><script>
+"use strict";
+(async()=>{
+const $=id=>document.getElementById(id),cfg=window.COMMUNITY_CONFIG||{},status=$("status"),form=$("login"),tools=$("tools"),posts=$("posts");
+form.addEventListener("submit",e=>e.preventDefault());
+if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
+const say=s=>status.textContent=s;
+async function loadSupabase(){if(typeof window.NovelDB?.createClient!=="function")throw Error("サイト内接続プログラムが読み込まれていません");return window.NovelDB}
+async function loadTurnstile(){await window.novelCaptchaReady;if(typeof window.turnstile?.render!=="function")throw Error("Cloudflare認証の描画機能が利用できません");}
+function captchaError(code){return "CAPTCHA認証エラー ("+String(code||"不明")+")。"+(String(code)==="110200"?"Cloudflareで zaregoto-novel.github.io が許可されているか確認してください。":"再読み込みしても続く場合はエラー番号をお知らせください。")}
+
+const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+let stage="初期化",db,widget,logged=false,busy=false,generation=0,switchBusy=false,pendingCaptcha=null;
+const setEnabled=()=>{$("signin").disabled=busy||widget===undefined};
+function finishCaptcha(err,token){const p=pendingCaptcha;if(!p)return;pendingCaptcha=null;clearTimeout(p.timer);err?p.reject(err):p.resolve(token)}
+function freshCaptcha(){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>finishCaptcha(Error("認証がタイムアウトしました。再度ログインしてください。")),90000);pendingCaptcha={resolve,reject,timer};try{turnstile.reset(widget);turnstile.execute(widget)}catch(e){finishCaptcha(e)}})}
+async function check(){const r=await db.rpc("community_is_moderator");if(r.error)throw Error("管理者権限の確認通信に失敗 ("+(r.error.code||"unknown")+", "+r.error.message+")");return r.data===true}
+function showLogin(){logged=false;generation++;posts.replaceChildren();tools.hidden=true;form.hidden=false;$("email").disabled=false;$("password").disabled=false;if(widget!==undefined)turnstile.reset(widget);setEnabled()}
+async function switchState(){
+const r=await db.rpc("community_status");if(r.error||!logged){$("switch-state").textContent="状態を確認できません";$("pause").disabled=true;$("resume").disabled=true;return}
+$("switch-state").textContent=r.data===true?"現在：交流機能は公開中":"現在：交流機能は停止中";$("pause").disabled=switchBusy||r.data!==true;$("resume").disabled=switchBusy||r.data===true;
+}
+async function setOpen(value){
+if(!logged||switchBusy)return;if(value&&!confirm("全交流機能を公開・再開しますか？"))return;
+switchBusy=true;$("pause").disabled=true;$("resume").disabled=true;
+try{const r=await db.rpc("community_set_enabled",{p_enabled:value});if(r.error||r.data!==value)throw Error("Failed");say(value?"交流機能を再開しました。":"全交流機能を停止しました。")}catch{say("変更できませんでした。Supabaseで状態を確認してください。")}finally{switchBusy=false;await switchState()}
+}
+async function read(){
+ if(!logged)return;const g=++generation;
+ const r=await db.rpc("community_moderation_list",{p_room:$("room").value,p_pending:$("pending").checked});
+ if(g!==generation||!logged)return;
+ if(r.error){say("一覧の取得に失敗しました。管理権限を確認してください。");return}
+ posts.replaceChildren();
+ if(!r.data?.length){posts.append(el("p","該当する投稿はありません。"));return}
+ for(const p of r.data){const a=el("article");a.className="community-post";
+ a.append(el("strong","#"+p.id+" "+(p.subject||p.nickname)),el("p",p.nickname+" ／ "+new Date(p.created_at).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})+" ／ "+(p.hidden?(p.moderation_reason?"自動隔離":"非公開"):p.approved?"公開済み":"承認待ち")),el("p",p.body));if(p.moderation_reason)a.append(el("p","自動判定理由： "+p.moderation_reason));
+ if(typeof p.image_data==="string"&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/=]+$/.test(p.image_data)){const im=el("img");im.src=p.image_data;im.alt=p.subject||"確認用画像";im.loading="lazy";a.append(im)}
+ const buttons=el("div");buttons.className="mod-actions";
+ for(const [action,label] of [["approve","公開承認"],["hide","非公開"],["delete","完全削除"]]){
+ const b=el("button",label);b.type="button";b.onclick=async()=>{if(!logged||busy)return;if(action==="delete"&&!confirm("投稿 #"+p.id+" を完全に削除しますか？"))return;busy=true;b.disabled=true;try{const res=await db.rpc("community_moderate",{p_id:p.id,p_action:action});if(res.error)throw res.error;say("処理しました。");await read()}catch{say("処理できませんでした。")}finally{busy=false;b.disabled=false}};buttons.append(b)
+ }a.append(buttons);posts.append(a)
+ }
+}
+try{
+ stage="サイト内接続プログラム";say("Supabaseに接続準備中…");const sdk=await loadSupabase();
+ stage="Supabase初期化";db=sdk.createClient(cfg.url,cfg.key,{auth:{storageKey:"novel-moderator-session",persistSession:false,autoRefreshToken:false}});
+ stage="Cloudflare認証読み込み";say("CAPTCHA認証を準備中…");await loadTurnstile();
+ stage="Cloudflareウィジェット";
+ widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,execution:"execute",appearance:"execute",callback:t=>{if(typeof t!=="string"||!t.trim()){finishCaptcha(Error("認証結果が空です"));return}finishCaptcha(null,t)},"expired-callback":()=>finishCaptcha(Error("認証の有効期限が切れました")),"timeout-callback":()=>finishCaptcha(Error("認証がタイムアウトしました")),"error-callback":code=>{finishCaptcha(Error(captchaError(code)));return true}});
+ $("email").disabled=false;$("password").disabled=false;setEnabled();
+ say("メールアドレスとパスワードを入力し、ログインを押してください。押した直後にCAPTCHA認証を実行します。");
+ form.addEventListener("submit",async e=>{
+ e.preventDefault();if(busy||widget===undefined||!form.reportValidity())return;
+ busy=true;setEnabled();$("login-error").hidden=true;$("login-error").textContent="";
+ try{
+ const email=$("email").value.trim(),password=$("password").value;
+ say("新しいCAPTCHA認証を実行中…");
+ const token=await freshCaptcha();
+ say("認証結果をSupabaseで検証中…");
+ const r=await db.auth.signInWithPassword({email,password,options:{captchaToken:token}});
+ $("password").value="";
+ if(r.error)throw Error("Supabaseログイン失敗 ("+(r.error.code||"unknown")+", "+r.error.message+")");
+ try{if(!await check())throw Error("ログイン自体は成功しましたが、このアカウントに管理人権限がありません。")}catch(e){await db.auth.signOut({scope:"local"});throw e}
+ logged=true;form.hidden=true;tools.hidden=false;say("管理者ログイン成功");await switchState();await read();
+ }catch(e){$("password").value="";$("login-error").textContent="ログイン結果："+(e instanceof Error?e.message:"不明なエラー");$("login-error").hidden=false;showLogin();say("ログインできませんでした。赤い欄のエラーをご確認ください。")}finally{busy=false;setEnabled()}
+ });
+ $("pause").onclick=()=>setOpen(false);$("resume").onclick=()=>setOpen(true);$("reload").onclick=()=>{switchState();read()};$("room").onchange=()=>{$("pending").checked=$("room").value==="art";read()};$("pending").onchange=read;
+ $("logout").onclick=async()=>{logged=false;generation++;posts.replaceChildren();try{await db.auth.signOut({scope:"local"})}finally{showLogin();say("ログアウトしました。")}};
+}catch(e){say("管理画面の初期化エラー［"+stage+"］: "+(e instanceof Error?e.message:"不明なエラー"));console.error("Community initialization",e)}
+})();
+
+</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=novelTurnstileLoaded" defer onerror="window.novelTurnstileFailed()"></script></body></html>
