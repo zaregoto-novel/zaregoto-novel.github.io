@@ -64,6 +64,22 @@ if(room==="art"&&typeof item.image_data==="string"&&/^data:image\/jpeg;base64,[A
 posts.append(a)}
 }catch(e){say("投稿一覧を取得できません。時間をおいて再読み込みしてください。",true)}finally{reading=false}
 }
+async function screenArt(data){
+ const img=new Image();img.src=data;await img.decode();
+ const canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("画像判定を開始できません");
+ ctx.drawImage(img,0,0);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+ return await new Promise((resolve,reject)=>{
+  const worker=new Worker("art-safety-worker.js?v=20261129-1",{type:"module"});
+  let done=false;
+  const finish=(error,result)=>{if(done)return;done=true;clearTimeout(timer);worker.terminate();error?reject(error):resolve(result)};
+  const timer=setTimeout(()=>finish(Error("画像判定が時間切れになりました。画像は送信していません。")),90000);
+  worker.onmessage=e=>{if(e.data?.ok!==true||typeof e.data.blocked!=="boolean")finish(Error("画像判定に失敗しました。画像は送信していません。"));else finish(null,e.data.blocked)};
+  worker.onerror=()=>finish(Error("画像判定を読み込めませんでした。画像は送信していません。"));
+  worker.onmessageerror=()=>finish(Error("画像判定に失敗しました。画像は送信していません。"));
+  try{worker.postMessage(pixels)}catch(e){finish(Error("画像判定を開始できません。画像は送信していません。"))}
+ });
+}
 async function artData(file){
 if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024)throw Error("対応画像はJPEG・PNG・WebP（10MBまで）です。");
 const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>40000000)throw Error("画像が大きすぎます。");let scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);for(const q of [.85,.7,.55,.4]){const d=c.toDataURL("image/jpeg",q);if(d.length<=700000)return d}throw Error("画像をさらに小さくしてください。")}finally{bitmap.close()}}
@@ -73,10 +89,10 @@ enabled();await read(true);
 setInterval(()=>{if(!document.hidden){if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})}},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
 form.addEventListener("submit",async e=>{e.preventDefault();if(!open||submitting||!form.reportValidity())return;submitting=true;enabled();
-try{const image=room==="art"?await artData($("art").files[0]):null;await verify();
-const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").value.trim()||"名無し",p_subject:$("subject")?.value.trim()||"",p_body:$("message").value.trim(),p_image:image});if(r.error)throw r.error;
+try{let image=null;let body=$("message").value.trim();if(room==="art"){const method=$("art-method")?.value;if(!["手描き・デジタル制作","AI生成・AI補助"].includes(method))throw Error("制作方法を選択してください。");body="【制作方法："+method+"】\n"+body;if(body.length>2000)throw Error("コメントが長すぎます。");image=await artData($("art").files[0]);say("画像の安全性を確認しています。");if(await screenArt(image))throw Error("全年齢向けの投稿基準に適合しない可能性があるため、画像の送信を中止しました。");}await verify();
+const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").value.trim()||"名無し",p_subject:$("subject")?.value.trim()||"",p_body:body,p_image:image});if(r.error)throw r.error;
 $("message").value="";if($("subject"))$("subject").value="";if($("art")){$("art").value="";$("preview").hidden=true}
 say(room==="art"?"投稿を受け付けました。管理人の確認後に公開されます。":"投稿を受け付けました。自動判定により確認待ちになる場合があります。");await read(true);
-}catch(e){await checkOpen().catch(()=>{open=false});if(open)say("投稿できませんでした。入力内容・認証・投稿間隔を確認してください。",true)}finally{submitting=false;enabled()}});
+}catch(e){await checkOpen().catch(()=>{open=false});if(open)say(room==="art"&&e instanceof Error?e.message:"投稿できませんでした。入力内容・認証・投稿間隔を確認してください。",true)}finally{submitting=false;enabled()}});
 }catch(e){say("交流機能の初期化エラー: "+(e instanceof Error?e.message:"不明なエラー"),true);console.error("Community initialization",e)}
 })();
