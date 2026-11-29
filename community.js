@@ -56,9 +56,9 @@ return open;
 async function read(force=false){
 if(reading)return;reading=true;
 try{if(!await checkOpen())return;const r=await db.rpc("community_list",{p_room:room});if(r.error)throw r.error;
-const data=r.data||[];if(room==="chat"){chatData=data;if(chatAI){chatAI.setPosts(data);return}}
+const data=r.data||[];if(room==="chat"){chatData=data;if(chatAI){chatAI.setPosts(data);return}data.sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)||Number(a.id)-Number(b.id))}
 const next=JSON.stringify(data.map(x=>[x.id,x.nickname]));
-if(next===stamp&&!force)return;stamp=next;posts.replaceChildren();
+if(next===stamp&&!force)return;const scroll=posts.scrollTop,follow=!stamp||posts.scrollHeight-posts.clientHeight-scroll<36;stamp=next;posts.replaceChildren();
 if(!data.length)posts.append(el("p","まだ投稿はありません。"));
 for(const item of data){const a=el("article");a.className="community-post"+(item.nickname===OWNER_NAME?" owner-human-post":"");
 const date=new Date(item.created_at);
@@ -74,6 +74,7 @@ if(room==="chat"){
 }
 if(room==="art"&&typeof item.image_data==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(item.image_data)){const im=el("img");im.src=item.image_data;im.loading="lazy";im.alt=item.subject||"ファンアート";a.append(im)}
 posts.append(a)}
+if(room==="chat")posts.scrollTop=follow?posts.scrollHeight:scroll;
 }catch(e){say("投稿一覧を取得できません。時間をおいて再読み込みしてください。",true)}finally{reading=false}
 }
 async function screenArt(data){

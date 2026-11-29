@@ -18,9 +18,10 @@ function renderUnifiedChat(container,publicPosts,systemEvents,privateReplies,sho
  for(const p of publicPosts){if(typeof p.body==="string")items.push({kind:"human",id:String(p.id),at:Date.parse(p.created_at)||0,name:String(p.nickname||"名無し"),body:p.body})}
  for(const e of systemEvents){if(typeof e.nickname==="string"&&["join","leave"].includes(e.kind)){const at=Date.parse(e.created_at)||0;items.push({kind:"system",id:String(e.id),at,body:e.nickname+" さんが"+(e.kind==="join"?"入室しました。":"退室しました。")});if(showAI)items.push({kind:"greeting",id:String(e.id),at:at+1,name:"鮫島辰三（AI）",body:e.nickname+(e.kind==="join"?"さん、いらっしゃい。":"さん、また来てな。")})}}
  for(const a of privateReplies){if(showAI&&visible.has(String(a.postId)))items.push({kind:"ai",id:String(a.postId),at:a.at,name:"鮫島辰三（AI）",body:a.body})}
- items.sort((a,b)=>b.at-a.at||(a.kind===b.kind?Number(b.id)-Number(a.id):({ai:3,greeting:2,human:1,system:0}[b.kind]-{ai:3,greeting:2,human:1,system:0}[a.kind])));
+ items.sort((a,b)=>a.at-b.at||(a.kind===b.kind?Number(a.id)-Number(b.id):({ai:3,greeting:2,human:1,system:0}[a.kind]-{ai:3,greeting:2,human:1,system:0}[b.kind])));
  const sig=JSON.stringify(items);
  if(container.dataset.chatSignature===sig)return;
+ const scroll=container.scrollTop;const follow=!container.dataset.chatSignature||container.scrollHeight-container.clientHeight-scroll<36;
  container.dataset.chatSignature=sig;container.replaceChildren();
  const el=(tag,cls,txt)=>{const e=document.createElement(tag);e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  if(!items.length){container.append(el("p","","まだ発言はありません。"));return}
@@ -31,6 +32,7 @@ function renderUnifiedChat(container,publicPosts,systemEvents,privateReplies,sho
   if(item.at)a.append(el("span","chat-time","("+new Date(item.at).toLocaleTimeString("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit"})+")"));
   container.append(a);
  }
+ container.scrollTop=follow?container.scrollHeight:scroll;
 }
 
 window.NovelChatAI=Object.freeze({create({db,verify,isOpen,ownerMode=false}){
