@@ -200,3 +200,12 @@ html[data-site-design="otaku"] .retro-menu .yukari-extra-placement.yukari-mini{m
 html[data-site-design="otaku"] .yukari-extra-placement.yukari-mini .yukari-name{font-size:10px}
 html[data-site-design="otaku"] .yukari-extra-placement.yukari-mini p{font-size:11px}
 @media(max-width:580px){html[data-site-design="otaku"] .yukari-extra-placement.yukari-compact .yukari-extra-art{width:88px;height:104px}html[data-site-design="otaku"] .yukari-extra-placement.yukari-ribbon .yukari-extra-art{width:70px;height:70px}}
+
+/* Additional nine portrait atlas; equal 3 x 3 cells; transparent backgrounds. */
+html[data-site-design="otaku"] .yukari-guide .yukari-new-art{display:block;flex:none;width:clamp(96px,13vw,148px);aspect-ratio:10/11;background:url("yukari-new-poses.webp?v=1") no-repeat;background-size:300% 300%;filter:drop-shadow(0 0 5px #d64aa666)}
+html[data-site-design="otaku"] .yukari-guide .yukari-new-art[hidden]{display:none!important}
+html[data-site-design="otaku"] .yukari-guide.yukari-new-ready{gap:12px}
+html[data-site-design="otaku"] .yukari-ribbon .yukari-new-art{width:88px}
+html[data-site-design="otaku"] .retro-menu .yukari-new-art{width:min(100%,110px)}
+html[data-site-design="otaku"] .yukari-new-cluster .yukari-guide{border-color:var(--electric)}
+@media(max-width:580px){html[data-site-design="otaku"] .yukari-guide .yukari-new-art{width:86px}html[data-site-design="otaku"] .yukari-ribbon .yukari-new-art{width:70px}}

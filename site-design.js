@@ -23,20 +23,27 @@ let light=get("zaregoto-otaku-light")==="1";
 function apply(){root.dataset.siteDesign=mode;root.dataset.otakuLight=light?"1":"0"}
 apply();
 
+const newPoseNames=["眼鏡で調べ物","虫眼鏡で探索","カメラで撮影","手紙を手に","懐中時計","紅茶でひと休み","驚き顔","拍手でお祝い","お辞儀"];
+const newPoseFallback=[3,1,4,7,7,3,5,9,8];
+let newAtlasPromise;
+function getNewAtlas(){if(!newAtlasPromise)newAtlasPromise=new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src="yukari-new-poses.webp?v=1"});return newAtlasPromise}
 function yukariCard(pose,title,line,link,label){
+ const isNew=pose>=10&&pose<=18,basePose=isNew?newPoseFallback[pose-10]:pose;
  const card=document.createElement("aside");card.className="yukari-guide";card.dataset.pose=String(pose);
- const portrait=document.createElement("span");portrait.className="yukari-pose";portrait.setAttribute("role","img");portrait.setAttribute("aria-label","時ノ宮ゆかり："+["笑顔でお出迎え","指さし","ウインクとピース","読書中","両手を広げて紹介","照れ顔","おしゃべり","ノートに記入","笑顔で手を振る","元気に応援"][pose]);portrait.style.backgroundPosition=((pose===9?2:pose)%3)*50+"% "+Math.floor((pose===9?2:pose)/3)*50+"%";
+ const portrait=document.createElement("span");portrait.className="yukari-pose";portrait.setAttribute("role","img");portrait.setAttribute("aria-label","時ノ宮ゆかり："+(isNew?newPoseNames[pose-10]:["笑顔でお出迎え","指さし","ウインクとピース","読書中","両手を広げて紹介","照れ顔","おしゃべり","ノートに記入","笑顔で手を振る","元気に応援"][pose]));portrait.style.backgroundPosition=((basePose===9?2:basePose)%3)*50+"% "+Math.floor((basePose===9?2:basePose)/3)*50+"%";
  // Keep the existing high-resolution sprite visible until the additional art loads.
  const artNames=["welcome","point","peace","read","present","peace","invite","read","bye"];
- const artName=artNames[pose]||"cheer";
+ const artName=artNames[basePose]||"cheer";
  const img=document.createElement("img");img.className="yukari-extra-art";img.alt=portrait.getAttribute("aria-label");img.loading="lazy";img.decoding="async";img.hidden=true;
- img.addEventListener("load",()=>{portrait.hidden=true;img.hidden=false;card.classList.add("yukari-art-ready")},{once:true});
- img.addEventListener("error",()=>{img.remove();portrait.hidden=false},{once:true});
+ img.addEventListener("load",()=>{if(!card.classList.contains("yukari-new-ready")){portrait.hidden=true;img.hidden=false;card.classList.add("yukari-art-ready")}},{once:true});
+ img.addEventListener("error",()=>{img.remove();if(!card.classList.contains("yukari-new-ready"))portrait.hidden=false},{once:true});
  img.src="yukari-"+artName+".webp?v=1";
  const words=document.createElement("div");const name=document.createElement("small");name.className="yukari-name";name.textContent="★ 時ノ宮ゆかり ★";
  const head=document.createElement("strong");head.textContent=title;const text=document.createElement("p");text.textContent=line;words.append(name,head,text);
  if(link){const a=document.createElement("a");a.href=link;a.textContent=label||"こちらへ →";words.append(a)}
- card.append(portrait,img,words);return card
+ card.append(portrait,img,words);
+ if(isNew){const atlas=document.createElement("span");atlas.className="yukari-new-art";atlas.hidden=true;atlas.setAttribute("role","img");atlas.setAttribute("aria-label","時ノ宮ゆかり："+newPoseNames[pose-10]);atlas.style.backgroundPosition=((pose-10)%3)*50+"% "+Math.floor((pose-10)/3)*50+"%";card.insertBefore(atlas,words);getNewAtlas().then(ok=>{if(ok){card.classList.add("yukari-new-ready");portrait.hidden=true;img.hidden=true;atlas.hidden=false}})}
+ return card
 }
 // Extra in-flow character appearances; never cover reading, forms or navigation.
 function extraYukari(pose,title,line,link,label,style="compact"){
@@ -84,6 +91,15 @@ function mountYukari(){
   if(menu){const items=Array.from(menu.querySelectorAll(":scope > a"));const a=items.find(n=>n.getAttribute("href")?.includes("fanart.html"));if(a)a.after(extraYukari(2,"交流はこちら☆","気軽に遊びにきてね！",null,null,"mini"));const m=items.find(n=>n.getAttribute("href")?.includes("members.html"));if(m)m.after(extraYukari(9,"工事中だよっ","完成を楽しみに待っててね♪",null,null,"mini"))}
 
   if(menu)menu.append(make(9,"ゆかりのおすすめ！","読者アンケートにも参加してね。みんなの一票が嬉しいな♪","survey-design.html?design=otaku","アンケート →"));
+  // Nine new portraits: more in-flow positions, with the old artwork retained as fallback.
+  const newCards=document.createElement("div");newCards.className="yukari-guide-cluster yukari-new-cluster";
+  newCards.append(extraYukari(11,"懐かしいサイトを探検！","昔の個人サイトもたくさん集めたよ。","links.html?design=otaku","リンク集 →"),extraYukari(14,"更新時間をチェック♪","鮫島さんの制作日記や更新履歴を見てね。","history.html?design=otaku","更新履歴 →"),extraYukari(12,"思い出を一枚に！","イラストやファンアートの展示室もあるよ。","fanart.html?design=otaku","展示室 →"),extraYukari(13,"お便り待ってるね","足跡や感想を残してくれると嬉しいな。","guestbook.html?design=otaku","足跡帳 →"));
+  mini.after(newCards);
+  if(menu){menu.append(extraYukari(15,"ちょっとひと休み","紅茶でも飲んで、のんびりしてね。",null,null,"mini"));menu.append(extraYukari(10,"作品紹介もどうぞ","世界観や制作についてまとめているよ。","about.html?design=otaku","作品紹介 →","mini"))}
+  latest.append(extraYukari(16,"えっ、もう読み終わったの！？","次のお話も楽しみに待っていてね♪",null,null,"ribbon"));
+  const chapters=Array.from(contents.querySelectorAll("a.chapter"));
+  [[7,10,"物語をじっくり考察！","登場人物の言葉にも注目してね。"],[22,16,"びっくりする展開も！？","ネタバレには気をつけてね。"],[37,15,"読書の合間に休憩♪","焦らず、好きなペースで読んでね。"],[52,17,"ここまで読んでくれたの？","ありがとう！ もう少しだよっ。"]].forEach(([n,p,t,l])=>{if(chapters[n])chapters[n].after(extraYukari(p,t,l,null,null,"ribbon"))});
+  contents.append(extraYukari(18,"ご来訪ありがとうございます","感想も聞かせてもらえたら嬉しいです。","bbs.html?design=otaku","感想掲示板 →","ribbon"));
  }else{
   const file=location.pathname.split("/").pop()||"index.html";
   const page=file.replace(/^owner-/,"");
@@ -105,7 +121,11 @@ function mountYukari(){
   const title=document.querySelector("main h1");if(title){const guide=make(...(data||[0,"ようこそ！","ごゆっくり楽しんでいってね♪"]));const gallery=["fanart.html","bbs.html","guestbook.html","talk.html"].includes(page)?document.querySelector("#posts"):null;if(gallery)gallery.after(guide);else title.after(guide)}
   if(page==="survey-design.html"||page==="survey-character.html"){const form=document.querySelector("#poll-form");if(form)form.after(make(9,"ご協力ありがとうっ！","投票は今後のサイトづくりの参考にするね。"))}
   const main=document.querySelector("main"),reader=main?.querySelector(".reader");
+  const newGuide={"links.html":[11,"懐かしのネット巡回♪","リンク先にも遊びに行ってみてね。"],"history.html":[14,"更新の記録だよ","新しくなったところをチェック！"],"diary.html":[15,"紅茶を飲みながら","鮫島さんの日記を読んでみよう。"],"fanart.html":[12,"素敵な作品を記念に","投稿作品の展示を楽しんでね。"],"guestbook.html":[13,"お便りをありがとう！","訪問の記念に足跡を残してね。"],"bbs.html":[13,"感想をお待ちしています","気軽にひとこと書いてね。"],"talk.html":[15,"雑談しよっ♪","ゆっくりお話ししていってね。"],"chat.html":[15,"ひと休みしながらおしゃべり","みんなで楽しく交流しようね。"],"survey-design.html":[17,"投票ありがとう！","あなたの一票が励みになるよ。"],"survey-character.html":[16,"どんなキャラが来るのかな！？","みんなのリクエストが楽しみ！"],"profile.html":[18,"管理人さんのご紹介","これからもよろしくお願いします。"],"about.html":[10,"作品について","この小説の世界を紹介するね。"]}[page];
+  if(main&&newGuide)main.append(extraYukari(...newGuide,null,null,"ribbon"));
   if(reader){
+   reader.before(extraYukari(10,"今日はどんなお話かな？","じっくり物語を楽しんでね。",null,null,"ribbon"));
+   reader.after(extraYukari(17,"最後まで読んでくれてありがとう！","よかったら感想も残してね♪",null,null,"ribbon"));
    reader.before(extraYukari(3,"読書の時間だよ♪","物語の世界へ、いってらっしゃい！",null,null,"ribbon"));
    reader.after(extraYukari(2,"おつかれさまっ！","今回のお話はどうだった？ 感想も聞かせてね。","bbs.html?design=otaku","感想掲示板 →"));
   }else if(main){
