@@ -102,7 +102,7 @@ function mountYukari(){
    "survey-character.html":[6,"推しキャラを教えてね！","どんな立ち位置で活躍してほしいか、ぜひ聞かせて♪"]
   };
   const data=guides[page]||(/^episode\d+\.html$|^prologue\.html$/.test(page)?[3,"それじゃあ、物語の世界へ。","ゆっくり読んでいってね。文字の大きさも変えられるよ。"]:null);
-  const title=document.querySelector("main h1");if(title){const guide=make(...(data||[0,"ようこそ！","ごゆっくり楽しんでいってね♪"]));const gallery=page==="fanart.html"?document.querySelector("#posts"):null;if(gallery)gallery.after(guide);else title.after(guide)}
+  const title=document.querySelector("main h1");if(title){const guide=make(...(data||[0,"ようこそ！","ごゆっくり楽しんでいってね♪"]));const gallery=["fanart.html","bbs.html","guestbook.html","talk.html"].includes(page)?document.querySelector("#posts"):null;if(gallery)gallery.after(guide);else title.after(guide)}
   if(page==="survey-design.html"||page==="survey-character.html"){const form=document.querySelector("#poll-form");if(form)form.after(make(9,"ご協力ありがとうっ！","投票は今後のサイトづくりの参考にするね。"))}
   const main=document.querySelector("main"),reader=main?.querySelector(".reader");
   if(reader){
