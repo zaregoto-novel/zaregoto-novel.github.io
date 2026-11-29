@@ -12,3 +12,5 @@
 - オタク版C MAXは otaku-theme.css に集約。index.html の c-max-strip、c-max-side、c-max-banners はオタク版専用装飾で通常版では非表示。既存の目次・日記・交流機能は共通のまま維持する。
 
 - 看板娘の9種類の差分は yukari-poses.webp と site-design.js の mountYukari / yukariCard、otaku-theme.css に共通化。通常版では非表示。新規小説ページにも共通スクリプトとCSSを残す。
+
+- オタク版TOPの立ち絵2種は index.html の .yukari-standing と yukari-standing.webp、otaku-theme.css で表示する。通常版では非表示。TOP更新時に削除しない。

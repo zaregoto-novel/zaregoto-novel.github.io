@@ -120,3 +120,26 @@ html[data-site-design="otaku"] footer .yukari-guide{max-width:520px;margin:0 aut
 html[data-site-design="otaku"] main>h1+.yukari-guide{max-width:620px;margin:12px auto}
 html[data-site-design="otaku"] .yukari-guide[hidden],html[data-site-design="otaku"] .yukari-guide-cluster[hidden]{display:none!important}
 @media(max-width:580px){html[data-site-design="otaku"] .yukari-guide-cluster:not([hidden]){grid-template-columns:1fr}html[data-site-design="otaku"] .retro-menu .yukari-guide{grid-column:1/-1;flex-direction:row;text-align:left}}
+
+/* TOP: two transparent full-body Yukari illustrations flanking the title. */
+.yukari-standing{display:none}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter):has(.yukari-standing){
+ grid-template-columns:minmax(112px,20%) minmax(0,1fr) minmax(112px,20%);gap:4px 10px;grid-template-rows:auto auto auto auto auto auto auto auto
+}
+html[data-site-design="otaku"] .hero:has(#access-counter):has(.yukari-standing)>:not(.yukari-standing):not(.otaku-mascot){grid-column:2}
+html[data-site-design="otaku"] .hero:has(#access-counter):has(.yukari-standing)>.otaku-mascot{display:none}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter)>.yukari-standing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;grid-row:1/span 10;margin:0;min-width:0;align-self:stretch}
+html[data-site-design="otaku"] .hero:has(#access-counter)>.yukari-standing-left{grid-column:1}
+html[data-site-design="otaku"] .hero:has(#access-counter)>.yukari-standing-right{grid-column:3}
+html[data-site-design="otaku"] .yukari-standing-art{display:block;width:100%;max-width:168px;aspect-ratio:263/480;background-image:url("yukari-standing.webp?v=1");background-size:200% 100%;background-repeat:no-repeat;background-position:left center;filter:drop-shadow(0 0 7px #e74fc755)}
+html[data-site-design="otaku"] .yukari-standing-right .yukari-standing-art{background-position:right center}
+html[data-site-design="otaku"] .yukari-standing figcaption{width:100%;border:1px dashed var(--electric);padding:5px 2px;background:var(--paper);color:var(--ink);font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+html[data-site-design="otaku"] .yukari-standing figcaption strong{color:var(--hot);font-size:13px}
+@media(max-width:650px){
+ html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter):has(.yukari-standing){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:6px}
+ html[data-site-design="otaku"] .hero:has(#access-counter):has(.yukari-standing)>:not(.yukari-standing):not(.otaku-mascot){grid-column:1/-1}
+ html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter)>.yukari-standing{grid-row:auto;order:1;align-self:stretch}
+ html[data-site-design="otaku"] .hero:has(#access-counter)>.yukari-standing-left{grid-column:1}
+ html[data-site-design="otaku"] .hero:has(#access-counter)>.yukari-standing-right{grid-column:2}
+ html[data-site-design="otaku"] .yukari-standing-art{max-width:130px}
+}
