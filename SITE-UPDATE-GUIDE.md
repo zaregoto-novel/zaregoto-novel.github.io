@@ -36,3 +36,7 @@
 - SEO: 新規公開話には固有のタイトル・本文冒頭に基づく説明文、正規URL（designクエリなし）、OGP/Twitter共有情報をHTMLのheadに付ける。sitemap.xmlへ公開URLを追加。tools/update_seo.py を実行すれば既存の本文と明示的な紹介文を維持しつつ不足分を補完する。検索エンジン所有権確認用のタグやファイルは削除しない。
 
 - チャットログ管理：community-chat-log-moderation.sql をSupabase SQL Editorで実行する。moderation-v8.html のチャット選択時に入退室イベントと自動挨拶が表示され、個別・一括で公開欄から除去できる。moderation_hidden は入室回数制限を維持するための非表示フラグであり、通常投稿、入室状態、AI利用回数には影響しない。既存の2日経過後の掃除は維持する。将来 roster RPC を更新する場合は moderation_hidden の条件を維持する。
+
+## IndexNow
+- 公開サイトマップに掲載されるルートHTMLのみを対象にする。管理者・会員向けURLは送信しない。認証用の公開テキストファイルを削除しない。
+- mainへのHTML／サイトマップ更新時、IndexNow workflowが差分を検出し、公開確認後に通知する。制作日記・新話・修正を対象とする。初回または失敗時は Actions > IndexNow > Run workflow で全公開URLを通知できる。通知の受付は検索掲載を保証しない。
