@@ -93,7 +93,7 @@ async function screenArt(data){
 async function artData(file){
 if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024)throw Error("対応画像はJPEG・PNG・WebP（10MBまで）です。");
 const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>40000000)throw Error("画像が大きすぎます。");let scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);for(const q of [.82,.68,.54,.4,.28,.18]){const d=c.toDataURL("image/jpeg",q);if(d.length<=200000)return d}throw Error("画像を150KB程度まで圧縮できませんでした。別の画像を選んでください。")}finally{bitmap.close()}}
-try{const sdk=await loadSupabase();db=sdk.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;refresh.disabled=false;refresh.onclick=()=>read(true);
+try{const sdk=await loadSupabase();db=sdk.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;if(room==="guest"){const ready=await db.rpc("community_guestbook_ready");if(ready.error||ready.data!==true){say("足跡帳はただいま準備中です。投稿受付開始までお待ちください。");return;}}refresh.disabled=false;refresh.onclick=()=>read(true);
 if(!session){await loadTurnstile();widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;enabled()},"expired-callback":()=>{token="";enabled()},"error-callback":code=>{token="";enabled();say(captchaError(code),true);return true}})}
 enabled();await read(true);
 // Refresh chat and check emergency status every 10 seconds in visible tabs.
