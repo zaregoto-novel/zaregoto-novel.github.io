@@ -1,4 +1,4 @@
-// Authenticated, one attempt per stored post; no public approval in this stage.
+// Authenticated text-only moderation, one attempt per stored post; no image is sent to any external API.
 // The request contains only a post ID. Never log image, text, tokens or API responses.
 const origin="https://zaregoto-novel.github.io";
 const cors={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store"};
@@ -27,7 +27,7 @@ Deno.serve(async req=>{
   if(!Array.isArray(rows)||rows.length!==1)return json({ok:false,error:"not_eligible"},409);
   claimed=true;
   const p=rows[0];
-  const r=await fetch("https://api.openai.com/v1/moderations",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:"omni-moderation-latest",input:[{type:"text",text:[p.subject,p.body].join("\n")},{type:"image_url",image_url:{url:p.image_data}}]}),signal:AbortSignal.timeout(20000)});
+  const r=await fetch("https://api.openai.com/v1/moderations",{method:"POST",headers:{Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:"omni-moderation-latest",input:[{type:"text",text:[p.subject,p.body].join("\n")}]}),signal:AbortSignal.timeout(20000)});
   if(!r.ok)throw Error("moderation_failed");
   const d=await r.json(),m=d.results?.[0];
   if(typeof m?.flagged!=="boolean"||typeof m.categories?.["sexual/minors"]!=="boolean")throw Error("invalid_moderation");
