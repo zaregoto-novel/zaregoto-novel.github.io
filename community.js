@@ -59,7 +59,17 @@ const data=r.data||[],next=JSON.stringify(data.map(x=>x.id));
 if(next===stamp&&!force)return;stamp=next;posts.replaceChildren();
 if(!data.length)posts.append(el("p","まだ投稿はありません。"));
 for(const item of data){const a=el("article");a.className="community-post";
-const h=el("strong",item.subject||item.nickname);a.append(h);const m=el("div",item.nickname+" ／ "+new Date(item.created_at).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}));m.className="community-meta";a.append(m,el("p",item.body));
+const date=new Date(item.created_at);
+if(room==="chat"){
+ const name=el("strong",item.nickname+" ＞ ");name.className="chat-name";
+ const body=el("span",item.body);body.className="chat-body";
+ const time=el("span","("+date.toLocaleTimeString("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit"})+")");time.className="chat-time";
+ a.append(name,body,time);
+}else{
+ const h=el("strong","No."+item.id+"　"+(item.subject||item.nickname));h.className="post-title";a.append(h);
+ const m=el("div",room==="art"?item.nickname+" 様より":"投稿者："+item.nickname);m.className="community-meta";
+ const d=el("span","　"+date.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}));d.className="post-date";m.append(d);a.append(m,el("p",item.body));
+}
 if(room==="art"&&typeof item.image_data==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(item.image_data)){const im=el("img");im.src=item.image_data;im.loading="lazy";im.alt=item.subject||"ファンアート";a.append(im)}
 posts.append(a)}
 }catch(e){say("投稿一覧を取得できません。時間をおいて再読み込みしてください。",true)}finally{reading=false}

@@ -11,3 +11,71 @@ header,main,footer{max-width:980px;margin:auto;padding:12px 18px}header{border-b
 
 /* AI制作の告知と独立ページ */
 .ai-banner{background:var(--paper);border:4px double #b34a2a;padding:16px 10px;margin:14px auto 18px;text-align:center;color:var(--ink)}.ai-banner-kicker{font:bold 12px monospace;letter-spacing:.12em;color:#b33a22}.ai-banner strong{display:block;font-size:clamp(21px,4vw,34px);line-height:1.45;margin:8px 0;color:#ac2d17}.ai-banner p{font-size:13px}.dark .ai-banner strong,.dark .ai-banner-kicker{color:#ffbba0}.social-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:14px;margin:14px 0}.social-links a{font-weight:bold}.standalone{max-width:760px;margin:auto}.standalone h1{text-align:center;font-size:clamp(25px,4vw,34px)}.standalone .retro-panel h2{font-size:17px}.link-entry{padding:12px 0;border-bottom:1px dotted var(--line);overflow-wrap:anywhere}.link-entry:last-child{border-bottom:0}.link-entry p{margin:4px 0}.link-entry small{font-size:12px}.page-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;margin:12px 0 20px}.page-nav a{font-size:14px}.banner-code{display:block;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;border:1px inset var(--line);background:var(--paper);padding:10px;color:var(--ink);font-size:12px}
+
+/* B: classic Japanese personal fiction site, circa 2000. Shared visual theme. */
+:root{--bg:#f7f0dc;--paper:#fffdf2;--ink:#493b2c;--line:#ad9a7b;--head:#867559;--link:#000080;--visit:#704878;--pale:#dfd0b1;--accent:#843b2b;--name:#31552f;--input:#fffefa}
+body{margin:0;background:repeating-linear-gradient(0deg,#a3947415 0 1px,transparent 1px 17px),var(--bg);color:var(--ink);font-family:"MS PGothic","ＭＳ Ｐゴシック","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:14px;line-height:1.75}
+body.dark{--bg:#26221d;--paper:#332d25;--ink:#f1e6ce;--line:#87785f;--head:#675941;--link:#b8c8ff;--visit:#e1b5e7;--pale:#4e4131;--accent:#ffc7a3;--name:#bde0a9;--input:#302a23;background-color:var(--bg);color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}
+header,main,footer{max-width:850px;margin-left:auto;margin-right:auto;padding:14px 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px double var(--line)}
+header a{font-weight:bold;text-decoration:underline;color:var(--link)}
+h1,h2,.hero h1,.standalone h1{font-family:"MS PMincho","ＭＳ Ｐ明朝","Yu Mincho","Hiragino Mincho ProN",serif;color:var(--ink)}
+h1{font-size:clamp(23px,4.6vw,34px);line-height:1.5;letter-spacing:.08em}
+.hero h1{font-size:clamp(28px,5.3vw,42px);margin:12px 0;text-shadow:none;color:var(--ink);letter-spacing:.04em}
+.hero{padding:16px 0 10px}
+.retro-welcome{color:var(--accent);font: bold 14px/1.8 "MS PMincho","Yu Mincho",serif;letter-spacing:.12em}
+.retro-ornament{text-align:center;color:var(--line);letter-spacing:.25em;margin:8px 0;font-size:13px}
+.label,.dark .label{color:var(--ink);font-family:inherit;letter-spacing:.12em}
+.hero-links a{font-weight:bold}
+a{text-decoration:underline;text-underline-offset:2px}
+.retro-grid{grid-template-columns:166px minmax(0,1fr);gap:12px}
+.retro-panel,.crossover,#contents{background:var(--paper);border:1px solid var(--line);box-shadow:none;padding:12px;margin-bottom:16px}
+.retro-grid .retro-panel{margin:0;padding:12px}
+.retro-bar{background:var(--head);margin:-12px -12px 10px;padding:4px 8px;font:bold 14px/1.6 "MS PMincho","Yu Mincho",serif;color:white;letter-spacing:.08em}
+.retro-menu a{padding:5px 0;font-size:13px}
+.retro-panel h2{font-family:"MS PMincho","Yu Mincho",serif;font-size:16px;border-bottom:1px dotted var(--line)}
+.retro-news,.dark .retro-news{color:var(--accent)}
+.new-mark{font:bold 11px Verdana,sans-serif;color:#9d251d;background:#fff0ae;padding:1px 3px;margin-right:5px}
+.ai-banner{border:3px double var(--line);background:var(--paper);margin:12px auto;padding:10px 8px}
+.ai-banner-kicker,.dark .ai-banner-kicker{color:var(--accent)}
+.ai-banner strong,.dark .ai-banner strong{font-family:"MS PMincho","Yu Mincho",serif;color:var(--accent);font-size:clamp(19px,3.5vw,26px)}
+.work-grid{gap:8px}.work-group{border-color:var(--line);padding:8px 12px}.work-group h3,.dark .work-group h3{color:var(--name)}
+.chapter{border-bottom:1px dotted var(--line);padding:9px 6px}.chapter:hover{background:var(--pale)}
+.retro-banner{background:var(--pale);color:var(--ink)!important;border-color:var(--line)}
+.access-counter-digits{border-radius:0;box-shadow:none;background:#111}.access-counter-digits span{background:#111;text-shadow:none}
+button{border:2px outset #c4b79c;border-radius:0;background:var(--pale);color:var(--ink);padding:4px 12px;cursor:pointer;font:inherit}
+button:active:not(:disabled){border-style:inset}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{border-top:3px double var(--line);text-align:center;font-size:12px}
+.reader{background:var(--paper);border:1px solid var(--line);padding:clamp(14px,4vw,30px);font-family:"MS PMincho","Yu Mincho","Hiragino Mincho ProN",serif;line-height:2.15;max-width:730px;margin:auto}
+.reader h2{border-top:1px solid var(--line);font-family:inherit}
+.reader p{overflow-wrap:anywhere}.nav{border-top:3px double var(--line);flex-wrap:wrap}
+.tools{border-top:1px dotted var(--line);border-bottom:1px dotted var(--line);padding:7px 0;margin:12px 0 18px}
+.community-nav,.page-nav{justify-content:center;gap:6px 12px;font-size:13px;padding:10px 0}
+.community-nav a::before,.page-nav a::before{content:"[ ";color:var(--ink);text-decoration:none}
+.community-nav a::after,.page-nav a::after{content:" ]";color:var(--ink);text-decoration:none}
+.community-title{text-align:center;margin:8px 0 4px;font-size:clamp(24px,5vw,32px);letter-spacing:.14em}
+.community-notice{background:var(--paper);border-color:var(--line);font-size:13px}
+.community-form{background:var(--paper);border:1px solid var(--line);padding:12px;gap:8px}
+.community-form::before{content:"新規投稿";display:block;background:var(--head);color:white;text-align:center;font-weight:bold;margin:-12px -12px 3px;padding:3px}
+.community-form label{font-size:13px}
+.community-form input:not([type=checkbox]),.community-form textarea,.community-form select{background:var(--input);color:var(--ink);border:1px inset var(--line);border-radius:0;max-width:100%}
+.community-form #send{justify-self:center;min-width:112px}
+.community-post{background:var(--paper);border:1px solid var(--line);padding:0 10px 8px;margin:10px 0}
+.community-post .post-title{display:block;background:var(--pale);margin:0 -10px 6px;padding:5px 8px;font-size:14px}
+.community-post .community-meta{color:var(--name);font-size:12px}
+.community-post .post-date{font-weight:normal;color:var(--ink);font-size:11px}
+body[data-room="talk"]{--head:#66775c;--pale:#e1e6cf;--name:#405b31}
+body[data-room="art"]{--head:#947669;--pale:#eddfd0;--name:#704838}
+body[data-room="art"] #posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-room="art"] #posts .community-post{margin:0;text-align:center}
+body[data-room="art"] #posts .community-post img{margin:8px auto;max-height:420px}
+body[data-room="art"] #posts .community-post p{text-align:left}
+body[data-room="chat"] #posts{background:var(--paper);border:1px solid var(--line);min-height:130px;padding:6px 10px}
+body[data-room="chat"] #posts .community-post{background:transparent;border:0;border-bottom:1px dotted var(--line);margin:0;padding:6px 0}
+body[data-room="chat"] #posts .community-post:last-child{border-bottom:0}
+.chat-name{color:#943333}.community-post:nth-child(even) .chat-name{color:#375c83}
+.chat-time{color:#6c6254;font-size:11px;margin-left:5px}
+.chat-body{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:620px){header,main,footer{padding:10px}.retro-grid{grid-template-columns:1fr}.retro-menu{grid-template-columns:1fr 1fr}.community-form{padding:10px}.community-form::before{margin:-10px -10px 2px}.reader{padding:14px 12px}.community-title{letter-spacing:.05em}}
+@media(max-width:420px){body[data-room="art"] #posts{grid-template-columns:1fr}}
