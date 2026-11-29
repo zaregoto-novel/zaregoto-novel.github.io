@@ -90,10 +90,21 @@ enabled();await read(true);
 setInterval(()=>{if(document.hidden)return;if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
 form.addEventListener("submit",async e=>{e.preventDefault();if(!open||submitting||!form.reportValidity())return;submitting=true;enabled();
-try{let image=null;let body=$("message").value.trim();if(room==="art"){const method=$("art-method")?.value;if(!["手描き・デジタル制作","AI生成・AI補助"].includes(method))throw Error("制作方法を選択してください。");body="【制作方法："+method+"】\n"+body;if(body.length>2000)throw Error("コメントが長すぎます。");image=await artData($("art").files[0]);say("画像の安全性を確認しています。");if(await screenArt(image))throw Error("全年齢向けの投稿基準に適合しない可能性があるため、画像の送信を中止しました。");}await verify();
+try{let image=null;let body=$("message").value.trim();if(room==="art"){const method=$("art-method")?.value;if(!["手描き・デジタル制作","AI生成・AI補助"].includes(method))throw Error("制作方法を選択してください。");body="【制作方法："+method+"】\n"+body;if(body.length>2000)throw Error("コメントが長すぎます。");image=await artData($("art").files[0]);say("画像を非公開の承認待ちとして送信しています。");}await verify();
 const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").value.trim()||"名無し",p_subject:$("subject")?.value.trim()||"",p_body:body,p_image:image});if(r.error)throw r.error;
+let artScreened=false;
+if(room==="art"){
+ say("投稿を受け付けました。サーバー側で画像を判定しています（公開は管理人確認後）。");
+ try{
+  const s=await db.auth.getSession(),jwt=s.data.session?.access_token;
+  if(jwt&&Number.isSafeInteger(r.data)&&r.data>0){
+   const scan=await fetch(cfg.url+"/functions/v1/art-screening",{method:"POST",headers:{apikey:cfg.key,Authorization:"Bearer "+jwt,"Content-Type":"application/json"},body:JSON.stringify({id:r.data}),credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(45000)});
+   if(scan.ok){const result=await scan.json();artScreened=result.ok===true;}
+  }
+ }catch{}
+}
 $("message").value="";if($("subject"))$("subject").value="";if($("art")){$("art").value="";$("preview").hidden=true}
-say(room==="art"?"投稿を受け付けました。管理人の確認後に公開されます。":"投稿を受け付けました。自動判定により確認待ちになる場合があります。");await read(true);
+say(room==="art"?(artScreened?"投稿を受け付けました。安全性を確認できた作品は管理人の承認後に公開します。":"投稿を受け付けました。画像判定未完了のため公開されません。再投稿は不要です。"):"投稿を受け付けました。自動判定により確認待ちになる場合があります。");await read(true);
 }catch(e){await checkOpen().catch(()=>{open=false});if(open)say(room==="art"&&e instanceof Error?e.message:"投稿できませんでした。入力内容・認証・投稿間隔を確認してください。",true)}finally{submitting=false;enabled()}});
 }catch(e){say("交流機能の初期化エラー: "+(e instanceof Error?e.message:"不明なエラー"),true);console.error("Community initialization",e)}
 })();
