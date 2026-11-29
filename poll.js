@@ -12,7 +12,7 @@
    results.replaceChildren();
    const counts=r.data?.counts||{},a=Number(counts.classic)||0,b=Number(counts.otaku)||0,total=a+b;
    const p=document.createElement("p");p.textContent="総投票数："+total+"票";results.append(p);
-   for(const [name,count] of [["通常Ver.",a],["オタクVer.",b]]){const pct=total?count/total*100:0;const label=document.createElement("div");label.textContent=name+"："+count+"票（"+pct.toFixed(1)+"%）";const meter=document.createElement("div");meter.className="poll-meter";const bar=document.createElement("span");bar.style.width=pct+"%";meter.append(bar);results.append(label,meter)}
+   for(const [name,count] of [["ライトVer",a],["ダークVer",b]]){const pct=total?count/total*100:0;const label=document.createElement("div");label.textContent=name+"："+count+"票（"+pct.toFixed(1)+"%）";const meter=document.createElement("div");meter.className="poll-meter";const bar=document.createElement("span");bar.style.width=pct+"%";meter.append(bar);results.append(label,meter)}
   }
   const s=await db.auth.getSession();session=s.data?.session||null;
   if(session){const m=await db.rpc("survey_my_votes");if(m.error){ready=false;say("投票状況を確認できません。",true);enable();return}voted=m.data?.[kind]===true}

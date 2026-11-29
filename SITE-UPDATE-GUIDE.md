@@ -26,3 +26,5 @@
 - 入口TOP V4ではタイトル全文を左右の半面に同じ幅で描き、中央でクリップして色・書体を切り替える。左右の共通グリッド行・画像領域・ENTERボタン寸法を保持する。
 
 - 読者アンケート survey-design.html / survey-character.html は両版共通。poll.js と novel-db.js、community-survey.sql を使用。投票受付はSQL設定と既存の交流機能受付状態に従う。自由記述は管理人のみSQL Editorで閲覧し、公開集計はデザイン投票だけ。既存の掲示板や小説データは変更しない。
+
+- 今後の公開名称は「ライトVer」「ダークVer」。内部の design=classic / design=otaku と投票の choice 値は互換性のため維持。キャラクターアンケートの既存 reason 欄は「どういう立ち位置で登場させたいか」として使う。過去の回答やDB設定を壊さない。

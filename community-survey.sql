@@ -57,5 +57,5 @@ commit;
 select public.survey_results() as survey_ready;
 -- 管理人のみ: キャラクター希望の集計
 -- select work,character_name,count(*) as votes from novel_private.survey_votes where kind='character' group by work,character_name order by votes desc,work,character_name;
--- 管理人のみ: 希望理由を含む一覧
--- select created_at,work,character_name,reason from novel_private.survey_votes where kind='character' order by created_at desc;
+-- 管理人のみ: 希望する立ち位置を含む一覧
+-- select created_at,work,character_name,reason as requested_role from novel_private.survey_votes where kind='character' order by created_at desc;
