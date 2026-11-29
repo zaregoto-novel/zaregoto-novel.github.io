@@ -34,7 +34,7 @@ function loadTurnstile(){
 }
 function captchaError(code){return "CAPTCHA認証エラー ("+String(code||"不明")+")。"+(String(code)==="110200"?"Cloudflareで zaregoto-novel.github.io が許可されているか確認してください。":"再読み込みしても続く場合はエラー番号をお知らせください。")}
 
-let db,widget,token="",session=null,submitting=false,reading=false,stamp="",open=false;
+let chatAI=null;let db,widget,token="",session=null,submitting=false,reading=false,stamp="",open=false;
 const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
 const enabled=()=>{send.disabled=!open||submitting||(!session&&!token)};
 async function verify(){
@@ -96,12 +96,14 @@ const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>400
 try{const sdk=await loadSupabase();db=sdk.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;if(room==="guest"){const ready=await db.rpc("community_guestbook_ready");if(ready.error||ready.data!==true){say("足跡帳はただいま準備中です。投稿受付開始までお待ちください。");return;}}refresh.disabled=false;refresh.onclick=()=>read(true);
 if(!session){await loadTurnstile();widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;enabled()},"expired-callback":()=>{token="";enabled()},"error-callback":code=>{token="";enabled();say(captchaError(code),true);return true}})}
 enabled();await read(true);
+if(room==="chat"&&window.NovelChatAI){chatAI=window.NovelChatAI.create({db,verify,isOpen:()=>open});chatAI.start().catch(()=>{});}
 // Refresh chat and check emergency status every 10 seconds in visible tabs.
 setInterval(()=>{if(document.hidden)return;if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
 form.addEventListener("submit",async e=>{e.preventDefault();if(!open||submitting||!form.reportValidity())return;submitting=true;enabled();
 try{let image=null;let body=$("message").value.trim();if(room==="art"){const method=$("art-method")?.value;if(!["手描き・デジタル制作","AI生成・AI補助"].includes(method))throw Error("制作方法を選択してください。");body="【制作方法："+method+"】\n"+body;if(body.length>2000)throw Error("コメントが長すぎます。");image=await artData($("art").files[0]);say("画像を非公開の承認待ちとして送信しています。");}await verify();
 const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").value.trim()||"名無し",p_subject:$("subject")?.value.trim()||"",p_body:body,p_image:image});if(r.error)throw r.error;
+if(room==="chat"&&chatAI)chatAI.afterPost(r.data,body);
 let artScreened=false;
 if(room==="art"){
  say("投稿を受け付けました。サーバー側でコメントを判定しています（画像は管理人確認後に公開）。");
