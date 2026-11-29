@@ -4,6 +4,7 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
  const url=String(window.NOVEL_AI_ENDPOINT||"").replace(/\/$/,"");
  let ready=false,joined=false,available=false,pending=false,busy=false,polling=false,count=0,lastBeat=0,ownName="";
  const say=s=>{status.textContent=s};const roomSay=s=>{roomStatus.textContent=s};
+ const errCode=r=>{const e=r?.error;return e?((e.status?"HTTP "+e.status+" / ":"")+(e.code||"unknown")):"invalid_response"};
  const valid=/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(url);
  function buttons(){join.disabled=busy||!ready||!isOpen()||joined;leave.disabled=busy||!ready||!joined;name.readOnly=joined;consent.disabled=!available;}
  function setJoined(n){joined=typeof n==="string"&&n.length>0;ownName=joined?n:"";if(joined)name.value=ownName;buttons()}
@@ -21,7 +22,7 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
    if(!isOpen()){setJoined("");draw({});log.replaceChildren();roomSay("交流機能は停止中です。");return}
    if(joined&&Date.now()-lastBeat>=25000){lastBeat=Date.now();const t=await db.rpc("community_chat_heartbeat");if(t.error||t.data!==true){setJoined("");roomSay("入室が解除されました。再入室してください。")}}
    const r=await db.rpc("community_chat_roster");
-   if(r.error||typeof r.data?.open!=="boolean"){ready=false;setJoined("");roomSay("入室機能のサーバー設定待ちです。通常のチャット投稿は利用できます。");return}
+   if(r.error||typeof r.data?.open!=="boolean"){ready=false;setJoined("");roster.textContent="入室者一覧を取得できません。";el("chat-count").textContent="―";roomSay("入室機能の接続エラー（"+errCode(r)+"）。通常のチャット投稿は利用できます。");return}
    ready=true;draw(r.data);
    if(!r.data.open){setJoined("");roomSay("交流機能は停止中です。");return}
    const was=joined;setJoined(r.data.own_name||"");
@@ -35,7 +36,7 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
   busy=true;buttons();roomSay("入室処理中…");
   try{await verify();const nick=name.value.trim()||"名無し";
    const r=await db.rpc("community_chat_join",{p_nickname:nick});
-   if(r.error||r.data?.ok!==true){const reason=r.data?.reason;roomSay(reason==="invalid_name"?"使用できない名前です。別の名前を入力してください。":reason==="limit"?"入室回数・人数の上限です。時間をおいて再試行してください。":reason==="already_joined"?"別の名前で入室中です。退室してから変更してください。":"入室できませんでした。サーバー設定を確認してください。");return}
+   if(r.error||r.data?.ok!==true){const reason=r.data?.reason;roomSay(reason==="invalid_name"?"使用できない名前です。別の名前を入力してください。":reason==="limit"?"入室回数・人数の上限です。時間をおいて再試行してください。":reason==="already_joined"?"別の名前で入室中です。退室してから変更してください。":"入室できませんでした。（"+(r.error?errCode(r):String(reason||"unknown"))+"）");return}
    setJoined(r.data.nickname);lastBeat=Date.now();roomSay(ownName+" さんが入室しました。");await poll();
   }catch{roomSay("認証が完了していません。CAPTCHAの完了後、もう一度入室してください。")}finally{busy=false;buttons()}
  }

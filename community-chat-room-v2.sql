@@ -98,8 +98,13 @@ end $$;
 revoke all on function public.community_ai_claim(bigint) from public,anon;
 grant execute on function public.community_ai_claim(bigint) to authenticated;
 
+notify pgrst, 'reload schema';
 commit;
 select to_regprocedure('public.community_chat_join(text)') is not null as join_ready,
 to_regprocedure('public.community_chat_roster()') is not null as roster_ready,
 to_regprocedure('public.community_ai_claim(bigint)') is not null as ai_ready,
-public.community_status() as community_open;
+public.community_status() as community_open,
+has_function_privilege('anon','public.community_chat_roster()','execute') as roster_public,
+has_function_privilege('authenticated','public.community_chat_join(text)','execute') as join_permission,
+(public.community_chat_roster()->>'open')::boolean as roster_open;
+
