@@ -178,3 +178,13 @@ html[data-site-design="otaku"]:not([data-entrance="1"]) .reader,
 html[data-site-design="otaku"]:not([data-entrance="1"]) .reader :is(p,h2,h3){
  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
 }
+
+/* Dark Ver: additional high-resolution Yukari artwork. Existing sprite is a safe fallback. */
+html[data-site-design="otaku"] .yukari-guide .yukari-extra-art{display:block;flex:none;width:clamp(96px,15vw,164px);height:clamp(116px,19vw,204px);object-fit:contain;object-position:center;border:0;filter:drop-shadow(0 0 5px #d64aa666)}
+html[data-site-design="otaku"] .yukari-guide .yukari-extra-art[hidden],html[data-site-design="otaku"] .yukari-guide .yukari-pose[hidden]{display:none!important}
+html[data-site-design="otaku"] .yukari-guide.yukari-art-ready{min-height:120px;gap:12px}
+html[data-site-design="otaku"] .retro-menu .yukari-guide .yukari-extra-art{width:100%;max-width:150px;height:180px}
+html[data-site-design="otaku"] footer .yukari-guide .yukari-extra-art{width:105px;height:105px}
+html[data-site-design="otaku"] .yukari-survey-cluster .yukari-guide{border-color:var(--hot)}
+html[data-site-design="otaku"] .yukari-guide[data-pose="9"] .yukari-extra-art{width:108px;height:108px}
+@media(max-width:580px){html[data-site-design="otaku"] .yukari-guide .yukari-extra-art{width:96px;height:116px}html[data-site-design="otaku"] .retro-menu .yukari-guide .yukari-extra-art{width:90px;height:112px}}

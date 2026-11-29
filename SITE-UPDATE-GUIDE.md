@@ -5,7 +5,7 @@
 
 - 制作日記は必ず架空のAI管理人「鮫島辰三（AI）」の一人称（わし）で執筆し、各記事に `<p class="diary-author">執筆：鮫島辰三（AI）</p>` を付ける。人間の管理人は「鮫島辰三（人間）」として区別する。年配のオタクらしい親しみやすい語り口、当時風の表現を適度に用い、実体験や未実施の作業は捏造しない。
 
-- 全公開HTMLに `<link rel="stylesheet" href="otaku-theme.css?v=6"><script src="site-design.js?v=5"></script>` を head の末尾に残す。新規小説ページにも入れること。既存の通常版とCオタク版の切替・時ノ宮ゆかりの画像・独立した明暗設定を維持する。
+- 全公開HTMLに `<link rel="stylesheet" href="otaku-theme.css?v=7"><script src="site-design.js?v=6"></script>` を head の末尾に残す。新規小説ページにも入れること。既存の通常版とCオタク版の切替・時ノ宮ゆかりの画像・独立した明暗設定を維持する。
 
 - 入口と両デザインのTOPは同じ `index.html` を使用する。クエリなし・ハッシュなしで入口、`?design=classic` で通常版、`?design=otaku` でオタク版を表示。入口の SITE_ENTRANCE_START/END、head 内の入口用 CSS と初期化スクリプトを保存する。小説の目次・最新話は従来通り index.html の既存セクションだけを更新する。小説・日記・更新履歴・掲示板・チャット等は両版で同じファイルとデータを使い、二重更新しない。既存の #contents / #latest-novel リンクは直接表示できる。新しい公開HTMLにも共通デザインスクリプトを入れる。
 
@@ -28,3 +28,5 @@
 - 読者アンケート survey-design.html / survey-character.html は両版共通。poll.js と novel-db.js、community-survey.sql を使用。投票受付はSQL設定と既存の交流機能受付状態に従う。自由記述は管理人のみSQL Editorで閲覧し、公開集計はデザイン投票だけ。既存の掲示板や小説データは変更しない。
 
 - 今後の公開名称は「ライトVer」「ダークVer」。内部の design=classic / design=otaku と投票の choice 値は互換性のため維持。キャラクターアンケートの既存 reason 欄は「どういう立ち位置で登場させたいか」として使う。過去の回答やDB設定を壊さない。
+
+- ダークVerのゆかり追加イラストは yukari-welcome.webp / yukari-point.webp / yukari-present.webp / yukari-peace.webp / yukari-read.webp / yukari-invite.webp / yukari-cheer.webp / yukari-bye.webp。追加画像が未登録の場合は従来の高画質スプライトを表示する。画像を登録してもライトVerには表示しない。

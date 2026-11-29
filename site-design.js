@@ -25,11 +25,18 @@ apply();
 
 function yukariCard(pose,title,line,link,label){
  const card=document.createElement("aside");card.className="yukari-guide";card.dataset.pose=String(pose);
- const portrait=document.createElement("span");portrait.className="yukari-pose";portrait.setAttribute("role","img");portrait.setAttribute("aria-label","時ノ宮ゆかり："+["笑顔でお出迎え","指さし","ウインクとピース","読書中","両手を広げて紹介","照れ顔","おしゃべり","ノートに記入","笑顔で手を振る"][pose]);portrait.style.backgroundPosition=(pose%3)*50+"% "+Math.floor(pose/3)*50+"%";
+ const portrait=document.createElement("span");portrait.className="yukari-pose";portrait.setAttribute("role","img");portrait.setAttribute("aria-label","時ノ宮ゆかり："+["笑顔でお出迎え","指さし","ウインクとピース","読書中","両手を広げて紹介","照れ顔","おしゃべり","ノートに記入","笑顔で手を振る","元気に応援"][pose]);portrait.style.backgroundPosition=((pose===9?2:pose)%3)*50+"% "+Math.floor((pose===9?2:pose)/3)*50+"%";
+ // Keep the existing high-resolution sprite visible until the additional art loads.
+ const artNames=["welcome","point","peace","read","present","peace","invite","read","bye"];
+ const artName=artNames[pose]||"cheer";
+ const img=document.createElement("img");img.className="yukari-extra-art";img.alt=portrait.getAttribute("aria-label");img.loading="lazy";img.decoding="async";img.hidden=true;
+ img.addEventListener("load",()=>{portrait.hidden=true;img.hidden=false;card.classList.add("yukari-art-ready")},{once:true});
+ img.addEventListener("error",()=>{img.remove();portrait.hidden=false},{once:true});
+ img.src="yukari-"+artName+".webp?v=1";
  const words=document.createElement("div");const name=document.createElement("small");name.className="yukari-name";name.textContent="★ 時ノ宮ゆかり ★";
  const head=document.createElement("strong");head.textContent=title;const text=document.createElement("p");text.textContent=line;words.append(name,head,text);
  if(link){const a=document.createElement("a");a.href=link;a.textContent=label||"こちらへ →";words.append(a)}
- card.append(portrait,words);return card
+ card.append(portrait,img,words);return card
 }
 function mountYukari(){
  const isOtaku=mode==="otaku";
@@ -47,6 +54,10 @@ function mountYukari(){
   const cluster=document.createElement("div");cluster.className="yukari-guide-cluster";
   cluster.append(make(2,"感想待ってるよ☆","キリ番も感想も気軽に書いてね！","bbs.html?design=otaku","感想掲示板 →"),make(5,"頂き物展示室","イラストを描いてくれたら……う、嬉しいかも。","fanart.html?design=otaku","ファンアート →"),make(6,"おしゃべりしよっ！","チャットルームにも遊びにきてね。","chat.html?design=otaku","チャット →"),make(7,"制作の裏側をのぞく？","鮫島AIの制作日記はこちら。更新記録もよろしくね！","diary.html?design=otaku","制作日記 →"));
   const banners=document.querySelector(".c-max-banners");if(banners)banners.after(cluster);else cross.before(cluster);
+  const surveyCluster=document.createElement("div");surveyCluster.className="yukari-guide-cluster yukari-survey-cluster";
+  surveyCluster.append(make(2,"どっちのHPが好き？","ライトVerとダークVer、あなたの好みを教えてねっ！","survey-design.html?design=otaku","デザイン投票 →"),make(6,"推しを物語に呼んでみない？","登場してほしいキャラと立ち位置を教えて！","survey-character.html?design=otaku","登場希望キャラ投票 →"));
+  cluster.after(surveyCluster);
+  if(menu)menu.append(make(9,"ゆかりのおすすめ！","読者アンケートにも参加してね。みんなの一票が嬉しいな♪","survey-design.html?design=otaku","アンケート →"));
  }else{
   const file=location.pathname.split("/").pop()||"index.html";
   const page=file.replace(/^owner-/,"");
@@ -60,10 +71,13 @@ function mountYukari(){
    "history.html":[1,"更新情報をチェック！","サイトがどんなふうに変わったか、ここでわかるよ。"],
    "links.html":[4,"リンク集をご案内！","いろんなサイトへ遊びに行ってみてね。"],
    "profile.html":[0,"時ノ宮ゆかりですっ！","当サイトの看板娘で案内役。管理人さんと一緒にみんなをお出迎えするよ♪"],
-   "members.html":[5,"ただいま工事中……","ごめんね。会員ページはまだ準備中なんだ。"]
+   "members.html":[5,"ただいま工事中……","ごめんね。会員ページはまだ準備中なんだ。"],
+   "survey-design.html":[2,"あなたはどっち派？","ライトVerとダークVer、好きな方に投票してねっ！"],
+   "survey-character.html":[6,"推しキャラを教えてね！","どんな立ち位置で活躍してほしいか、ぜひ聞かせて♪"]
   };
   const data=guides[page]||(/^episode\d+\.html$|^prologue\.html$/.test(page)?[3,"それじゃあ、物語の世界へ。","ゆっくり読んでいってね。文字の大きさも変えられるよ。"]:null);
-  const title=document.querySelector("main h1");if(data&&title)title.after(make(...data));
+  const title=document.querySelector("main h1");if(title){title.after(make(...(data||[0,"ようこそ！","ごゆっくり楽しんでいってね♪"])))}
+  if(page==="survey-design.html"||page==="survey-character.html"){const form=document.querySelector("#poll-form");if(form)form.after(make(9,"ご協力ありがとうっ！","投票は今後のサイトづくりの参考にするね。"))}
  }
  if(footer&&(contents||document.querySelector("main h1")))footer.prepend(make(8,"また来てねっ♪","ブックマークして、また遊びに来てくれたら嬉しいな！","index.html?design=otaku","TOPに戻る →"));
 }
