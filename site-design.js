@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const header=document.querySelector("header");if(!header)return;
  const wrap=document.createElement("div");wrap.className="site-design-controls";
  const sw=document.createElement("button");sw.type="button";sw.id="site-design-switch";
- const update=()=>{sw.textContent="別Ver切替";sw.setAttribute("aria-pressed",String(mode==="otaku"))};
+ const update=()=>{sw.textContent=mode==="classic"?"ダークVer切替":"ライトVer切替";sw.setAttribute("aria-pressed",String(mode==="otaku"))};
  sw.onclick=()=>{mode=mode==="classic"?"otaku":"classic";set("zaregoto-design",mode);apply();syncAddress();syncLinks();update();mountYukari()};
  let bright=document.getElementById("theme");
  if(!bright){bright=document.createElement("button");bright.type="button";bright.id="theme";bright.textContent="明暗切替";bright.addEventListener("click",()=>{document.body.classList.toggle("dark");set("theme",document.body.classList.contains("dark")?"dark":"light")});if(get("theme")==="dark")document.body.classList.add("dark")}
