@@ -16,3 +16,5 @@
 - オタク版TOPの立ち絵2種は index.html の .yukari-standing と yukari-standing.webp、otaku-theme.css で表示する。通常版では非表示。TOP更新時に削除しない。
 
 - オタク版のフォント構成はタイトル Rampart One、メニュー・ボタン DotGothic16、ゆかりの案内 Mochiy Pop One、NEW・お知らせ Reggae One。Google Fontsの共通CSSと代替フォントを利用し、通常版・入口・小説本文の明朝体は維持する。
+
+- 入口TOPは全面左右二分割。左は通常版、右はC MAXの配色・フォント・時ノ宮ゆかりの立ち絵。各版の保存済み明暗設定に合わせ、スマホも左右二分割を維持する。入口用CSSと両リンクを保護する。
