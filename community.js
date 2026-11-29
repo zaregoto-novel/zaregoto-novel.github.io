@@ -94,7 +94,7 @@ try{let image=null;let body=$("message").value.trim();if(room==="art"){const met
 const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").value.trim()||"名無し",p_subject:$("subject")?.value.trim()||"",p_body:body,p_image:image});if(r.error)throw r.error;
 let artScreened=false;
 if(room==="art"){
- say("投稿を受け付けました。サーバー側で画像を判定しています（公開は管理人確認後）。");
+ say("投稿を受け付けました。サーバー側でコメントを判定しています（画像は管理人確認後に公開）。");
  try{
   const s=await db.auth.getSession(),jwt=s.data.session?.access_token;
   if(jwt&&Number.isSafeInteger(r.data)&&r.data>0){
@@ -104,7 +104,7 @@ if(room==="art"){
  }catch{}
 }
 $("message").value="";if($("subject"))$("subject").value="";if($("art")){$("art").value="";$("preview").hidden=true}
-say(room==="art"?(artScreened?"投稿を受け付けました。安全性を確認できた作品は管理人の承認後に公開します。":"投稿を受け付けました。画像判定未完了のため公開されません。再投稿は不要です。"):"投稿を受け付けました。自動判定により確認待ちになる場合があります。");await read(true);
+say(room==="art"?(artScreened?"投稿を受け付けました。安全性を確認できた作品は管理人の承認後に公開します。":"投稿を受け付けました。コメント判定未完了のため公開されません。再投稿は不要です。"):"投稿を受け付けました。自動判定により確認待ちになる場合があります。");await read(true);
 }catch(e){await checkOpen().catch(()=>{open=false});if(open)say(room==="art"&&e instanceof Error?e.message:"投稿できませんでした。入力内容・認証・投稿間隔を確認してください。",true)}finally{submitting=false;enabled()}});
 }catch(e){say("交流機能の初期化エラー: "+(e instanceof Error?e.message:"不明なエラー"),true);console.error("Community initialization",e)}
 })();
