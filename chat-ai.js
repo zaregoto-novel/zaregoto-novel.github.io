@@ -2,7 +2,7 @@
 window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
  const el=id=>document.getElementById(id),status=el("ai-status"),join=el("ai-join"),consent=el("ai-consent"),log=el("ai-replies");
  const url=String(window.NOVEL_AI_ENDPOINT||"").replace(/\/$/,"");
- let joined=false,available=false,pending=false,lastBeat=0;
+ let joined=false,available=false,pending=false,lastBeat=0,lastResult=0;
  const say=s=>{status.textContent=s};
  const valid=/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(url);
  async function heartbeat(force=false){
@@ -13,7 +13,7 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
   const r=await db.rpc("community_ai_presence");
   if(r.error||!Number.isInteger(r.data)||r.data<1){joined=false;say("入室人数を確認できません。AI応答は停止中。");return -1}
   joined=true;
-  say("入室中の参加者：約"+r.data+"人。"+(r.data===1?"一人の場合、AIが返信します。":"複数人の場合は鮫島と名指しすると返信します。"));
+  if(Date.now()-lastResult>120000)say("入室中の参加者：約"+r.data+"人。"+(r.data===1?"一人の場合、AIが返信します。":"複数人の場合は鮫島と名指しすると返信します。"));
   return r.data;
  }
  async function reply(id,body){
@@ -33,8 +33,8 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
     const p=document.createElement("span");p.className="chat-body";p.textContent=data.reply;
     a.append(q,h,p);log.prepend(a);while(log.children.length>20)log.lastElementChild.remove();
     say("鮫島辰三（AI）が返信しました。");
-   }else say(data.reason==="limit"?"AIの利用上限です。人間同士のチャットは引き続き利用できます。":data.reason==="human_chat"?"人間同士の会話を優先しています。":"今回はAI応答できませんでした。通常の投稿は完了しています。");
-  }catch{say("AI応答に接続できません。通常チャットは利用できます。")}finally{pending=false}
+   }else say(data.reason==="limit"?"AIの利用上限です。人間同士のチャットは引き続き利用できます。":data.reason==="human_chat"?"人間同士の会話を優先しています。":"今回はAI応答できませんでした。通常の投稿は完了しています。（原因コード："+(typeof data.reason==="string"&&/^[a-z0-9_]{1,40}$/.test(data.reason)?data.reason:"http_"+r.status)+"）");
+  }catch{say("AI応答に接続できません。通常チャットは利用できます。")}finally{pending=false;lastResult=Date.now()}
  }
  async function start(){
   if(!valid){say("AI管理人は準備中です。通常チャットは利用できます。");return}
