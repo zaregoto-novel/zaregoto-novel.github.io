@@ -28,3 +28,10 @@ html[data-site-design="classic"] .samejima-standing-right{grid-column:2}
 .retro-menu .samejima-guide{grid-column:1/-1}
 html[data-site-design="classic"]:not([data-entrance="1"]) .samejima-guide-cluster{grid-template-columns:1fr}
 }
+
+/* Shared uploaded original; show face and upper torso for small guide cards. */
+.samejima-standing .samejima-full{display:block;width:100%;max-width:168px;height:auto;filter:drop-shadow(1px 3px 3px #342d2330)}
+.samejima-guide .samejima-portrait{display:block;width:76px;height:96px;object-fit:cover;object-position:center top;flex:none}
+.samejima-guide img[hidden],.samejima-standing img[hidden]{display:none!important}
+html[data-site-design="classic"] .retro-menu .samejima-guide{flex-direction:column;text-align:center}
+@media(max-width:650px){.samejima-standing .samejima-full{max-width:130px}.samejima-guide .samejima-portrait{width:64px;height:80px}html[data-site-design="classic"] .retro-menu .samejima-guide{flex-direction:row;text-align:left}}
