@@ -87,8 +87,6 @@ begin
  delete from novel_private.ai_requests where created_at<now()-interval '2 days';
  if exists(select 1 from novel_private.ai_requests where post_id=p_post_id) then return jsonb_build_object('ok',false,'reason','duplicate'); end if;
  if (select count(*) from novel_private.ai_requests where created_at>=now()-interval '24 hours')>=100
- or (select count(*) from novel_private.ai_requests where user_id=u and created_at>=now()-interval '24 hours')>=10
- or exists(select 1 from novel_private.ai_requests where user_id=u and created_at>=now()-interval '20 seconds')
  then return jsonb_build_object('ok',false,'reason','limit'); end if;
  insert into novel_private.ai_requests(post_id,user_id) values(p_post_id,u);
  select coalesce(jsonb_agg(t.body order by t.created_at,t.id),'[]'::jsonb) into recent from

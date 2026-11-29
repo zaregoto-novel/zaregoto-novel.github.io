@@ -34,7 +34,7 @@ function loadTurnstile(){
 }
 function captchaError(code){return "CAPTCHA認証エラー ("+String(code||"不明")+")。"+(String(code)==="110200"?"Cloudflareで zaregoto-novel.github.io が許可されているか確認してください。":"再読み込みしても続く場合はエラー番号をお知らせください。")}
 
-let chatAI=null;let db,widget,token="",session=null,submitting=false,reading=false,stamp="",open=false;
+let chatAI=null,chatData=[];let db,widget,token="",session=null,submitting=false,reading=false,stamp="",open=false;
 const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
 const enabled=()=>{send.disabled=!open||submitting||(!session&&!token)};
 async function verify(){
@@ -48,14 +48,15 @@ session=result.data.session;
 async function checkOpen(){
 const r=await db.rpc("community_status");
 const was=open;open=!r.error&&r.data===true;enabled();
-if(!open){posts.replaceChildren();stamp="";say(r.error?"交流機能の状態を確認できません。":"掲示板・チャットは現在休止中です。");}
+if(!open){chatData=[];if(chatAI)chatAI.clear();posts.replaceChildren();stamp="";say(r.error?"交流機能の状態を確認できません。":"掲示板・チャットは現在休止中です。");}
 else if(!was)say("投稿受付中。ハンドルネームで参加できます。");
 return open;
 }
 async function read(force=false){
 if(reading)return;reading=true;
 try{if(!await checkOpen())return;const r=await db.rpc("community_list",{p_room:room});if(r.error)throw r.error;
-const data=r.data||[],next=JSON.stringify(data.map(x=>x.id));
+const data=r.data||[];if(room==="chat"){chatData=data;if(chatAI){chatAI.setPosts(data);return}}
+const next=JSON.stringify(data.map(x=>x.id));
 if(next===stamp&&!force)return;stamp=next;posts.replaceChildren();
 if(!data.length)posts.append(el("p","まだ投稿はありません。"));
 for(const item of data){const a=el("article");a.className="community-post";
@@ -96,7 +97,7 @@ const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>400
 try{const sdk=await loadSupabase();db=sdk.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;if(room==="guest"){const ready=await db.rpc("community_guestbook_ready");if(ready.error||ready.data!==true){say("足跡帳はただいま準備中です。投稿受付開始までお待ちください。");return;}}refresh.disabled=false;refresh.onclick=()=>read(true);
 if(!session){await loadTurnstile();widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;enabled()},"expired-callback":()=>{token="";enabled()},"error-callback":code=>{token="";enabled();say(captchaError(code),true);return true}})}
 enabled();await read(true);
-if(room==="chat"&&window.NovelChatAI){chatAI=window.NovelChatAI.create({db,verify,isOpen:()=>open});chatAI.start().catch(()=>{});}
+if(room==="chat"&&window.NovelChatAI){chatAI=window.NovelChatAI.create({db,verify,isOpen:()=>open});chatAI.setPosts(chatData);chatAI.start().catch(()=>{});}
 // Refresh chat and check emergency status every 10 seconds in visible tabs.
 setInterval(()=>{if(document.hidden)return;if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
