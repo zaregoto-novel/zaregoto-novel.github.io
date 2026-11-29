@@ -1,0 +1,30 @@
+/* Light Ver TOP only; Dark Ver and entrance stay untouched. */
+.samejima-standing,.samejima-guide,.samejima-guide-cluster{display:none}
+html[data-site-design="classic"]:not([data-entrance="1"]) .hero:has(.samejima-standing){display:grid;grid-template-columns:minmax(105px,19%) minmax(0,1fr) minmax(105px,19%);gap:5px 12px;align-items:center;text-align:center}
+html[data-site-design="classic"]:not([data-entrance="1"]) .hero:has(.samejima-standing)>:not(.samejima-standing):not(.yukari-standing):not(.otaku-mascot){grid-column:2}
+html[data-site-design="classic"]:not([data-entrance="1"]) .samejima-standing{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-width:0;margin:0;grid-row:1/span 10}
+html[data-site-design="classic"] .samejima-standing-left{grid-column:1}
+html[data-site-design="classic"] .samejima-standing-right{grid-column:3}
+.samejima-standing img{width:100%;max-width:168px;height:auto;object-fit:contain}
+.samejima-standing figcaption{width:100%;border:3px double var(--line);padding:8px 5px;background:var(--paper);color:var(--ink);font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.samejima-standing figcaption strong,.samejima-guide strong{color:var(--accent);font-size:14px}
+html[data-site-design="classic"]:not([data-entrance="1"]) .samejima-guide{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:4px solid var(--head);padding:9px 12px;margin:10px 0;background:var(--paper);color:var(--ink);text-align:left;min-width:0}
+.samejima-guide>div{min-width:0;flex:1}
+.samejima-guide small{display:block;font-size:11px;opacity:1;color:var(--name)}
+.samejima-guide strong{display:block;margin:2px 0}
+.samejima-guide p{margin:4px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.samejima-guide a{font-size:12px;font-weight:bold}
+.samejima-guide img{width:80px;height:auto;object-fit:contain;flex:none}
+html[data-site-design="classic"]:not([data-entrance="1"]) .samejima-guide-cluster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.samejima-guide-cluster .samejima-guide{margin:0}
+.retro-menu .samejima-guide{padding:7px;font-size:12px}
+footer .samejima-guide{max-width:520px;margin:0 auto 12px}
+@media(max-width:650px){
+html[data-site-design="classic"]:not([data-entrance="1"]) .hero:has(.samejima-standing){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-site-design="classic"]:not([data-entrance="1"]) .hero:has(.samejima-standing)>:not(.samejima-standing):not(.yukari-standing):not(.otaku-mascot){grid-column:1/-1}
+html[data-site-design="classic"]:not([data-entrance="1"]) .samejima-standing{grid-row:auto;order:1;align-self:stretch}
+html[data-site-design="classic"] .samejima-standing-right{grid-column:2}
+.samejima-standing img{max-width:130px}
+.retro-menu .samejima-guide{grid-column:1/-1}
+html[data-site-design="classic"]:not([data-entrance="1"]) .samejima-guide-cluster{grid-template-columns:1fr}
+}
