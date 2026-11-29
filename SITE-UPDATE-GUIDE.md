@@ -32,3 +32,5 @@
 - ダークVerのゆかり追加イラストは yukari-welcome.webp / yukari-point.webp / yukari-present.webp / yukari-peace.webp / yukari-read.webp / yukari-invite.webp / yukari-cheer.webp / yukari-bye.webp。追加画像が未登録の場合は従来の高画質スプライトを表示する。画像を登録してもライトVerには表示しない。
 
 - ダークVerの追加ゆかり配置は site-design.js の extraYukari と mountYukari、otaku-theme.css の yukari-extra-placement で管理する。TOPの目次区切りと各話の本文外・交流ページに配置し、ライトVerでは非表示。登録済みの8種類の高画質WebPを再利用する。
+
+- SEO: 新規公開話には固有のタイトル・本文冒頭に基づく説明文、正規URL（designクエリなし）、OGP/Twitter共有情報をHTMLのheadに付ける。sitemap.xmlへ公開URLを追加。tools/update_seo.py を実行すれば既存の本文と明示的な紹介文を維持しつつ不足分を補完する。検索エンジン所有権確認用のタグやファイルは削除しない。
