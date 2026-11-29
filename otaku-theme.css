@@ -102,3 +102,21 @@ html[data-site-design="otaku"] body>footer{background:var(--paper);border:3px do
  html[data-site-design="otaku"] .retro-grid .retro-menu .retro-bar,html[data-site-design="otaku"] .c-max-side{grid-column:1/-1}
  html[data-site-design="otaku"] .retro-menu a{margin:0;overflow-wrap:anywhere}
 }
+
+/* Yukari: nine illustrated pose variants in a lightweight sprite atlas. */
+.yukari-guide,.yukari-guide-cluster{display:none}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .yukari-guide:not([hidden]){display:flex;align-items:center;gap:10px;min-width:0;margin:10px 0;padding:8px;border:2px ridge var(--line);background:repeating-linear-gradient(135deg,#9b4aa416 0 4px,transparent 4px 8px),var(--pale);box-shadow:0 0 0 1px var(--electric);text-align:left}
+html[data-site-design="otaku"] .yukari-guide .yukari-pose{display:block;flex:none;width:80px;height:74px;border:1px solid var(--hot);box-sizing:content-box;background-color:#200829;background-image:url("yukari-poses.webp?v=1");background-repeat:no-repeat;background-size:300% 300%;box-shadow:0 0 0 1px var(--electric)}
+html[data-site-design="otaku"] .yukari-guide>div{min-width:0;flex:1}
+html[data-site-design="otaku"] .yukari-guide .yukari-name{display:block;color:var(--electric);font:bold 10px/1.5 "MS PGothic",sans-serif;letter-spacing:.04em}
+html[data-site-design="otaku"] .yukari-guide strong{display:block;color:var(--hot);font-size:14px;line-height:1.4;margin:2px 0}
+html[data-site-design="otaku"] .yukari-guide p{font-size:12px;color:var(--ink);line-height:1.65;margin:3px 0;overflow-wrap:anywhere}
+html[data-site-design="otaku"] .yukari-guide a{font-size:12px;font-weight:bold;color:var(--link)}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .yukari-guide-cluster:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+html[data-site-design="otaku"] .yukari-guide-cluster .yukari-guide{margin:0}
+html[data-site-design="otaku"] .retro-menu .yukari-guide{flex-direction:column;text-align:center;gap:5px}
+html[data-site-design="otaku"] .retro-menu .yukari-guide>div{width:100%}
+html[data-site-design="otaku"] footer .yukari-guide{max-width:520px;margin:0 auto 12px}
+html[data-site-design="otaku"] main>h1+.yukari-guide{max-width:620px;margin:12px auto}
+html[data-site-design="otaku"] .yukari-guide[hidden],html[data-site-design="otaku"] .yukari-guide-cluster[hidden]{display:none!important}
+@media(max-width:580px){html[data-site-design="otaku"] .yukari-guide-cluster:not([hidden]){grid-template-columns:1fr}html[data-site-design="otaku"] .retro-menu .yukari-guide{grid-column:1/-1;flex-direction:row;text-align:left}}
