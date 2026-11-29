@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),room=document.body.dataset.room,cfg=window.COMMUNITY_CONFIG||{};
 const ownerMode=document.body.dataset.owner==="true",OWNER_NAME="鮫島辰三（人間）";
 const status=$("community-status"),form=$("post-form"),send=$("send"),refresh=$("refresh"),posts=$("posts");
-const say=(s,err=false)=>{status.textContent=s;status.classList.toggle("community-error",err)};
+const say=(s,err=false)=>{const omit=document.body.dataset.room==="chat"&&s==="投稿受付中。ハンドルネームで参加できます。";status.textContent=omit?"":s;status.hidden=omit;status.style.display=omit?"none":"";status.classList.toggle("community-error",err)};
 form.addEventListener("submit",e=>e.preventDefault());
 if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.url||"")||!cfg.key||!cfg.turnstileSiteKey)return;
 async function loadSupabase(){if(typeof window.NovelDB?.createClient!=="function")throw Error("サイト内接続プログラムが読み込まれていません");return window.NovelDB}
