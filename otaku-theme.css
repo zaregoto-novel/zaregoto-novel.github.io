@@ -31,3 +31,74 @@ html[data-site-design="otaku"] .owner-human-post :is(.community-meta,.chat-name,
 html[data-site-design="otaku"][data-otaku-light="1"] .owner-human-post :is(.community-meta,.chat-name,.chat-body,.post-title),html[data-site-design="otaku"][data-otaku-light="1"] .owner-human-post > p,html[data-site-design="otaku"][data-otaku-light="1"] .owner-human-name{color:#c00000!important}
 html[data-site-design="otaku"] body[data-room="chat"] #posts :is(.chat-ai-line,.chat-greeting-line) .chat-time{color:#59544b}
 @media(max-width:480px){html[data-site-design="otaku"] .otaku-mascot{gap:9px;padding:7px}html[data-site-design="otaku"] .otaku-mascot img{width:84px;height:93px}}
+
+
+/* C MAX: 2000s denpa / doujin personal site. Only the opt-in C skin changes. */
+html[data-site-design="otaku"]:not([data-entrance="1"]) body{
+ --bg:#050008;--paper:#10051d;--line:#ff42c9;--head:#26033d;--electric:#36f5ff;--hot:#ff64d9;--gold:#fff35a;
+ background-color:var(--bg);background-image:radial-gradient(circle at 2px 2px,#ff67db55 1px,transparent 1.6px),radial-gradient(circle at 14px 14px,#47efff38 1px,transparent 1.6px),repeating-linear-gradient(135deg,#280d361f 0 1px,transparent 1px 12px);background-size:32px 32px,32px 32px,auto;
+}
+html[data-site-design="otaku"][data-otaku-light="1"]:not([data-entrance="1"]) body{
+ --bg:#f5d9f6;--paper:#fff4ff;--line:#a82c8d;--head:#6d246b;--electric:#076c82;--hot:#a00073;--gold:#705100;
+ background-color:var(--bg);background-image:radial-gradient(circle at 2px 2px,#a82c8d40 1px,transparent 1.6px),radial-gradient(circle at 14px 14px,#076c8228 1px,transparent 1.6px);
+}
+html[data-site-design="otaku"] :is(body>header,body>main,body>footer){max-width:1000px}
+html[data-site-design="otaku"] body>header{background:var(--paper);border:3px ridge var(--line);box-shadow:0 0 0 1px var(--electric);margin-top:9px;padding:7px 12px}
+html[data-site-design="otaku"] body>header>a{color:var(--electric);font-weight:900;letter-spacing:.04em}
+html[data-site-design="otaku"] .site-design-controls button{border:3px outset var(--hot);font-weight:bold}
+.c-max-strip,.c-max-banners,.c-max-side{display:none}
+html[data-site-design="otaku"] .c-max-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;background:#130020;border:2px ridge #ff68d7;color:#72efff;font:bold 12px/1.5 "MS PGothic",sans-serif;padding:6px 10px;text-align:center;letter-spacing:.08em;margin-bottom:10px}
+html[data-site-design="otaku"] .c-max-strip b{color:#fff26b}
+html[data-site-design="otaku"] .hero:has(#access-counter){
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,30%);grid-template-rows:auto auto auto auto auto auto auto auto;gap:4px 14px;text-align:center;align-items:center;isolation:isolate;
+ border:5px ridge var(--line);padding:12px 16px 16px;margin:0 0 18px;background:repeating-linear-gradient(0deg,#9d3b9c13 0 1px,transparent 1px 5px),radial-gradient(ellipse at top right,#8a2d8440,transparent 65%),var(--paper);box-shadow:0 0 0 2px var(--electric),0 0 18px #ee35be55
+}
+html[data-site-design="otaku"] .hero:has(#access-counter)>:not(.otaku-mascot){grid-column:1}
+html[data-site-design="otaku"] .hero:has(#access-counter) .retro-welcome{font-size:clamp(12px,2.3vw,17px);background:var(--head);border:1px solid var(--electric);color:#fff;padding:4px}
+html[data-site-design="otaku"] .hero:has(#access-counter) .retro-ornament{letter-spacing:.35em;color:var(--gold);font-size:14px}
+html[data-site-design="otaku"] .hero:has(#access-counter) .label{font-size:11px;font-weight:bold;letter-spacing:.22em}
+html[data-site-design="otaku"] .hero:has(#access-counter) h1{font-size:clamp(30px,5.5vw,56px);line-height:1.12;letter-spacing:.05em;font-weight:950;margin:8px 0 12px;color:var(--hot);text-shadow:2px 2px 0 var(--bg),3px 3px 0 var(--electric),0 0 20px #ff46c870}
+html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot{
+ grid-column:2;grid-row:1/span 10;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center;max-width:none;width:100%;padding:12px 9px;margin:0;border:3px ridge var(--electric);background:repeating-linear-gradient(45deg,#8b359c13 0 7px,transparent 7px 14px),var(--pale);box-shadow:inset 0 0 0 2px var(--paper),0 0 0 1px var(--hot)
+}
+html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot::before{content:"♥ SITE MASCOT / 看板娘 ♥";font:bold 11px/1.6 monospace;color:var(--gold);letter-spacing:.06em}
+html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot img{width:min(100%,200px);height:auto;aspect-ratio:112/124;object-fit:contain;background:#14051e;border:3px ridge var(--hot);box-shadow:0 0 0 1px var(--electric)}
+html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot strong{font-size:clamp(17px,2.4vw,24px);color:var(--hot);text-shadow:1px 1px 0 var(--bg)}
+html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot p{background:var(--paper);border:1px dashed var(--hot);padding:8px;margin:8px 0;font-size:13px}
+html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot small{font-size:11px}
+html[data-site-design="otaku"] .access-counter-digits{border:4px ridge #ff49ca;box-shadow:0 0 7px #3ff1ff77;background:#050005}
+html[data-site-design="otaku"] .access-counter-digits span{color:#73ffdf;text-shadow:0 0 6px #00ffd9}
+html[data-site-design="otaku"] .hero-links a{display:inline-block;padding:6px 12px;background:var(--head);color:#fff;border:3px outset var(--line);text-decoration:none;font-weight:bold;font-size:14px}
+html[data-site-design="otaku"] .retro-grid{grid-template-columns:205px minmax(0,1fr);gap:16px}
+html[data-site-design="otaku"] .retro-grid .retro-panel{border:3px ridge var(--line);box-shadow:0 0 0 1px var(--electric);padding:12px}
+html[data-site-design="otaku"] .retro-bar{background:repeating-linear-gradient(135deg,#ffffff12 0 6px,transparent 6px 12px),linear-gradient(90deg,#46074d,#210943,#46074d);color:#fff;border-bottom:2px solid var(--electric);font-weight:bold;letter-spacing:.16em;padding:6px}
+html[data-site-design="otaku"] .retro-grid .retro-menu .retro-bar::before,html[data-site-design="otaku"] .retro-grid .retro-menu .retro-bar::after{content:" ★ ";color:#fff26b}
+html[data-site-design="otaku"] .retro-menu a{margin:3px 0;padding:6px 5px;border:2px outset var(--line);background:var(--pale);color:var(--link);font-weight:bold;font-size:13px;text-decoration:none}
+html[data-site-design="otaku"] .retro-menu a:hover{border-style:inset;color:var(--hot)}
+html[data-site-design="otaku"] .retro-menu a:focus-visible,html[data-site-design="otaku"] a:focus-visible,html[data-site-design="otaku"] button:focus-visible{outline:2px solid var(--electric);outline-offset:2px}
+html[data-site-design="otaku"] .c-max-side{display:block;color:var(--hot);border:1px dashed var(--electric);text-align:center;font:bold 11px/1.8 monospace;padding:8px 3px;margin-top:10px}
+html[data-site-design="otaku"] #latest-novel{border:2px dashed var(--hot);padding:12px;background:var(--pale);margin-bottom:15px}
+html[data-site-design="otaku"] #latest-novel h2{color:var(--hot);font-size:16px;border-bottom:1px solid var(--electric);padding-bottom:7px}
+html[data-site-design="otaku"] .new-mark{display:inline-block;transform:rotate(-5deg);font-weight:900;letter-spacing:.04em;border:2px outset #f5a62a;margin-right:8px}
+html[data-site-design="otaku"] .c-max-banners{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:11px 6px;margin:8px 0 14px;border-block:1px dashed var(--line)}
+html[data-site-design="otaku"] .c-max-banners a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:108px;height:36px;padding:2px 6px;font:bold 10px/1.15 monospace;border:3px ridge #da50e0;background:#210933;color:#7efaff;text-decoration:none;text-align:center}
+html[data-site-design="otaku"] .c-max-banners a:nth-child(even){background:#461247;color:#fff8a4;border-color:#45eafa}
+html[data-site-design="otaku"] .c-max-banners a span{color:#ff9ee9;font-size:9px}
+html[data-site-design="otaku"] :is(.crossover,#contents,.diary-entry,.community-post,.work-group){border-color:var(--line)}
+html[data-site-design="otaku"] :is(.crossover,#contents)>h2{color:var(--hot);border-bottom:3px double var(--electric);padding:4px 0}
+html[data-site-design="otaku"] .chapter:hover{background:var(--pale);color:var(--hot)}
+html[data-site-design="otaku"] .chapter small{color:var(--gold)}
+html[data-site-design="otaku"] .ai-banner{border:3px ridge var(--electric)}
+html[data-site-design="otaku"] .reader{color:var(--ink);padding:clamp(14px,3vw,28px);line-height:2.15}
+html[data-site-design="otaku"] body>footer{background:var(--paper);border:3px double var(--line);margin-bottom:14px}
+@media(max-width:650px){
+ html[data-site-design="otaku"] .hero:has(#access-counter){display:flex;flex-direction:column;padding:10px;gap:5px}
+ html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:6px}
+ html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot::before{flex:0 0 100%}
+ html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot img{width:100px}
+ html[data-site-design="otaku"] .hero:has(#access-counter) .otaku-mascot>div{flex:1;min-width:135px}
+ html[data-site-design="otaku"] .retro-grid{grid-template-columns:1fr}
+ html[data-site-design="otaku"] .retro-grid .retro-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ html[data-site-design="otaku"] .retro-grid .retro-menu .retro-bar,html[data-site-design="otaku"] .c-max-side{grid-column:1/-1}
+ html[data-site-design="otaku"] .retro-menu a{margin:0;overflow-wrap:anywhere}
+}
