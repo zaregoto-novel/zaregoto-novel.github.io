@@ -32,7 +32,7 @@ window.NovelDB=Object.freeze({createClient(url,key,options={}){
   }
   refreshing=(persist&&navigator.locks?.request?navigator.locks.request(storageKey,work):work()).finally(()=>{refreshing=null});return refreshing;
  }
- const allowed=new Set(["community_status","community_list","community_post","community_is_moderator","community_set_enabled","community_moderation_list","community_moderate","community_guestbook_ready","community_ai_presence","community_ai_claim"]);
+ const allowed=new Set(["community_status","community_list","community_post","community_is_moderator","community_set_enabled","community_moderation_list","community_moderate","community_guestbook_ready","community_ai_presence","community_ai_claim","community_chat_join","community_chat_heartbeat","community_chat_leave","community_chat_roster"]);
  return {
   auth:{
    getSession:ensure,

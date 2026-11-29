@@ -100,7 +100,7 @@ if(room==="chat"&&window.NovelChatAI){chatAI=window.NovelChatAI.create({db,verif
 // Refresh chat and check emergency status every 10 seconds in visible tabs.
 setInterval(()=>{if(document.hidden)return;if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
-form.addEventListener("submit",async e=>{e.preventDefault();if(!open||submitting||!form.reportValidity())return;submitting=true;enabled();
+form.addEventListener("submit",async e=>{e.preventDefault();if(!open||submitting||!form.reportValidity())return;if(room==="chat"&&chatAI&&!chatAI.beforePost())return;submitting=true;enabled();
 try{let image=null;let body=$("message").value.trim();if(room==="art"){const method=$("art-method")?.value;if(!["手描き・デジタル制作","AI生成・AI補助"].includes(method))throw Error("制作方法を選択してください。");body="【制作方法："+method+"】\n"+body;if(body.length>2000)throw Error("コメントが長すぎます。");image=await artData($("art").files[0]);say("画像を非公開の承認待ちとして送信しています。");}await verify();
 const r=await db.rpc("community_post",{p_room:room,p_nickname:$("nickname").value.trim()||"名無し",p_subject:$("subject")?.value.trim()||"",p_body:body,p_image:image});if(r.error)throw r.error;
 if(room==="chat"&&chatAI)chatAI.afterPost(r.data,body);

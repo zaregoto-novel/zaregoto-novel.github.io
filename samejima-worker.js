@@ -14,11 +14,12 @@ export default {
   if(origin!==ORIGIN)return send({ok:false,reason:"origin"},403);
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
   const path=new URL(request.url).pathname;
-  if(path==="/health"&&request.method==="GET")return send({ok:!!env.AI});
+  if(path==="/health"&&request.method==="GET")return send({ok:!!env.AI,version:"3"});
   if(path!=="/reply"||request.method!=="POST")return send({ok:false},404);
   if(!env.AI)return send({ok:false,reason:"not_ready"},503);
   const auth=request.headers.get("Authorization")||"";
   if(!/^Bearer [A-Za-z0-9._-]{30,4096}$/.test(auth))return send({ok:false,reason:"auth"},401);
+  let stage="request";
   try{
    if(Number(request.headers.get("Content-Length")||0)>256)return send({ok:false},413);
    const reader=request.body?.getReader();if(!reader)return send({ok:false},400);
@@ -26,17 +27,20 @@ export default {
    const bytes=new Uint8Array(size);let off=0;for(const part of parts){bytes.set(part,off);off+=part.length}
    const body=JSON.parse(new TextDecoder().decode(bytes));
    if(!Number.isSafeInteger(body.id)||body.id<=0)return send({ok:false},400);
+   stage="database_transport";
    const r=await fetch(DB+"/rest/v1/rpc/community_ai_claim",{method:"POST",headers:{apikey:KEY,Authorization:auth,"Content-Type":"application/json"},body:JSON.stringify({p_post_id:body.id}),redirect:"error",signal:AbortSignal.timeout(12000)});
-   if(!r.ok)return send({ok:false,reason:"auth_or_setup"},403);
+   if(!r.ok){const error=await r.json().catch(()=>({}));const code=typeof error.code==="string"&&/^[A-Za-z0-9]{1,12}$/.test(error.code)?error.code.toLowerCase():"unknown";return send({ok:false,reason:"db_"+r.status+"_"+code},403);}
+   stage="database_json";
    const claim=await r.json();if(claim?.ok!==true)return send({ok:false,reason:claim?.reason||"unavailable"});
    if(typeof claim.message!=="string"||claim.message.length>300)return send({ok:false,reason:"invalid"},400);
    const prior=(Array.isArray(claim.history)?claim.history:[]).slice(-3).map(x=>String(x).slice(0,300));
+   stage="model";
    let result;try{result=await env.AI.run(MODEL,{messages:[{role:"system",content:SYSTEM},{role:"user",content:"過去の本人の発言（参考）: "+JSON.stringify(prior)+"\n今回の発言: "+claim.message}],max_completion_tokens:384,temperature:0.7,stream:false});}catch(e){const m=String(e?.message||"");const code=m.match(/\b(?:3040|5028|5035|4006|429)\b/)?.[0]||"";console.warn("AI inference failed",code||"unknown");return send({ok:false,reason:code?"model_"+code:"model_failure"},503);}
    const content=result?.choices?.[0]?.message?.content??result?.response;
    const answer=typeof content==="string"?content.trim().slice(0,450):"";
    if(!answer)return send({ok:false,reason:"empty_model_reply"},503);
    // Display as plain text, not HTML or actionable links.
    return send({ok:true,reply:answer.replace(/https?:\/\/\S+/gi,"[リンク省略]")});
-  }catch{return send({ok:false,reason:"unavailable"},503)}
+  }catch{return send({ok:false,reason:stage+"_failure"},503)}
  }
 };
