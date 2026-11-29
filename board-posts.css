@@ -1,0 +1,31 @@
+/* Shared board layout: highlight existing posts and the new-post form, without changing other pages. */
+body:is([data-room="review"],[data-room="guest"],[data-room="talk"],[data-room="art"]){
+ --board-bg:#edf5ff;--board-card:#f8fbff;--board-edge:#527daa;--board-head:#254e78;--board-title:#d5e7fa;--board-ink:#22364e;--board-meta:#365876;
+ --compose-bg:#fff4d9;--compose-edge:#a16d28;--compose-head:#80541e;--compose-ink:#513719;--compose-input:#fffefa;
+}
+body:is([data-room="review"],[data-room="guest"],[data-room="talk"],[data-room="art"]).dark{
+ --board-bg:#132739;--board-card:#1c3449;--board-edge:#77b7e4;--board-head:#285b83;--board-title:#25455e;--board-ink:#edf6ff;--board-meta:#b1d6f5;
+ --compose-bg:#382b1a;--compose-edge:#e1b66c;--compose-head:#80541e;--compose-ink:#ffedca;--compose-input:#251e15;
+}
+html[data-site-design="otaku"] body:is([data-room="review"],[data-room="guest"],[data-room="talk"],[data-room="art"]){
+ --board-bg:#092634;--board-card:#123442;--board-edge:#66f5ff;--board-head:#18435f;--board-title:#1c4b60;--board-ink:#e6faff;--board-meta:#a7e5f4;
+ --compose-bg:#352514;--compose-edge:#ffd56a;--compose-head:#76501b;--compose-ink:#fff1cf;--compose-input:#281d11;
+}
+html[data-site-design="otaku"][data-otaku-light="1"] body:is([data-room="review"],[data-room="guest"],[data-room="talk"],[data-room="art"]){
+ --board-bg:#e4f5ff;--board-card:#f8fcff;--board-edge:#267da3;--board-head:#24547e;--board-title:#d1eaf7;--board-ink:#20364e;--board-meta:#365876;
+ --compose-bg:#fff4d9;--compose-edge:#a16d28;--compose-head:#80541e;--compose-ink:#513719;--compose-input:#fffefa;
+}
+body[data-room] .board-post-heading{margin:0;padding:8px 10px;background:var(--board-head);color:white;border:2px solid var(--board-edge);border-bottom:0;font-weight:bold;font-size:16px;line-height:1.5}
+body[data-room] #posts.board-posts{background:var(--board-bg);color:var(--board-ink);border:2px solid var(--board-edge);padding:10px;min-height:75px;overflow-wrap:anywhere}
+body[data-room] #posts.board-posts .community-post{background:var(--board-card);color:var(--board-ink);border:1px solid var(--board-edge);margin:0 0 10px}
+body[data-room] #posts.board-posts .community-post:last-child{margin-bottom:0}
+body[data-room] #posts.board-posts .community-post .post-title{background:var(--board-title);color:var(--board-ink);font-size:16px}
+body[data-room] #posts.board-posts .community-post .community-meta{color:var(--board-meta);font-size:13px}
+body[data-room] #posts.board-posts .community-post .post-date{color:var(--board-meta);font-size:12px}
+body[data-room] #posts.board-posts p{font-size:16px;line-height:1.75}
+body[data-room="art"] #posts.board-posts .community-post{margin:0;min-width:0}
+body[data-room] #post-form.board-compose{background:var(--compose-bg);color:var(--compose-ink);border:2px solid var(--compose-edge)}
+body[data-room] #post-form.board-compose::before{background:var(--compose-head);color:white;border-bottom:1px solid var(--compose-edge);font-size:16px}
+body[data-room] #post-form.board-compose label{font-size:16px}
+body[data-room] #post-form.board-compose :is(input:not([type=checkbox]),textarea,select){font-size:16px;background:var(--compose-input);color:var(--compose-ink);border-color:var(--compose-edge)}
+body[data-room] #post-form.board-compose #send{font-size:16px;font-weight:bold;background:var(--compose-head);color:white;border:2px outset var(--compose-edge);padding:7px 18px}
