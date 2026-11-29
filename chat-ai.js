@@ -70,7 +70,7 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
   await poll();if(ready&&!joined)roomSay("名前を入力して入室してください。空欄なら名無しになります。");
   setInterval(()=>{if(!busy)poll().catch(()=>{})},10000);
   if(!valid){say("AI管理人は準備中です。通常チャットは利用できます。");return}
-  try{const r=await fetch(url+"/health",{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(5000)});const d=await r.json();available=r.ok&&d.ok===true&&d.version==="4";say(available?"AI応答を希望する場合はチェックしてください。":d.ok===true?"AIサーバーの最新版（v4）の再配信が必要です。":"AI管理人は現在お休み中です。");}catch{say("AI管理人に接続できません。通常チャットは利用できます。")}
+  try{const r=await fetch(url+"/health",{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(5000)});const d=await r.json();available=r.ok&&d.ok===true&&d.version==="5";say(available?"AI応答を希望する場合はチェックしてください。":d.ok===true?"AIサーバーの最新版（v5）の再配信が必要です。":"AI管理人は現在お休み中です。");}catch{say("AI管理人に接続できません。通常チャットは利用できます。")}
   buttons();
  }
  return {start,beforePost:()=>{if(!ready)return true;if(joined)return true;roomSay("発言する前に入室するボタンを押してください。");join.focus();return false},afterPost:(id,body)=>{reply(id,body).catch(()=>{})}};
