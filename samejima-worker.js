@@ -28,7 +28,8 @@ export default {
    const body=JSON.parse(new TextDecoder().decode(bytes));
    if(!Number.isSafeInteger(body.id)||body.id<=0)return send({ok:false},400);
    stage="database_transport";
-   const r=await fetch(DB+"/rest/v1/rpc/community_ai_claim",{method:"POST",headers:{apikey:KEY,Authorization:auth,"Content-Type":"application/json"},body:JSON.stringify({p_post_id:body.id}),redirect:"error",signal:AbortSignal.timeout(12000)});
+   const r=await fetch(DB+"/rest/v1/rpc/community_ai_claim",{method:"POST",headers:{apikey:KEY,Authorization:auth,"Content-Type":"application/json"},body:JSON.stringify({p_post_id:body.id}),redirect:"manual",signal:AbortSignal.timeout(12000)});
+   if(r.status>=300&&r.status<400)return send({ok:false,reason:"database_unexpected_redirect"},503);
    if(!r.ok){const error=await r.json().catch(()=>({}));const code=typeof error.code==="string"&&/^[A-Za-z0-9]{1,12}$/.test(error.code)?error.code.toLowerCase():"unknown";return send({ok:false,reason:"db_"+r.status+"_"+code},403);}
    stage="database_json";
    const claim=await r.json();if(claim?.ok!==true)return send({ok:false,reason:claim?.reason||"unavailable"});
@@ -41,6 +42,6 @@ export default {
    if(!answer)return send({ok:false,reason:"empty_model_reply"},503);
    // Display as plain text, not HTML or actionable links.
    return send({ok:true,reply:answer.replace(/https?:\/\/\S+/gi,"[リンク省略]")});
-  }catch{return send({ok:false,reason:stage+"_failure"},503)}
+  }catch(e){const type=e?.name==="TimeoutError"||e?.name==="AbortError"?"timeout":e?.name==="TypeError"?"type_error":"failure";return send({ok:false,reason:stage+"_"+type},503)}
  }
 };
