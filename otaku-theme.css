@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=Mochiy+Pop+One&family=Rampart+One&family=Reggae+One&display=swap");
 /* C: electric otaku personal homepage, opt-in only. */
 .site-design-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
 .site-design-controls button{white-space:nowrap;font-size:12px}
@@ -142,4 +143,38 @@ html[data-site-design="otaku"] .yukari-standing figcaption strong{color:var(--ho
  html[data-site-design="otaku"] .hero:has(#access-counter)>.yukari-standing-left{grid-column:1}
  html[data-site-design="otaku"] .hero:has(#access-counter)>.yukari-standing-right{grid-column:2}
  html[data-site-design="otaku"] .yukari-standing-art{max-width:130px}
+}
+
+
+/* C MAX typography: selected sample C / A / E / B. Classic and entrance unchanged. */
+html[data-site-design="otaku"]:not([data-entrance="1"]){
+ --otaku-font-title:"Rampart One","MS PGothic","Yu Gothic",sans-serif;
+ --otaku-font-menu:"DotGothic16","MS Gothic","Yu Gothic",sans-serif;
+ --otaku-font-yukari:"Mochiy Pop One","MS PGothic","Yu Gothic",sans-serif;
+ --otaku-font-news:"Reggae One","MS PGothic","Yu Gothic",sans-serif;
+}
+html[data-site-design="otaku"]:not([data-entrance="1"]) :is(body>header>a,main>h1,.community-title,.hero h1),
+html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter) h1{
+ font-family:var(--otaku-font-title);font-weight:400;letter-spacing:.015em;
+}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter) h1{
+ font-size:clamp(28px,4.8vw,52px);line-height:1.22;overflow-wrap:anywhere;
+}
+html[data-site-design="otaku"]:not([data-entrance="1"]) :is(.retro-menu a,.retro-bar,.site-design-controls a,button,.hero-links a,.page-nav a,.community-nav a,.c-max-banners a,.c-max-banners a span,.c-max-side,.chapter small,.label){
+ font-family:var(--otaku-font-menu);font-weight:400;
+}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .retro-menu a{font-size:14px;line-height:1.55}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .c-max-banners a{font-size:11px}
+html[data-site-design="otaku"]:not([data-entrance="1"]) :is(.yukari-guide .yukari-name,.yukari-guide strong,.yukari-guide p,.yukari-guide a,.yukari-standing figcaption,.yukari-standing figcaption strong,.otaku-mascot strong,.otaku-mascot p,.otaku-mascot small),
+html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter) .otaku-mascot :is(strong,p,small){
+ font-family:var(--otaku-font-yukari);font-weight:400;letter-spacing:0;
+}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .yukari-guide p{line-height:1.8}
+html[data-site-design="otaku"]:not([data-entrance="1"]) :is(.new-mark,.retro-news,#latest-novel h2,.c-max-strip,.c-max-strip b,.retro-welcome,.ai-banner-kicker,.ai-banner strong),
+html[data-site-design="otaku"]:not([data-entrance="1"]) .hero:has(#access-counter) .retro-welcome{
+ font-family:var(--otaku-font-news);font-weight:400;letter-spacing:.02em;
+}
+html[data-site-design="otaku"]:not([data-entrance="1"]) .reader,
+html[data-site-design="otaku"]:not([data-entrance="1"]) .reader :is(p,h2,h3){
+ font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
 }
