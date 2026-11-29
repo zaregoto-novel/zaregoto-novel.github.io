@@ -1,11 +1,23 @@
 "use strict";
-function renderUnifiedChat(container,publicPosts,systemEvents,privateReplies){
+// Stable pseudorandom color per public nickname; no personal identifiers are exposed.
+function chatColor(name){
+ const palette=[["#8b2525","#ffb6ae"],["#24569a","#a8caff"],["#22613b","#a4e1b8"],["#75418e","#e3b6ff"],["#8a4b12","#ffc48c"],["#14636a","#a0e4e8"],["#a12e65","#ffb2dc"],["#484a9c","#c3c5ff"],["#686017","#e4df95"],["#8a3b52","#ffb9c9"],["#376223","#c6e9a7"],["#306b83","#a8d9ec"]];
+ let h=2166136261;for(const ch of name){h=Math.imul(h^ch.codePointAt(0),16777619);}
+ return palette[(h>>>0)%palette.length];
+}
+function shortChatReply(value){
+ const t=String(value||"").replace(/\s+/g," ").trim();
+ const chars=Array.from(t);if(chars.length<=65)return t;
+ const first=t.match(/^.{1,64}?[。！？!?]/u)?.[0];return first||chars.slice(0,64).join("")+"…";
+}
+
+function renderUnifiedChat(container,publicPosts,systemEvents,privateReplies,showAI=true){
  const visible=new Set(publicPosts.map(p=>String(p.id)));
  const items=[];
  for(const p of publicPosts){if(typeof p.body==="string")items.push({kind:"human",id:String(p.id),at:Date.parse(p.created_at)||0,name:String(p.nickname||"名無し"),body:p.body})}
- for(const e of systemEvents){if(typeof e.nickname==="string"&&["join","leave"].includes(e.kind))items.push({kind:"system",id:String(e.id),at:Date.parse(e.created_at)||0,body:e.nickname+" さんが"+(e.kind==="join"?"入室しました。":"退室しました。")})}
- for(const a of privateReplies){if(visible.has(String(a.postId)))items.push({kind:"ai",id:String(a.postId),at:a.at,name:"鮫島辰三（AI）",body:a.body})}
- items.sort((a,b)=>b.at-a.at||(a.kind===b.kind?Number(b.id)-Number(a.id):({ai:2,human:1,system:0}[b.kind]-{ai:2,human:1,system:0}[a.kind])));
+ for(const e of systemEvents){if(typeof e.nickname==="string"&&["join","leave"].includes(e.kind)){const at=Date.parse(e.created_at)||0;items.push({kind:"system",id:String(e.id),at,body:e.nickname+" さんが"+(e.kind==="join"?"入室しました。":"退室しました。")});if(showAI)items.push({kind:"greeting",id:String(e.id),at:at+1,name:"鮫島辰三（AI）",body:e.nickname+(e.kind==="join"?"さん、いらっしゃい。":"さん、また来てな。")})}}
+ for(const a of privateReplies){if(showAI&&visible.has(String(a.postId)))items.push({kind:"ai",id:String(a.postId),at:a.at,name:"鮫島辰三（AI）",body:a.body})}
+ items.sort((a,b)=>b.at-a.at||(a.kind===b.kind?Number(b.id)-Number(a.id):({ai:3,greeting:2,human:1,system:0}[b.kind]-{ai:3,greeting:2,human:1,system:0}[a.kind])));
  const sig=JSON.stringify(items);
  if(container.dataset.chatSignature===sig)return;
  container.dataset.chatSignature=sig;container.replaceChildren();
@@ -14,7 +26,7 @@ function renderUnifiedChat(container,publicPosts,systemEvents,privateReplies){
  for(const item of items){
   const a=el("article","community-post chat-"+item.kind+"-line");
   if(item.kind==="system"){a.append(el("span","chat-system-event","【システム】 "+item.body))}
-  else{a.append(el("strong","chat-name",item.name+" ＞ "),el("span","chat-body",item.body));if(item.kind==="ai")a.append(el("small","chat-private-label","（自分のみ）"))}
+  else{if(item.kind==="human"){const colors=chatColor(item.name);a.style.setProperty("--speaker-light",colors[0]);a.style.setProperty("--speaker-dark",colors[1]);}a.append(el("strong","chat-name",item.name+" ＞ "),el("span","chat-body",item.body));if(item.kind==="ai")a.append(el("small","chat-private-label","（自分のみ）"));if(item.kind==="greeting")a.append(el("small","chat-private-label","（自動挨拶）"))}
   if(item.at)a.append(el("span","chat-time","("+new Date(item.at).toLocaleTimeString("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit"})+")"));
   container.append(a);
  }
@@ -24,12 +36,12 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
  const el=id=>document.getElementById(id),status=el("ai-status"),join=el("ai-join"),leave=el("chat-leave"),consent=el("ai-consent"),log=el("posts"),name=el("nickname"),roomStatus=el("room-status"),roster=el("chat-roster");
  const url=String(window.NOVEL_AI_ENDPOINT||"").replace(/\/$/,"");
  let publicPosts=[],systemEvents=[],privateReplies=[];
- const render=()=>{if(isOpen())renderUnifiedChat(log,publicPosts,systemEvents,privateReplies)};
+ const render=()=>{if(isOpen())renderUnifiedChat(log,publicPosts,systemEvents,privateReplies,!consent.checked)};
  let ready=false,joined=false,available=false,pending=false,busy=false,polling=false,count=0,lastBeat=0,ownName="";
  const say=s=>{status.textContent=s};const roomSay=s=>{roomStatus.textContent=s};
  const errCode=r=>{const e=r?.error;return e?((e.status?"HTTP "+e.status+" / ":"")+(e.code||"unknown")):"invalid_response"};
  const valid=/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(url);
- function buttons(){join.disabled=busy||!ready||!isOpen()||joined;leave.disabled=busy||!ready||!joined;name.readOnly=joined;consent.disabled=!available;}
+ function buttons(){join.disabled=busy||!ready||!isOpen()||joined;leave.disabled=busy||!ready||!joined;name.readOnly=joined;consent.disabled=false;}
  function setJoined(n){joined=typeof n==="string"&&n.length>0;ownName=joined?n:"";if(joined)name.value=ownName;buttons()}
  function draw(data){
   const names=Array.isArray(data.names)?data.names.filter(n=>typeof n==="string"):[];
@@ -65,15 +77,15 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
   try{const r=await db.rpc("community_chat_leave");if(r.error||r.data!==true)throw Error();setJoined("");roomSay(nick+" さんが退室しました。");await poll()}catch{roomSay("退室処理に失敗しました。もう一度お試しください。")}finally{busy=false;buttons()}
  }
  async function reply(id,body){
-  if(!available||!ready||!isOpen()||!joined||!consent.checked||pending)return;
-  if(count>1&&!/(鮫島|AI管理人|@ai)/i.test(body))return;
+  if(!available||!ready||!isOpen()||!joined||consent.checked||pending)return;
+  if(count>1&&!/鮫島AI/i.test(body))return;
   pending=true;say("鮫島辰三（AI）が返答を考えています…");
   try{
    const s=await db.auth.getSession();const jwt=s.data.session?.access_token;if(!jwt){say("AI認証が切れています。再入室してください。");return}
    const r=await fetch(url+"/reply",{method:"POST",headers:{Authorization:"Bearer "+jwt,"Content-Type":"application/json"},body:JSON.stringify({id}),credentials:"omit",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(45000)});
-   const data=await r.json();if(!isOpen()||!joined||!consent.checked)return;
+   const data=await r.json();if(!isOpen()||!joined||consent.checked)return;
    if(data.ok===true&&typeof data.reply==="string"){
-    privateReplies.push({postId:id,body:data.reply,at:Date.now()});privateReplies=privateReplies.slice(-30);render();say("鮫島辰三（AI）が返信しました。");
+    privateReplies.push({postId:id,body:shortChatReply(data.reply),at:Date.now()});privateReplies=privateReplies.slice(-30);render();say("鮫島辰三（AI）が返信しました。");
    }else{
     const code=typeof data.reason==="string"&&/^[a-z0-9_]{1,50}$/.test(data.reason)?data.reason:"http_"+r.status;
     const msg={limit:"サイト全体のAI利用上限（24時間100回）です。",human_chat:"人間同士の会話を優先しています。",post_not_public:"確認待ち・非公開の投稿にはAIは返信しません。",post_not_found_or_not_owned:"投稿IDと認証を照合できませんでした。",post_expired:"投稿から時間が経過しました。",not_joined:"入室状態を確認できません。再入室してください。",duplicate:"この投稿はAI処理済みです。"}[code]||"今回はAI応答できませんでした。";
@@ -82,11 +94,13 @@ window.NovelChatAI=Object.freeze({create({db,verify,isOpen}){
   }catch{say("AI応答の通信または応答解析に失敗しました。通常の投稿は完了しています。（原因コード：client_network_or_json）")}finally{pending=false}
  }
  async function start(){
+  try{consent.checked=localStorage.getItem("samejima-ai-optout")==="1"}catch{}
+  consent.onchange=()=>{try{localStorage.setItem("samejima-ai-optout",consent.checked?"1":"0")}catch{}render();say(consent.checked?"AI応答を停止しています。":available?"AI応答は有効です。複数人の時は鮫島AIと呼んでください。":"AIサーバーに接続できていません。")};
   join.onclick=enter;leave.onclick=exit;buttons();roomSay("入室者一覧を取得中…");
   await poll();if(ready&&!joined)roomSay("名前を入力して入室してください。空欄なら名無しになります。");
   setInterval(()=>{if(!busy)poll().catch(()=>{})},10000);
   if(!valid){say("AI管理人は準備中です。通常チャットは利用できます。");return}
-  try{const r=await fetch(url+"/health",{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(5000)});const d=await r.json();available=r.ok&&d.ok===true&&d.version==="5";say(available?"AI応答を希望する場合はチェックしてください。":d.ok===true?"AIサーバーの最新版（v5）の再配信が必要です。":"AI管理人は現在お休み中です。");}catch{say("AI管理人に接続できません。通常チャットは利用できます。")}
+  try{const r=await fetch(url+"/health",{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(5000)});const d=await r.json();available=r.ok&&d.ok===true&&["5","6"].includes(d.version);say(available?(consent.checked?"AI応答を停止しています。":"AI応答は有効です。複数人の時は鮫島AIと呼んでください。"):d.ok===true?"AIサーバーの再配信が必要です。":"AI管理人は現在お休み中です。");}catch{say("AI管理人に接続できません。通常チャットは利用できます。")}
   buttons();
  }
  return {start,setPosts:data=>{publicPosts=Array.isArray(data)?data:[];render()},clear:()=>{publicPosts=[];systemEvents=[];privateReplies=[];delete log.dataset.chatSignature;log.replaceChildren()},beforePost:()=>{if(!ready)return true;if(joined)return true;roomSay("発言する前に入室するボタンを押してください。");join.focus();return false},afterPost:(id,body)=>{reply(id,body).catch(()=>{})}};

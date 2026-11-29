@@ -83,7 +83,7 @@ begin
  if not exists(select 1 from novel_private.posts p where p.id=p_post_id and p.author_id=u and p.approved and not p.hidden) then return jsonb_build_object('ok',false,'reason','post_not_public'); end if;
  if not exists(select 1 from novel_private.posts p where p.id=p_post_id and p.author_id=u and p.created_at>=now()-interval '2 minutes') then return jsonb_build_object('ok',false,'reason','post_expired'); end if;
  select count(*)::integer into n from novel_private.ai_presence where nickname is not null and seen_at>=now()-interval '90 seconds';
- if n>1 and msg !~ '(鮫島|AI管理人|@AI|@ai)' then return jsonb_build_object('ok',false,'reason','human_chat'); end if;
+ if n>1 and msg !~* '鮫島AI' then return jsonb_build_object('ok',false,'reason','human_chat'); end if;
  delete from novel_private.ai_requests where created_at<now()-interval '2 days';
  if exists(select 1 from novel_private.ai_requests where post_id=p_post_id) then return jsonb_build_object('ok',false,'reason','duplicate'); end if;
  if (select count(*) from novel_private.ai_requests where created_at>=now()-interval '24 hours')>=100
