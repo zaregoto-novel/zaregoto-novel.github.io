@@ -17,7 +17,8 @@ returns jsonb language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid(); nick text:=coalesce(nullif(btrim(p_nickname),''),'名無し'); prior text;
 begin
  if u is null or not public.community_status() then return jsonb_build_object('ok',false,'reason','closed'); end if;
- if char_length(nick)>24 or nick ~* '(管理人|鮫島辰三|admin|moderator|システム|system|https?://|www[.]|@|[[:cntrl:]])' or nick ~ '(.)\1{9,}' then return jsonb_build_object('ok',false,'reason','invalid_name'); end if;
+ if public.community_is_moderator() then nick:='鮫島辰三（人間）';
+ elsif char_length(nick)>24 or nick ~* '(管理人|鮫島辰三|鮫島AI|admin|moderator|システム|system|https?://|www[.]|@|[[:cntrl:]])' or nick ~ '(.)\1{9,}' then return jsonb_build_object('ok',false,'reason','invalid_name'); end if;
  perform pg_catalog.pg_advisory_xact_lock(1475771765::bigint);
  delete from novel_private.ai_presence where seen_at<now()-interval '90 seconds';
  delete from novel_private.chat_presence_events where created_at<now()-interval '2 days';

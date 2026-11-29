@@ -79,3 +79,8 @@ body[data-room="chat"] #posts .community-post:last-child{border-bottom:0}
 .chat-body{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:620px){header,main,footer{padding:10px}.retro-grid{grid-template-columns:1fr}.retro-menu{grid-template-columns:1fr 1fr}.community-form{padding:10px}.community-form::before{margin:-10px -10px 2px}.reader{padding:14px 12px}.community-title{letter-spacing:.05em}}
 @media(max-width:420px){body[data-room="art"] #posts{grid-template-columns:1fr}}
+
+/* Verified human administrator: red, reserved server-side. */
+.owner-human-post .community-meta,.owner-human-post .chat-name,.owner-human-post .chat-body,.owner-human-post .post-title,.owner-human-post > p,.owner-human-name{color:#c00000!important;font-weight:bold}
+body.dark .owner-human-post .community-meta,body.dark .owner-human-post .chat-name,body.dark .owner-human-post .chat-body,body.dark .owner-human-post .post-title,body.dark .owner-human-post > p,body.dark .owner-human-name{color:#ff6464!important}
+.chat-roster-name{color:var(--speaker-light)}body.dark .chat-roster-name{color:var(--speaker-dark)}

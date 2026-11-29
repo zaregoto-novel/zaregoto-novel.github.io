@@ -2,12 +2,14 @@
 // Small REST client for this site's fixed RPC/auth operations. No external SDK.
 window.NovelDB=Object.freeze({createClient(url,key,options={}){
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error("公開接続設定が不正です");
- const persist=options.auth?.persistSession!==false;
+ const ownerPosting=options.auth?.ownerPosting===true;
+ const persist=!ownerPosting&&options.auth?.persistSession!==false;
  const storageKey="novel-community-session-v1:"+url;
  let current=null,refreshing=null;
  function valid(s){return !!(s&&typeof s.access_token==="string"&&typeof s.refresh_token==="string"&&Number.isFinite(s.expires_at))}
  function getStored(){try{const s=JSON.parse(localStorage.getItem(storageKey)||"null");return valid(s)?s:null}catch{return null}}
  if(persist)current=getStored();
+ function ownerSession(){try{const s=JSON.parse(sessionStorage.getItem("novel-owner-posting-v1")||"null");return s&&typeof s.access_token==="string"&&Number.isFinite(s.expires_at)&&s.expires_at>Math.floor(Date.now()/1000)+30?s:null}catch{return null}}
  function save(s){current=valid(s)?s:null;if(persist)try{if(current)localStorage.setItem(storageKey,JSON.stringify(current));else localStorage.removeItem(storageKey)}catch{}}
  async function request(path,body,bearer,method="POST"){
   try{
@@ -22,6 +24,7 @@ window.NovelDB=Object.freeze({createClient(url,key,options={}){
  function sessionFrom(data){if(!data||typeof data.access_token!=="string"||typeof data.refresh_token!=="string")return null;const s={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Number(data.expires_at)||Math.floor(Date.now()/1000)+Number(data.expires_in||3600)};return valid(s)?s:null}
  async function authRequest(path,body){const r=await request(path,body);if(r.error)return {data:{session:null},error:r.error};const s=sessionFrom(r.data);if(!s)return {data:{session:null},error:{code:"missing_session",message:"認証セッションがありません"}};save(s);return {data:{session:s},error:null}}
  async function ensure(){
+  if(ownerPosting)return {data:{session:ownerSession()},error:null};
   if(refreshing)return refreshing;
   async function work(){
    if(persist){const latest=getStored();if(latest)current=latest}
@@ -37,8 +40,8 @@ window.NovelDB=Object.freeze({createClient(url,key,options={}){
   auth:{
    getSession:ensure,
    signInAnonymously({options}={}){if(!persist||!options?.captchaToken)return Promise.resolve({data:{session:null},error:{code:"captcha_required"}});return authRequest("/auth/v1/signup",{data:{},gotrue_meta_security:{captcha_token:options.captchaToken}})},
-   signInWithPassword({email,password,options}){if(persist||!options?.captchaToken)return Promise.resolve({data:{session:null},error:{code:"captcha_required"}});return authRequest("/auth/v1/token?grant_type=password",{email,password,gotrue_meta_security:{captcha_token:options.captchaToken}})},
-   async signOut(){const token=current?.access_token;save(null);if(token)return request("/auth/v1/logout?scope=local",undefined,token);return {error:null}}
+   signInWithPassword({email,password,options}){if(ownerPosting||persist||!options?.captchaToken)return Promise.resolve({data:{session:null},error:{code:"captcha_required"}});return authRequest("/auth/v1/token?grant_type=password",{email,password,gotrue_meta_security:{captcha_token:options.captchaToken}})},
+   async signOut(){if(ownerPosting){const token=ownerSession()?.access_token;try{sessionStorage.removeItem("novel-owner-posting-v1")}catch{};if(token)return request("/auth/v1/logout?scope=local",undefined,token);return {error:null}}const token=current?.access_token;save(null);if(token)return request("/auth/v1/logout?scope=local",undefined,token);return {error:null}}
   },
   async rpc(name,args={}){if(!allowed.has(name))return {data:null,error:{code:"unknown_rpc"}};const s=await ensure();if(s.error)return {data:null,error:s.error};return request("/rest/v1/rpc/"+name,args,s.data.session?.access_token)}
  };
