@@ -21,7 +21,7 @@ declare changed bigint;
 begin
  if p_result is null or p_result not in ('clear','review','error','child_risk') then raise exception 'Invalid result'; end if;
  update novel_private.posts p set
- art_scan_state=case p_result when 'clear' then 'safe' when 'child_risk' then 'rejected' else 'review' end,
+ art_scan_state=case p_result when 'clear' then 'safe' when 'child_risk' then 'rejected' when 'error' then 'pending' else 'review' end,
  hidden=(p_result='child_risk'),
  moderation_reason=case p_result when 'clear' then '一般AI判定：指摘なし（管理人確認が必要）' when 'review' then '一般AI判定：要確認' when 'error' then 'AI判定未完了：非公開' else '児童安全上の懸念：公開不可・画像表示禁止' end
  where p.id=p_id and p.room='art' and not p.approved and not p.hidden
@@ -55,7 +55,7 @@ begin
  return query select p.id,p.room,p.nickname,
  case when p.room='art' and p.art_scan_state='rejected' then '公開不可' else p.subject end,
  case when p.room='art' and p.art_scan_state='rejected' then '児童安全上の懸念。画像・本文の表示を停止しています。' else p.body end,
- case when p.room='art' and p.art_scan_state in ('pending','rejected') then null else p.image_data end,
+ case when p.room='art' and (p.art_scan_state='rejected' or (p.art_scan_state='pending' and not p.approved)) then null else p.image_data end,
  p.approved,p.hidden,p.created_at,
  case when p.room='art' and p.art_scan_state='pending' then coalesce(p.moderation_reason,'AI判定待ち・公開不可') else p.moderation_reason end
  from novel_private.posts p where p.room=p_room
