@@ -38,6 +38,12 @@ function yukariCard(pose,title,line,link,label){
  if(link){const a=document.createElement("a");a.href=link;a.textContent=label||"こちらへ →";words.append(a)}
  card.append(portrait,img,words);return card
 }
+// Extra in-flow character appearances; never cover reading, forms or navigation.
+function extraYukari(pose,title,line,link,label,style="compact"){
+ const card=yukariCard(pose,title,line,link,label);
+ card.classList.add("yukari-extra-placement","yukari-"+style);
+ return card;
+}
 function mountYukari(){
  const isOtaku=mode==="otaku";
  const existing=document.querySelectorAll(".yukari-guide,.yukari-guide-cluster");
@@ -57,6 +63,26 @@ function mountYukari(){
   const surveyCluster=document.createElement("div");surveyCluster.className="yukari-guide-cluster yukari-survey-cluster";
   surveyCluster.append(make(2,"どっちのHPが好き？","ライトVerとダークVer、あなたの好みを教えてねっ！","survey-design.html?design=otaku","デザイン投票 →"),make(6,"推しを物語に呼んでみない？","登場してほしいキャラと立ち位置を教えて！","survey-character.html?design=otaku","登場希望キャラ投票 →"));
   cluster.after(surveyCluster);
+  const panel=latest.parentElement;
+  if(panel){
+   const survey=panel.querySelector('section[aria-label="アンケート"]');
+   if(survey)survey.before(extraYukari(9,"アンケート受付中！","みんなの声を聞かせてね♪","survey-design.html?design=otaku","投票する →"));
+   const ai=panel.querySelector(".ai-banner");
+   if(ai)ai.after(extraYukari(4,"このサイトの秘密！","管理人さんとAIで作っている小説館なんだよ。","profile.html?design=otaku","管理人紹介 →"));
+  }
+  const latestLink=latest.querySelector("#latest-novel-link");
+  if(latestLink)latest.append(extraYukari(9,"続きが待ちきれないっ！","今日も物語の続きを楽しんでね。",latestLink.getAttribute("href"),"最新話を読む →"));
+  const workGrid=cross.querySelector(".work-grid");
+  if(workGrid)workGrid.after(extraYukari(6,"あなたの推しはいるかな？","まだ登場していないキャラもリクエストしてね。","survey-character.html?design=otaku","キャラ希望投票 →"));
+  const ch=Array.from(contents.querySelectorAll("a.chapter"));
+  const messages=[[3,"ここから物語が広がっていくよ！","気になる話を選んでね。"],[2,"まだまだ続くよっ☆","気に入ったら感想も聞かせて！"],[9,"一緒に最後まで読もう！","ゆっくり楽しんでいってね♪"]];
+  [15,30,45].forEach((n,i)=>{if(ch[n])ch[n].after(extraYukari(...messages[i],null,null,"ribbon"))});
+  contents.append(extraYukari(8,"目次の最後までありがとう♪","読んだ感想を待ってるよ。","bbs.html?design=otaku","感想を書く →"));
+  const mini=document.createElement("div");mini.className="yukari-guide-cluster";
+  mini.append(extraYukari(0,"足跡を残してね！","訪問記念にひとこと♪","guestbook.html?design=otaku","足跡帳 →"),extraYukari(1,"更新をチェック！","新着情報はこちらっ。","history.html?design=otaku","更新履歴 →"),extraYukari(4,"雑談も大歓迎！","好きな作品の話をしようよ。","talk.html?design=otaku","雑談掲示板 →"),extraYukari(8,"お気に入りへ！","ほかのサイトにも遊びに行ってね。","links.html?design=otaku","リンク集 →"));
+  surveyCluster.after(mini);
+  if(menu){const items=Array.from(menu.querySelectorAll(":scope > a"));const a=items.find(n=>n.getAttribute("href")?.includes("fanart.html"));if(a)a.after(extraYukari(2,"交流はこちら☆","気軽に遊びにきてね！",null,null,"mini"));const m=items.find(n=>n.getAttribute("href")?.includes("members.html"));if(m)m.after(extraYukari(9,"工事中だよっ","完成を楽しみに待っててね♪",null,null,"mini"))}
+
   if(menu)menu.append(make(9,"ゆかりのおすすめ！","読者アンケートにも参加してね。みんなの一票が嬉しいな♪","survey-design.html?design=otaku","アンケート →"));
  }else{
   const file=location.pathname.split("/").pop()||"index.html";
@@ -78,6 +104,18 @@ function mountYukari(){
   const data=guides[page]||(/^episode\d+\.html$|^prologue\.html$/.test(page)?[3,"それじゃあ、物語の世界へ。","ゆっくり読んでいってね。文字の大きさも変えられるよ。"]:null);
   const title=document.querySelector("main h1");if(title){title.after(make(...(data||[0,"ようこそ！","ごゆっくり楽しんでいってね♪"])))}
   if(page==="survey-design.html"||page==="survey-character.html"){const form=document.querySelector("#poll-form");if(form)form.after(make(9,"ご協力ありがとうっ！","投票は今後のサイトづくりの参考にするね。"))}
+  const main=document.querySelector("main"),reader=main?.querySelector(".reader");
+  if(reader){
+   reader.before(extraYukari(3,"読書の時間だよ♪","物語の世界へ、いってらっしゃい！",null,null,"ribbon"));
+   reader.after(extraYukari(2,"おつかれさまっ！","今回のお話はどうだった？ 感想も聞かせてね。","bbs.html?design=otaku","感想掲示板 →"));
+  }else if(main){
+   const form=main.querySelector("#post-form");
+   if(form)form.before(extraYukari(6,"ひとこと聞かせて♪","みんなで楽しい場所にしようね。",null,null,"ribbon"));
+   const panels=Array.from(main.querySelectorAll(":scope > section"));
+   if(panels.length>1)panels[panels.length-1].before(extraYukari(9,"ゆかりからのご案内！","ほかのページにも遊びに来てねっ。","index.html?design=otaku#contents","小説の部屋 →","ribbon"));
+   main.append(extraYukari(8,"まだ帰っちゃだめだよ？","最新話やアンケートもチェックしてみてね♪","survey-character.html?design=otaku","キャラ希望投票 →"));
+  }
+
  }
  if(footer&&(contents||document.querySelector("main h1")))footer.prepend(make(8,"また来てねっ♪","ブックマークして、また遊びに来てくれたら嬉しいな！","index.html?design=otaku","TOPに戻る →"));
 }

@@ -188,3 +188,15 @@ html[data-site-design="otaku"] footer .yukari-guide .yukari-extra-art{width:105p
 html[data-site-design="otaku"] .yukari-survey-cluster .yukari-guide{border-color:var(--hot)}
 html[data-site-design="otaku"] .yukari-guide[data-pose="9"] .yukari-extra-art{width:108px;height:108px}
 @media(max-width:580px){html[data-site-design="otaku"] .yukari-guide .yukari-extra-art{width:96px;height:116px}html[data-site-design="otaku"] .retro-menu .yukari-guide .yukari-extra-art{width:90px;height:112px}}
+
+/* Additional Yukari in-flow placements, Dark Ver only. */
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-compact{border-style:double;background:linear-gradient(120deg,#8d36721c,transparent),var(--pale)}
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-compact .yukari-extra-art{width:clamp(86px,12vw,132px);height:clamp(96px,14vw,154px)}
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-ribbon{min-height:0;margin:18px 0;padding:5px 10px;border-style:dashed}
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-ribbon .yukari-extra-art{width:88px;height:88px}
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-ribbon .yukari-pose{width:72px;height:67px}
+html[data-site-design="otaku"] .retro-menu .yukari-extra-placement.yukari-mini .yukari-extra-art{width:94px;height:94px}
+html[data-site-design="otaku"] .retro-menu .yukari-extra-placement.yukari-mini{min-height:0;padding:5px}
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-mini .yukari-name{font-size:10px}
+html[data-site-design="otaku"] .yukari-extra-placement.yukari-mini p{font-size:11px}
+@media(max-width:580px){html[data-site-design="otaku"] .yukari-extra-placement.yukari-compact .yukari-extra-art{width:88px;height:104px}html[data-site-design="otaku"] .yukari-extra-placement.yukari-ribbon .yukari-extra-art{width:70px;height:70px}}
