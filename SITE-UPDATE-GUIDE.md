@@ -34,3 +34,5 @@
 - ダークVerの追加ゆかり配置は site-design.js の extraYukari と mountYukari、otaku-theme.css の yukari-extra-placement で管理する。TOPの目次区切りと各話の本文外・交流ページに配置し、ライトVerでは非表示。登録済みの8種類の高画質WebPを再利用する。
 
 - SEO: 新規公開話には固有のタイトル・本文冒頭に基づく説明文、正規URL（designクエリなし）、OGP/Twitter共有情報をHTMLのheadに付ける。sitemap.xmlへ公開URLを追加。tools/update_seo.py を実行すれば既存の本文と明示的な紹介文を維持しつつ不足分を補完する。検索エンジン所有権確認用のタグやファイルは削除しない。
+
+- チャットログ管理：community-chat-log-moderation.sql をSupabase SQL Editorで実行する。moderation-v8.html のチャット選択時に入退室イベントと自動挨拶が表示され、個別・一括で公開欄から除去できる。moderation_hidden は入室回数制限を維持するための非表示フラグであり、通常投稿、入室状態、AI利用回数には影響しない。既存の2日経過後の掃除は維持する。将来 roster RPC を更新する場合は moderation_hidden の条件を維持する。
