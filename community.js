@@ -86,9 +86,8 @@ const bitmap=await createImageBitmap(file);try{if(bitmap.width*bitmap.height>400
 try{const sdk=await loadSupabase();db=sdk.createClient(cfg.url,cfg.key);session=(await db.auth.getSession()).data.session;refresh.disabled=false;refresh.onclick=()=>read(true);
 if(!session){await loadTurnstile();widget=turnstile.render("#captcha",{sitekey:cfg.turnstileSiteKey,callback:t=>{token=t;enabled()},"expired-callback":()=>{token="";enabled()},"error-callback":code=>{token="";enabled();say(captchaError(code),true);return true}})}
 enabled();await read(true);
-// Emergency status stays on a 10-second cycle; only chat content refresh is reduced.
-let ticks=0;
-setInterval(()=>{if(document.hidden)return;ticks++;if(room==="chat"&&ticks%3===0)read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})},10000);
+// Refresh chat and check emergency status every 10 seconds in visible tabs.
+setInterval(()=>{if(document.hidden)return;if(room==="chat")read();else if(!reading)checkOpen().catch(()=>{open=false;enabled();posts.replaceChildren();stamp="";say("交流機能に接続できません。",true)})},10000);
 if(room==="art")$("art").addEventListener("change",async()=>{try{const d=await artData($("art").files[0]);$("preview").src=d;$("preview").hidden=false}catch(e){$("preview").hidden=true;say(e.message,true)}});
 form.addEventListener("submit",async e=>{e.preventDefault();if(!open||submitting||!form.reportValidity())return;submitting=true;enabled();
 try{let image=null;let body=$("message").value.trim();if(room==="art"){const method=$("art-method")?.value;if(!["手描き・デジタル制作","AI生成・AI補助"].includes(method))throw Error("制作方法を選択してください。");body="【制作方法："+method+"】\n"+body;if(body.length>2000)throw Error("コメントが長すぎます。");image=await artData($("art").files[0]);say("画像の安全性を確認しています。");if(await screenArt(image))throw Error("全年齢向けの投稿基準に適合しない可能性があるため、画像の送信を中止しました。");}await verify();
