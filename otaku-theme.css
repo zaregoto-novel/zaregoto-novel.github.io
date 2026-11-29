@@ -1,0 +1,33 @@
+/* C: electric otaku personal homepage, opt-in only. */
+.site-design-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.site-design-controls button{white-space:nowrap;font-size:12px}
+.otaku-mascot{display:none}
+@media(max-width:480px){header{flex-wrap:wrap}.site-design-controls{justify-content:flex-start}}
+html[data-site-design="otaku"] body{color-scheme:dark;--bg:#050309;--paper:#100b18;--ink:#f5edff;--line:#e94abf;--head:#3d103f;--link:#72efff;--visit:#d3a4ff;--pale:#251333;--accent:#ff75d5;--name:#72efff;--input:#170f21;--electric:#66f5ff;--hot:#ff68d7;--gold:#fff26b;background:repeating-linear-gradient(0deg,#70408b12 0 1px,transparent 1px 5px),radial-gradient(ellipse at top,#280a35 0,transparent 55%),var(--bg);color:var(--ink);font-family:"MS PGothic","ＭＳ Ｐゴシック",sans-serif}
+html[data-site-design="otaku"][data-otaku-light="1"] body{color-scheme:light;--bg:#e9d7f1;--paper:#fff6ff;--ink:#292039;--line:#a5308a;--head:#6d246b;--link:#075080;--visit:#693b95;--pale:#ebd2f1;--accent:#a10074;--name:#124e67;--input:#fffaff;--electric:#086a85;--hot:#a00073;--gold:#6b4d00;background:repeating-linear-gradient(0deg,#c992d323 0 1px,transparent 1px 5px),var(--bg)}
+html[data-site-design="otaku"] :is(header,footer){border-color:var(--electric)}
+html[data-site-design="otaku"] :is(.hero h1,h1,.community-title){color:var(--hot);text-shadow:1px 1px 0 var(--electric),0 0 9px #ed39c733;font-family:"MS PGothic","ＭＳ Ｐゴシック",sans-serif}
+html[data-site-design="otaku"] :is(.retro-ornament,.retro-welcome,.label){color:var(--electric)}
+html[data-site-design="otaku"] .retro-welcome::before,html[data-site-design="otaku"] .retro-welcome::after{content:" ★ ";color:var(--gold)}
+html[data-site-design="otaku"] :is(.retro-panel,.reader,.crossover,#contents,.diary-entry){border:1px solid var(--line);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--electric);background:var(--paper)}
+html[data-site-design="otaku"] :is(.retro-bar,.diary-date,.community-form::before){background:repeating-linear-gradient(135deg,#ffffff08 0 4px,transparent 4px 8px),var(--head);color:#fff;border-bottom:1px solid var(--electric);font-family:"MS PGothic","ＭＳ Ｐゴシック",sans-serif;letter-spacing:.08em}
+html[data-site-design="otaku"] .retro-menu a{border-bottom:1px dotted var(--hot);padding:6px 3px}
+html[data-site-design="otaku"] .retro-menu a:hover{background:var(--pale);color:var(--hot)}
+html[data-site-design="otaku"] :is(.ai-banner,.community-notice){border-color:var(--electric)}
+html[data-site-design="otaku"] .ai-banner{background:var(--pale)}
+html[data-site-design="otaku"] :is(.ai-banner strong,.ai-banner-kicker,.retro-news,.work-group h3){color:var(--hot)}
+html[data-site-design="otaku"] .new-mark{background:#fff26b;color:#a40038;border:1px solid #ff68d7}
+html[data-site-design="otaku"] button{border:2px outset var(--line);background:var(--pale);color:var(--ink)}
+html[data-site-design="otaku"] a:hover{color:var(--hot)}
+html[data-site-design="otaku"] .otaku-mascot{display:flex;align-items:center;gap:16px;text-align:left;border:2px ridge var(--line);background:var(--paper);padding:8px 12px;max-width:520px;margin:16px auto 5px;box-shadow:0 0 0 1px var(--electric)}
+html[data-site-design="otaku"] .otaku-mascot img{width:112px;height:124px;object-fit:cover;border:1px solid var(--electric);flex:none}
+html[data-site-design="otaku"] .otaku-mascot strong{color:var(--hot);font-size:17px}
+html[data-site-design="otaku"] .otaku-mascot p{font-size:14px;color:var(--ink);margin:5px 0}
+html[data-site-design="otaku"] .otaku-mascot small{color:var(--electric)}
+html[data-site-design="otaku"] .chat-time{color:var(--ink);opacity:.8}
+html[data-site-design="otaku"] body[data-room="chat"] #posts .chat-human-line:not(.owner-human-post) :is(.chat-name,.chat-body),html[data-site-design="otaku"] .chat-roster-name:not(.owner-human-name){color:var(--speaker-dark)!important}
+html[data-site-design="otaku"][data-otaku-light="1"] body[data-room="chat"] #posts .chat-human-line:not(.owner-human-post) :is(.chat-name,.chat-body),html[data-site-design="otaku"][data-otaku-light="1"] .chat-roster-name:not(.owner-human-name){color:var(--speaker-light)!important}
+html[data-site-design="otaku"] .owner-human-post :is(.community-meta,.chat-name,.chat-body,.post-title),html[data-site-design="otaku"] .owner-human-post > p,html[data-site-design="otaku"] .owner-human-name{color:#ff6464!important}
+html[data-site-design="otaku"][data-otaku-light="1"] .owner-human-post :is(.community-meta,.chat-name,.chat-body,.post-title),html[data-site-design="otaku"][data-otaku-light="1"] .owner-human-post > p,html[data-site-design="otaku"][data-otaku-light="1"] .owner-human-name{color:#c00000!important}
+html[data-site-design="otaku"] body[data-room="chat"] #posts :is(.chat-ai-line,.chat-greeting-line) .chat-time{color:#59544b}
+@media(max-width:480px){html[data-site-design="otaku"] .otaku-mascot{gap:9px;padding:7px}html[data-site-design="otaku"] .otaku-mascot img{width:84px;height:93px}}
