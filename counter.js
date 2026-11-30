@@ -2,14 +2,13 @@
 function jstDay(t){return new Date(t+9*60*60*1000).toISOString().slice(0,10)}
 function plan({now,last,owner,ownerDay}){
  const today=jstDay(now);
- const recent=last>0&&(now-last<30*60*1000);
- const countedToday=last>0&&jstDay(last)===today;
+ // Use the existing last-visit timestamp, so deployment does not count today's visitors twice.
+ const countedToday=last>0&&Number.isFinite(last)&&Math.abs(last)<=8640000000000000-32400000&&jstDay(last)===today;
  if(owner){
   if(ownerDay===today)return "read";
-  if(recent&&!countedToday)return "read";
   return countedToday?"claim-only":"claim-and-hit";
  }
- return recent?"read":"hit";
+ return countedToday?"read":"hit";
 }
 (async function startCounter(){
  const digits=document.getElementById("access-counter-digits");
@@ -25,7 +24,7 @@ function plan({now,last,owner,ownerDay}){
    if(!Number.isSafeInteger(n)||n<0)throw Error("Invalid count");
    digits.replaceChildren(...String(n).padStart(7,"0").split("").map(c=>{const el=document.createElement("span");el.textContent=c;el.setAttribute("aria-hidden","true");return el}));
    digits.setAttribute("aria-label",`${n.toLocaleString("ja-JP")} 回`);
-   status.textContent="累計アクセス（トップページ）";
+   status.textContent="累計アクセス（同じブラウザは1日1回）";
  };
  async function api(action,name){
    const response=await fetch(base+action+"/"+ns+"/"+name,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)});

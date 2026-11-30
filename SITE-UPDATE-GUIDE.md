@@ -65,3 +65,5 @@
 - マイア・スアル：オンタナの王女。カガクを求め、故国の復興を目指す。誇りや強がり、若さゆえの未熟さ、成長を描く。カザル・シェイ・ロン：ウォルハンの若き王。陸の覇者としてファンと異なる立場・欲望・行動原理を持つ。新規登場時は原作の時期と口調を確認する。
 - クロスオーバー中の電子端末・測位・通信はミチル、ロイディ等の得意分野。海皇紀側は海・風・船・カガクに関する知識を使い、現代の情報工学を当然に理解している描写をしない。
 - 出典：講談社 https://www.kodansha.co.jp/comic/products/0000034379 （人物と作品の公式紹介）、 https://www.kodansha.co.jp/comic/products/0000043608 および https://www.kodansha.co.jp/comic/products/0000044739 （公式ガイドの書誌、本文未読）；マンガペディア https://mangapedia.com/海皇紀-h8lahqmtu （人物の役割）；https://honcierge.jp/articles/shelf_story/8428 （人物描写の解説）；https://koryamata.jp/wordmanager/429/ch4498.html および https://koryamata.jp/wordmanager/429/ch4499.html （二次資料の台詞例）；https://www.wikipedia-is-dead.com/wiki/海皇紀 （補足、一人称・操舵手等）。公開情報を照合し、原文を転載せず新規台詞で執筆。原作全45巻と公式ガイド本文は未読・未照合のため細部は追加確認が必要。
+
+- TOPアクセスカウンター（counter.js）：日本時間0時で日付を区切り、同一ブラウザのlocalStorageにある最終加算日時（既存キー zaregoto-counter-v1:last）を使って1日1回だけ加算。入口・ライト・ダーク共通。管理人登録済みブラウザの共通日次請求は維持。外部APIの既存累計キーを変えない。IPや個人の同一性は判定しない。更新時は index.html の counter.js のキャッシュバージョンも更新する。
