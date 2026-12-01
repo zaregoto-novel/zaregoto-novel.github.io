@@ -398,5 +398,65 @@
       "reviewed_delta": 16,
       "notes": "4精読タスク・5台帳の新規確認16画面、各コミット保存と読み戻し確認済み。制作日記は当日ID・履歴リンク各1件で重複作成せず。自動実績とは別集計。原画像照合0。"
     }
-  ]
+  ],
+  "focus_plan": {
+    "version": 1,
+    "mode": "one_work_at_a_time",
+    "active_key": "legend_hitsuden",
+    "active_title": "悲痛伝",
+    "active_ledger": "source-review/legend-hitsuden.md",
+    "selection_reason": "既知の対象総数が確定している精読中の作品のうち残り候補数が最少。ユーザーが一作品集中方式を希望。順序は暫定の運用判断。",
+    "queue": [
+      {
+        "key": "legend_hitsuden",
+        "title": "悲痛伝",
+        "ledger": "source-review/legend-hitsuden.md"
+      },
+      {
+        "key": "legend_hihouden",
+        "title": "悲報伝",
+        "ledger": "source-review/legend-hihouden.md"
+      },
+      {
+        "key": "sm",
+        "title": "S&Mシリーズ（巻順に一冊ずつ）",
+        "ledger": "source-review/sm-series.md"
+      },
+      {
+        "key": "v_front",
+        "title": "Vシリーズ（前半から巻順に一冊ずつ）",
+        "ledger": "source-review/v-series-01-05.md"
+      },
+      {
+        "key": "v_back",
+        "title": "Vシリーズ後半（巻順に一冊ずつ）",
+        "ledger": "source-review/v-series-06-10.md"
+      },
+      {
+        "key": "nisemonogatari_01_b",
+        "title": "偽物語（上）",
+        "ledger": "source-review/nisemonogatari-01.md"
+      },
+      {
+        "key": "other",
+        "title": "その他の提供済み原作（巻単位で順次）"
+      }
+    ],
+    "rules": [
+      "全4精読枠が同一のactive_keyに集中し最新台帳の続きから順次実読・保存する。",
+      "非集中作品は意図的な待機であり障害・停滞判定の対象外。",
+      "全候補画面を順次確認後、重複・欠損・混在・巻境界・原画像照合・人物設定統合を点検し、未解決事項を明記。完全精読とOCR確認完了を区別。",
+      "巻の境界は実データで確認し、シリーズ内も一冊ずつ進める。確認済みの巻は再読せず未確認の巻から継続。",
+      "統合報告担当のみが次の対象へ移行。未確認事項を隠して完了扱いしない。障害解決を優先し勝手に他作品に分散しない。",
+      "台帳は各小バッチ最新SHAで保存・読み戻し。競合時は再取得し重複登録しない。",
+      "従来の手動実行と定期実行の履歴は保持。集中方式の実測速度は別集計。"
+    ],
+    "baseline": {
+      "reviewed": 46,
+      "total_candidates": 282,
+      "clear_body": 32,
+      "pending": 14
+    },
+    "reporting": "毎時05分の既存統合報告窓口。4枠の合計実測値で完了予測。制作日記は従来通り。"
+  }
 }
