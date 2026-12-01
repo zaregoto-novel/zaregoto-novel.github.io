@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 159,
-      "clear_body": 151,
+      "reviewed": 169,
+      "clear_body": 161,
       "non_body": 8,
       "pending": 0,
-      "image_verified": 159,
+      "image_verified": 169,
       "remaining_review": null,
-      "next": "超合本版1・000160.jpg",
+      "next": "超合本版1・000170.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 5,
-      "last_run_kind": "manual",
-      "last_verified_commit": "c4cba333a88ccf536871a2f1aed01b3990f53f76",
+      "last_delta_reviewed": 10,
+      "last_run_kind": "manual_trigger_automation_inline",
+      "last_verified_commit": "920017ef6fdfd63a34fc1af039f25c6ee5879928",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 159,
-          "remaining": 360,
-          "image_verified": 159,
+          "reviewed": 169,
+          "remaining": 350,
+          "image_verified": 169,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,11 +214,11 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "155–159直接閲覧・保存・読戻し確認。157は非本文（章扉）。200件一覧から5画像直接閲覧3.549秒。定期実績は別集計。",
+      "status_note": "登録済み統合タスクの即時起動に成功し現会話で指示実行。160–169の10画像を2群で精読・保存・読戻し。200件一覧4.224秒、閲覧3.520＋4.969秒。定刻無人実績に含めない。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 4,
+      "last_delta_clear_body": 10,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4548
+      "known_reported_remaining": 4538
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -923,6 +923,12 @@
       "reviewed_delta": 5,
       "manual_new_reviewed": 5,
       "notes": "155–159実読保存。本文4、章扉1。定期速度には加算しない。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_trigger_automation_inline",
+      "reviewed_delta": 10,
+      "notes": "run-nowで登録済み統合タスクを起動。現会話内で160–169直接精読、2群保存・読戻し。定刻無人実行とは別。"
     }
   ],
   "focus_plan": {
