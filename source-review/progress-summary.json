@@ -21,7 +21,7 @@
       "previous_auto_status": "候補6追加",
       "remaining_review": 1526,
       "last_delta_reviewed": 0,
-      "last_delta_pp": 0.7585335018963337,
+      "last_delta_pp": 0,
       "last_run_kind": "manual_focus_all",
       "last_verified_commit": "2333d72284307e0a073de10c6cf7df7b24abdc9d",
       "eta_hours": null,
@@ -149,50 +149,65 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 15,
-      "clear_body": 12,
+      "reviewed": 27,
+      "clear_body": 24,
       "non_body": 3,
       "pending": 0,
-      "image_verified": 15,
+      "image_verified": 27,
       "remaining_review": null,
-      "next": "超合本版1・000016.jpg",
+      "next": "超合本版1・000028.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 15,
+      "last_delta_reviewed": 12,
       "last_run_kind": "manual_focus_all",
-      "last_verified_commit": "2532cf141288618e3ac6a2454359769f6f79d1db",
+      "last_verified_commit": "9660361ebc11836a7b6b9c5858d9318664385019",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 15,
-          "remaining": 504,
-          "image_verified": 15
+          "reviewed": 27,
+          "remaining": 492,
+          "image_verified": 27,
+          "count_basis": "画像一覧全件確認"
         },
         {
           "volume": 2,
-          "total": null,
-          "reviewed": 0
+          "total": 1047,
+          "reviewed": 0,
+          "remaining": 1047,
+          "image_verified": 0,
+          "count_basis": "抽出完了報告と画像一覧の最大番号一致（一覧1000件上限、全画像存在未照合）"
         },
         {
           "volume": 4,
-          "total": null,
-          "reviewed": 0
+          "total": 1545,
+          "reviewed": 0,
+          "remaining": 1545,
+          "image_verified": 0,
+          "count_basis": "抽出完了報告と画像一覧の最大番号一致（一覧1000件上限、全画像存在未照合）"
         },
         {
           "volume": 7,
-          "total": null,
-          "reviewed": 0
+          "total": 1050,
+          "reviewed": 0,
+          "remaining": 1050,
+          "image_verified": 0,
+          "count_basis": "抽出完了報告と画像一覧の最大番号一致（一覧1000件上限、全画像存在未照合）"
         },
         {
           "volume": 9,
-          "total": null,
-          "reviewed": 0
+          "total": 546,
+          "reviewed": 0,
+          "remaining": 546,
+          "image_verified": 0,
+          "count_basis": "画像一覧全件確認"
         }
       ],
-      "status_note": "集中切替時1–4と4枠の5–15を原画像で直接確認。全15画面、序文含む本文12・非本文3。全巻分母未確定。超合本版1は519候補、残504。定期速度は未検証。",
+      "status_note": "4枠の即時実行で16–27の12画像（原作1巻26–49頁）を直接確認し4小バッチ保存・読み戻し。超合本版1は27/519。抽出完了報告5件は計4707候補、遷移保留計38、coverage_verified=false。各巻の全原作収録は未検証、3・5・6・8未確認のため全巻分母と完了予測は未確定。定期速度に手動実績を混ぜない。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 12
+      "last_delta_clear_body": 12,
+      "known_reported_candidates": 4707,
+      "known_reported_remaining": 4680
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -524,6 +539,76 @@
       "kind": "manual_focus_all",
       "reviewed_delta": 11,
       "notes": "海皇紀集中切替時4画面に加え4枠の即時実行で5–7、8–10、11–12、13–15を原画像確認・保存・読戻し成功。合計15画面確認。その他作品待機。定期実績とは区別。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_all",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 15,
+          "clear_body": 12
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 27,
+          "clear_body": 24
+        }
+      ],
+      "reviewed_delta": 12,
+      "notes": "4枠の即時実行で16–27の12画像（原作1巻26–49頁）を直接確認し4小バッチ保存・読み戻し。超合本版1は27/519。抽出完了報告5件は計4707候補、遷移保留計38、coverage_verified=false。各巻の全原作収録は未検証、3・5・6・8未確認のため全巻分母と完了予測は未確定。定期速度に手動実績を混ぜない。"
     }
   ],
   "focus_plan": {
