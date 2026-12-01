@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 199,
-      "clear_body": 191,
+      "reviewed": 214,
+      "clear_body": 206,
       "non_body": 8,
       "pending": 0,
-      "image_verified": 199,
+      "image_verified": 214,
       "remaining_review": null,
-      "next": "超合本版1・000200.jpg",
+      "next": "超合本版1・000215.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 5,
-      "last_run_kind": "manual_inline",
+      "last_delta_reviewed": 15,
+      "last_run_kind": "scheduled_reconciled",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 199,
-          "remaining": 320,
-          "image_verified": 199,
+          "reviewed": 214,
+          "remaining": 305,
+          "image_verified": 214,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,12 +214,12 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "即時起動検証で直接閲覧・精読した保存済み到達点を同期。定刻実績ではない。",
+      "status_note": "台帳の保存済み到達点を同期。同期差分は今回新規精読と区別。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 5,
+      "last_delta_clear_body": 15,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4508,
-      "last_verified_ledger_sha": "8ca4d8ce43d95788429cfd96eb9f1e0d15cad326"
+      "known_reported_remaining": 4493,
+      "last_verified_ledger_sha": "d45786ccdfdb95a7b13493e3d36b87d729335c26"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -971,6 +971,12 @@
       "kind": "manual_inline_sync",
       "reviewed_delta": 5,
       "notes": "登録済み統合枠を即時起動、台帳と統合JSONの同期を検証。定刻実績に加えない。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "scheduled_sync",
+      "reviewed_delta": 15,
+      "notes": "台帳既存保存分の同期。重複計上しない。"
     }
   ],
   "focus_plan": {
