@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "date_jst": "2026-12-01",
+  "type": "manual_verified_baseline",
+  "definitions": {
+    "reviewed": "候補画面のOCR内容を実際に確認し、分類または要約を台帳へ保存した数。重複・保留・非本文を含む場合は区別する",
+    "clear_body": "明瞭な本文として読解・保存確認した数。未知はnull。重複の完全排除と原本ページ照合は未完",
+    "remaining_review": "対象候補数からreviewedを引いた値。保留再照合は別管理",
+    "eta": "同じ指標による連続する自動統合報告の実測時速から算出。手動復旧を自動処理速度に算入しない。速度0、総数不明、実測不足はnull"
+  },
+  "sources": [
+    {
+      "key": "sm",
+      "title": "S&Mシリーズ",
+      "ledger": "source-review/sm-series.md",
+      "total_candidates": 1582,
+      "reviewed": 20,
+      "clear_body": null,
+      "next": "第1録画21",
+      "image_verified": 0,
+      "previous_auto_status": "未実行"
+    },
+    {
+      "key": "v_front",
+      "title": "Vシリーズ前半",
+      "ledger": "source-review/v-series-01-05.md",
+      "total_candidates": 566,
+      "reviewed": 102,
+      "clear_body": null,
+      "next": "103",
+      "image_verified": 0,
+      "previous_auto_status": "5画面確認（うち明瞭2）"
+    },
+    {
+      "key": "v_back",
+      "title": "Vシリーズ後半",
+      "ledger": "source-review/v-series-06-10.md",
+      "total_candidates": 560,
+      "reviewed": 22,
+      "clear_body": 16,
+      "pending": 6,
+      "next": "589",
+      "image_verified": 0,
+      "previous_auto_status": "0画面"
+    },
+    {
+      "key": "legend_hitsuden",
+      "title": "悲痛伝",
+      "ledger": "source-review/legend-hitsuden.md",
+      "total_candidates": 282,
+      "reviewed": 43,
+      "clear_body": 30,
+      "pending": 13,
+      "next": "44",
+      "image_verified": 0,
+      "manual_delta_reviewed": 3,
+      "manual_delta_clear_body": 2,
+      "previous_auto_status": "0画面"
+    },
+    {
+      "key": "nisemonogatari_01_b",
+      "title": "偽物語（上）録画B",
+      "ledger": "source-review/nisemonogatari-01.md",
+      "total_candidates": null,
+      "reviewed": 5,
+      "clear_body": 2,
+      "non_body": 2,
+      "pending": 1,
+      "next": "6",
+      "image_verified": 0,
+      "manual_delta_reviewed": 5,
+      "manual_delta_clear_body": 2,
+      "previous_auto_status": "追加原作担当0画面"
+    }
+  ],
+  "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
+  "diary": {
+    "date": "2026-12-01",
+    "main_article_confirmed": true,
+    "history_link_confirmed": true,
+    "public_render_verified": null
+  },
+  "auto_rate_history": [],
+  "notes": "これは手動でGitHubの台帳を読み戻して作った初回比較基準。前半とS&Mの明瞭本文数は未確定なので全体の明瞭本文率を計算しない。全原作の完了日時は推定不能。OCR処理終了と精読終了を混同しない。"
+}
