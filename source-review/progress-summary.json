@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 169,
-      "clear_body": 161,
+      "reviewed": 174,
+      "clear_body": 166,
       "non_body": 8,
       "pending": 0,
-      "image_verified": 169,
+      "image_verified": 174,
       "remaining_review": null,
-      "next": "超合本版1・000170.jpg",
+      "next": "超合本版1・000175.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 10,
-      "last_run_kind": "manual_trigger_automation_inline",
-      "last_verified_commit": "920017ef6fdfd63a34fc1af039f25c6ee5879928",
+      "last_delta_reviewed": 5,
+      "last_run_kind": "manual_recovery_test",
+      "last_verified_commit": "43a5b74d56f28916959ef45ea831bee38344693d",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 169,
-          "remaining": 350,
-          "image_verified": 169,
+          "reviewed": 174,
+          "remaining": 345,
+          "image_verified": 174,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,11 +214,11 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "登録済み統合タスクの即時起動に成功し現会話で指示実行。160–169の10画像を2群で精読・保存・読戻し。200件一覧4.224秒、閲覧3.520＋4.969秒。定刻無人実績に含めない。",
+      "status_note": "00:00定刻枠新規0。個別エラー不明。現会話で台帳取得から画像表示まで一体化して170–174を直接精読、保存読戻し。定刻復旧未確認。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 10,
+      "last_delta_clear_body": 5,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4538
+      "known_reported_remaining": 4533
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -235,6 +235,13 @@
       "elapsed_hours": null,
       "rate": null,
       "notes": "初回定期実行。連続報告間隔の実測不足。"
+    },
+    {
+      "at_jst": "2026-12-02T00:00:53+09:00",
+      "reviewed_delta": 0,
+      "elapsed_hours": null,
+      "rate": null,
+      "notes": "統合枠定刻実行。起動成功、精読保存0、個別操作エラー未取得。run 3fe5fcda-7ab4-8332-9747-39f5dc0cdc12"
     }
   ],
   "notes": "これは手動でGitHubの台帳を読み戻して作った初回比較基準。前半とS&Mの明瞭本文数は未確定なので全体の明瞭本文率を計算しない。全原作の完了日時は推定不能。OCR処理終了と精読終了を混同しない。\n今回の即時実行は自動定期処理速度と区別。",
@@ -929,6 +936,12 @@
       "kind": "manual_trigger_automation_inline",
       "reviewed_delta": 10,
       "notes": "run-nowで登録済み統合タスクを起動。現会話内で160–169直接精読、2群保存・読戻し。定刻無人実行とは別。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "manual_recovery_test",
+      "reviewed_delta": 5,
+      "notes": "定刻00:00枠0画像、6.574秒で終了。手動で一体化処理170–174の5画像を精読保存確認。定刻実績には加算しない。"
     }
   ],
   "focus_plan": {
