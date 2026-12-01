@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 139,
-      "clear_body": 132,
+      "reviewed": 154,
+      "clear_body": 147,
       "non_body": 7,
       "pending": 0,
-      "image_verified": 139,
+      "image_verified": 154,
       "remaining_review": null,
-      "next": "超合本版1・000140.jpg",
+      "next": "超合本版1・000155.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 15,
       "last_run_kind": "manual_reconciliation_and_batch",
-      "last_verified_commit": "9a8519dac406cb30c3f3f590286f45524b350824",
+      "last_verified_commit": "983855f5a7770fb87d952ef016c7012171c9505c",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 139,
-          "remaining": 380,
-          "image_verified": 139,
+          "reviewed": 154,
+          "remaining": 365,
+          "image_verified": 154,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,11 +214,11 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "台帳との差5画像（125–129）を同期し、今回の手動10画像（130–139）を直接確認・2回保存・読戻し済み。5枚並列取得＋同一処理内一括閲覧を2回、取得合計6.425秒。定期実績は未計上。全巻分母・原作抽出網羅は未確認。",
+      "status_note": "140–144の既存台帳5画像と今回145–154の新規10画像を同期。200件一覧取得5.103秒、直接閲覧5.150秒と5.220秒。定期実績は別集計。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 13,
+      "last_delta_clear_body": 15,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4568
+      "known_reported_remaining": 4553
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -908,6 +908,14 @@
       "manual_new_reviewed": 10,
       "reconciled_prior_ledger": 5,
       "notes": "統合JSON124から台帳139へ同期。手動130–139の10画像を直接確認・保存・読戻し。125–129は既存台帳との差分、定期速度へ加算しない。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_reconciliation_and_batch",
+      "reviewed_delta": 15,
+      "manual_new_reviewed": 10,
+      "reconciled_prior_ledger": 5,
+      "notes": "140–144の台帳差分を同期。145–154直接精読・保存読戻し済み。定期速度には加算しない。"
     }
   ],
   "focus_plan": {
@@ -1017,6 +1025,18 @@
         "fetch_seconds": 6.425,
         "includes_review_and_save": false,
         "method": "並列fetch直後に同一処理で最大5画像files.readし、画像を直接表示・確認。取得済み一覧再利用。各群を保存・読戻し。"
+      },
+      "direct_read_benchmark": {
+        "images": 10,
+        "success": 10,
+        "inventory_count": 200,
+        "inventory_seconds": 5.103,
+        "read_seconds": [
+          5.15,
+          5.22
+        ],
+        "includes_save": false,
+        "inventory_note": "要求600に対し200件、next_cursorあり。必要範囲のみ取得し再利用。"
       }
     }
   }
