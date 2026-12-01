@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 224,
-      "clear_body": 214,
+      "reviewed": 227,
+      "clear_body": 217,
       "non_body": 10,
       "pending": 0,
-      "image_verified": 224,
+      "image_verified": 227,
       "remaining_review": null,
-      "next": "超合本版1・000225.jpg",
+      "next": "超合本版1・000228.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 5,
-      "last_run_kind": "manual_reconciliation",
+      "last_delta_reviewed": 3,
+      "last_run_kind": "manual_recovery_validation",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 224,
-          "remaining": 295,
-          "image_verified": 224,
+          "reviewed": 227,
+          "remaining": 292,
+          "image_verified": 227,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "台帳照合で同期。録画名の欠番は不足巻ではない。本文の連続性未照合。",
+      "status_note": "手動保存優先復旧検証。定刻増分と区別。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 5,
+      "last_delta_clear_body": 3,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4483,
-      "last_verified_ledger_sha": "4fd19935b2f0578774a95d59b954c146b9495e2f",
+      "known_reported_remaining": 4480,
+      "last_verified_ledger_sha": "973bd1e4b8ee1067766486d3a510b0b04f74ea05",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1038,6 +1038,12 @@
       "kind": "source_inventory_correction",
       "reviewed_delta": 0,
       "notes": "海皇紀録画末尾を直接照合し収録範囲訂正。WW2録画604候補を確認。精読数には加算しない。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "manual_recovery_validation",
+      "reviewed_delta": 3,
+      "notes": "225–227実読・台帳保存・読戻し。定刻実績から除外。"
     }
   ],
   "focus_plan": {
