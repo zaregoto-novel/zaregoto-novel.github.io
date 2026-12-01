@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 219,
-      "clear_body": 211,
-      "non_body": 8,
+      "reviewed": 224,
+      "clear_body": 214,
+      "non_body": 10,
       "pending": 0,
-      "image_verified": 219,
+      "image_verified": 224,
       "remaining_review": null,
-      "next": "超合本版1・000220.jpg",
+      "next": "超合本版1・000225.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 5,
-      "last_run_kind": "scheduled_reconciled",
+      "last_run_kind": "manual_reconciliation",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 219,
-          "remaining": 300,
-          "image_verified": 219,
+          "reviewed": 224,
+          "remaining": 295,
+          "image_verified": 224,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -175,7 +175,12 @@
             "body_end_image": 123,
             "afterword_end_image": 124,
             "extraction_coverage_verified": false
-          }
+          },
+          "recording_label": 1,
+          "expected_omnibus_volumes": [
+            1
+          ],
+          "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         },
         {
           "volume": 2,
@@ -184,7 +189,13 @@
           "remaining": 1047,
           "image_verified": 0,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
-          "inventory_verified": true
+          "inventory_verified": true,
+          "recording_label": 2,
+          "expected_omnibus_volumes": [
+            2,
+            3
+          ],
+          "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         },
         {
           "volume": 4,
@@ -193,7 +204,14 @@
           "remaining": 1545,
           "image_verified": 0,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
-          "inventory_verified": true
+          "inventory_verified": true,
+          "recording_label": 4,
+          "expected_omnibus_volumes": [
+            4,
+            5,
+            6
+          ],
+          "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         },
         {
           "volume": 7,
@@ -202,7 +220,13 @@
           "remaining": 1050,
           "image_verified": 0,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
-          "inventory_verified": true
+          "inventory_verified": true,
+          "recording_label": 7,
+          "expected_omnibus_volumes": [
+            7,
+            8
+          ],
+          "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         },
         {
           "volume": 9,
@@ -211,15 +235,34 @@
           "remaining": 546,
           "image_verified": 0,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
-          "inventory_verified": true
+          "inventory_verified": true,
+          "recording_label": 9,
+          "expected_omnibus_volumes": [
+            9
+          ],
+          "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "台帳の保存済み到達点を同期。同期差分は今回新規精読と区別。",
+      "status_note": "台帳照合で同期。録画名の欠番は不足巻ではない。本文の連続性未照合。",
       "last_delta_pp": null,
       "last_delta_clear_body": 5,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4488,
-      "last_verified_ledger_sha": "c4f7878a3dd8c26c8ecfe561c9db7394a58b6415"
+      "known_reported_remaining": 4483,
+      "last_verified_ledger_sha": "4fd19935b2f0578774a95d59b954c146b9495e2f",
+      "source_coverage": {
+        "user_confirmed_all_materials_provided": true,
+        "recording_count": 5,
+        "known_candidates": 4707,
+        "filename_gaps_are_not_missing_volumes": true,
+        "end_screen_verified": [
+          1,
+          3,
+          6,
+          8,
+          9
+        ],
+        "all_pages_verified": false
+      }
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -983,6 +1026,18 @@
       "kind": "manual_policy_update",
       "reviewed_delta": 0,
       "notes": "連続群の候補再利用、10→15→20の定刻昇降格、品質ログ、相違点台帳、実測ETAを追加。手動精読加算なし。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "manual_reconciliation",
+      "reviewed_delta": 5,
+      "notes": "既存定刻台帳の未同期分のみ反映。今回の新規精読0。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "source_inventory_correction",
+      "reviewed_delta": 0,
+      "notes": "海皇紀録画末尾を直接照合し収録範囲訂正。WW2録画604候補を確認。精読数には加算しない。"
     }
   ],
   "focus_plan": {
@@ -1029,6 +1084,11 @@
         "ledger": "source-review/nisemonogatari-01.md"
       },
       {
+        "key": "ww",
+        "title": "WWシリーズ（既存録画・巻境界確認後に順次）",
+        "known_candidates": 604
+      },
+      {
         "key": "other",
         "title": "その他の提供済み原作（巻単位で順次）"
       }
@@ -1040,7 +1100,8 @@
       "巻の境界は実データで確認し、シリーズ内も一冊ずつ進める。確認済みの巻は再読せず未確認の巻から継続。",
       "統合報告担当のみが次の対象へ移行。未確認事項を隠して完了扱いしない。障害解決を優先し勝手に他作品に分散しない。",
       "台帳は各小バッチ最新SHAで保存・読み戻し。競合時は再取得し重複登録しない。",
-      "従来の手動実行と定期実行の履歴は保持。集中方式の実測速度は別集計。"
+      "従来の手動実行と定期実行の履歴は保持。集中方式の実測速度は別集計。",
+      "海皇紀は5録画に全巻収録のユーザー確認あり。番号欠番を未入手としない。内部巻境界を実読で検証。WW既存資料を高速概読で優先確認。"
     ],
     "baseline": {
       "reviewed": 0,
@@ -1175,5 +1236,28 @@
     "all_known_eta_jst": "2027-01-01T06:28:00+09:00",
     "all_works_eta_jst": null,
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
+  },
+  "ww_inventory": {
+    "confirmed_recordings": [
+      {
+        "title": "それでもデミアンは一人なのか？",
+        "ocr_candidates": 341,
+        "ocr_ok": 340,
+        "blank": 1,
+        "review": 52
+      },
+      {
+        "title": "君たちは絶滅危惧種なのか？",
+        "ocr_candidates": 263,
+        "ocr_ok": 259,
+        "blank": 4,
+        "review": 36
+      }
+    ],
+    "total_known_candidates": 604,
+    "full_series_coverage_verified": false,
+    "precise_reviewed": 0,
+    "overview_started": true,
+    "appearance_hold": true
   }
 }
