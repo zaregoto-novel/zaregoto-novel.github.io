@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "date_jst": "2026-12-01",
-  "type": "manual_verified_baseline",
+  "type": "manual_immediate_verified",
   "definitions": {
     "reviewed": "候補画面のOCR内容を実際に確認し、分類または要約を台帳へ保存した数。重複・保留・非本文を含む場合は区別する",
     "clear_body": "明瞭な本文として読解・保存確認した数。未知はnull。重複の完全排除と原本ページ照合は未完",
@@ -14,11 +14,17 @@
       "title": "S&Mシリーズ",
       "ledger": "source-review/sm-series.md",
       "total_candidates": 1582,
-      "reviewed": 20,
+      "reviewed": 29,
       "clear_body": null,
-      "next": "第1録画21",
+      "next": "第1録画30",
       "image_verified": 0,
-      "previous_auto_status": "未実行"
+      "previous_auto_status": "未実行",
+      "remaining_review": 1553,
+      "last_delta_reviewed": 9,
+      "last_delta_pp": 0.5689001264222503,
+      "last_run_kind": "manual_immediate",
+      "last_verified_commit": "e727c8336ed6a2ea4a09d6e6ece2807254ef61d2",
+      "eta_hours": null
     },
     {
       "key": "v_front",
@@ -29,7 +35,11 @@
       "clear_body": null,
       "next": "103",
       "image_verified": 0,
-      "previous_auto_status": "5画面確認（うち明瞭2）"
+      "previous_auto_status": "5画面確認（うち明瞭2）",
+      "remaining_review": 464,
+      "last_delta_reviewed": 0,
+      "eta_hours": null,
+      "status_note": "今回未追加。予定自動実行前、停止状態から再有効化済み"
     },
     {
       "key": "v_back",
@@ -41,7 +51,11 @@
       "pending": 6,
       "next": "589",
       "image_verified": 0,
-      "previous_auto_status": "0画面"
+      "previous_auto_status": "0画面",
+      "remaining_review": 538,
+      "last_delta_reviewed": 0,
+      "eta_hours": null,
+      "status_note": "今回未追加。予定自動実行前、停止状態から再有効化済み"
     },
     {
       "key": "legend_hitsuden",
@@ -55,22 +69,31 @@
       "image_verified": 0,
       "manual_delta_reviewed": 3,
       "manual_delta_clear_body": 2,
-      "previous_auto_status": "0画面"
+      "previous_auto_status": "0画面",
+      "remaining_review": 239,
+      "last_delta_reviewed": 0,
+      "eta_hours": null,
+      "status_note": "今回未追加。予定自動実行前、停止状態から再有効化済み"
     },
     {
       "key": "nisemonogatari_01_b",
       "title": "偽物語（上）録画B",
       "ledger": "source-review/nisemonogatari-01.md",
       "total_candidates": null,
-      "reviewed": 5,
-      "clear_body": 2,
+      "reviewed": 10,
+      "clear_body": 7,
       "non_body": 2,
       "pending": 1,
-      "next": "6",
+      "next": "11",
       "image_verified": 0,
       "manual_delta_reviewed": 5,
       "manual_delta_clear_body": 2,
-      "previous_auto_status": "追加原作担当0画面"
+      "previous_auto_status": "追加原作担当0画面",
+      "last_delta_reviewed": 5,
+      "last_delta_clear_body": 5,
+      "last_run_kind": "manual_immediate",
+      "last_verified_commit": "8e8bbd087e138c2f8844cf16ac51d8c422506704",
+      "eta_hours": null
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -81,5 +104,67 @@
     "public_render_verified": null
   },
   "auto_rate_history": [],
-  "notes": "これは手動でGitHubの台帳を読み戻して作った初回比較基準。前半とS&Mの明瞭本文数は未確定なので全体の明瞭本文率を計算しない。全原作の完了日時は推定不能。OCR処理終了と精読終了を混同しない。"
+  "notes": "これは手動でGitHubの台帳を読み戻して作った初回比較基準。前半とS&Mの明瞭本文数は未確定なので全体の明瞭本文率を計算しない。全原作の完了日時は推定不能。OCR処理終了と精読終了を混同しない。\n今回の即時実行は自動定期処理速度と区別。",
+  "report_history": [
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_immediate",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 20,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 5,
+          "clear_body": 2
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 29,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 10,
+          "clear_body": 7
+        }
+      ],
+      "reviewed_delta": 14,
+      "notes": "S&M +9、偽物語 +5（明瞭+5）、手動即時実行。V・伝説・追加原作の定期タスクを再有効化。停止理由は未特定。定期自動実行の実測速度はまだ未確定。"
+    }
+  ]
 }
