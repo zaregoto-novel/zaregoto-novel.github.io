@@ -20,12 +20,12 @@
       "image_verified": 0,
       "previous_auto_status": "候補6追加",
       "remaining_review": 1526,
-      "last_delta_reviewed": 12,
+      "last_delta_reviewed": 0,
       "last_delta_pp": 0.7585335018963337,
       "last_run_kind": "manual_focus_all",
       "last_verified_commit": "2333d72284307e0a073de10c6cf7df7b24abdc9d",
       "eta_hours": null,
-      "status_note": "4枠即時実行、45–56の12候補画面を3画面ずつ保存・読戻し成功。49・51・55は重複候補、45は一部新規会話、OCR混在・欠落は照合待ち。原画像照合0。定期速度に算入しない。",
+      "status_note": "海皇紀集中のため待機。保存済み進捗維持。",
       "recordings": [
         {
           "recording": 1,
@@ -54,7 +54,7 @@
         }
       ],
       "last_delta_clear_body": null,
-      "focus_status": "active"
+      "focus_status": "intentional_wait"
     },
     {
       "key": "v_front",
@@ -69,7 +69,7 @@
       "remaining_review": 461,
       "last_delta_reviewed": 0,
       "eta_hours": null,
-      "status_note": "S&M集中のため意図的待機。障害ではない。",
+      "status_note": "海皇紀集中のため待機。保存済み進捗維持。",
       "last_delta_pp": 0,
       "last_delta_clear_body": null,
       "last_run_kind": "manual_immediate",
@@ -90,7 +90,7 @@
       "remaining_review": 535,
       "last_delta_reviewed": 0,
       "eta_hours": null,
-      "status_note": "S&M集中のため意図的待機。障害ではない。",
+      "status_note": "海皇紀集中のため待機。保存済み進捗維持。",
       "last_delta_pp": 0,
       "last_delta_clear_body": 0,
       "last_run_kind": "manual_immediate",
@@ -113,7 +113,7 @@
       "remaining_review": 236,
       "last_delta_reviewed": 0,
       "eta_hours": null,
-      "status_note": "S&M集中のため意図的待機。障害ではない。",
+      "status_note": "海皇紀集中のため待機。保存済み進捗維持。",
       "last_delta_pp": 0,
       "last_delta_clear_body": 0,
       "last_run_kind": "manual_immediate",
@@ -141,8 +141,54 @@
       "eta_hours": null,
       "last_delta_pp": null,
       "remaining_review": null,
-      "status_note": "S&M集中のため意図的待機。障害ではない。",
+      "status_note": "海皇紀集中のため待機。保存済み進捗維持。",
       "focus_status": "intentional_wait"
+    },
+    {
+      "key": "kaiouki",
+      "title": "海皇紀",
+      "ledger": "source-review/kaiouki.md",
+      "total_candidates": null,
+      "reviewed": 4,
+      "clear_body": 1,
+      "non_body": 3,
+      "pending": 0,
+      "image_verified": 4,
+      "remaining_review": null,
+      "next": "超合本版1・000005.jpg",
+      "focus_status": "active",
+      "last_delta_reviewed": 4,
+      "last_run_kind": "manual_focus_all",
+      "last_verified_commit": "475fac677e98cf56ceffd8b965761ad3394093c0",
+      "eta_hours": null,
+      "volumes": [
+        {
+          "volume": 1,
+          "total": 519,
+          "reviewed": 4
+        },
+        {
+          "volume": 2,
+          "total": null,
+          "reviewed": 0
+        },
+        {
+          "volume": 4,
+          "total": null,
+          "reviewed": 0
+        },
+        {
+          "volume": 7,
+          "total": null,
+          "reviewed": 0
+        },
+        {
+          "volume": 9,
+          "total": null,
+          "reviewed": 0
+        }
+      ],
+      "status_note": "超合本版1,2,4,7,9の画像抽出フォルダ確認。全巻の収録状況未確定。原画像1–4確認。"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -462,16 +508,27 @@
       ],
       "reviewed_delta": 12,
       "notes": "4精読枠のrun_nowにより同一チャット内で45–47、48–50、51–53、54–56を順次実読。4コミット読み戻し済み。集中対象sm維持。他作品は意図的待機。定期速度は未確定。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_switch",
+      "reviewed_delta": 4,
+      "notes": "海皇紀に集中対象を変更。初回画像1–4直接確認。既存精読結果保持。"
     }
   ],
   "focus_plan": {
     "version": 1,
     "mode": "one_work_at_a_time",
-    "active_key": "sm",
-    "active_title": "S&Mシリーズ",
-    "active_ledger": "source-review/sm-series.md",
-    "selection_reason": "ユーザー明示指定：S&Mシリーズ全10巻を先に完了させる。",
+    "active_key": "kaiouki",
+    "active_title": "海皇紀",
+    "active_ledger": "source-review/kaiouki.md",
+    "selection_reason": "ユーザー明示指定：海皇紀を全精読枠で先に進める。",
     "queue": [
+      {
+        "key": "kaiouki",
+        "title": "海皇紀（巻順）",
+        "ledger": "source-review/kaiouki.md"
+      },
       {
         "key": "sm",
         "title": "S&Mシリーズ（巻順に一冊ずつ）",
@@ -517,10 +574,10 @@
       "従来の手動実行と定期実行の履歴は保持。集中方式の実測速度は別集計。"
     ],
     "baseline": {
-      "reviewed": 44,
-      "total_candidates": 1582,
-      "clear_body": null,
-      "pending": null
+      "reviewed": 0,
+      "total_candidates": null,
+      "clear_body": 0,
+      "pending": 0
     },
     "reporting": "毎時05分の既存統合報告窓口。4枠の合計実測値で完了予測。制作日記は従来通り。",
     "change_history": [
@@ -528,6 +585,12 @@
         "date_jst": "2026-12-01",
         "from": "legend_hitsuden",
         "to": "sm",
+        "reason": "ユーザー指定"
+      },
+      {
+        "date_jst": "2026-12-01",
+        "from": "sm",
+        "to": "kaiouki",
         "reason": "ユーザー指定"
       }
     ]
