@@ -14,23 +14,23 @@
       "title": "S&Mシリーズ",
       "ledger": "source-review/sm-series.md",
       "total_candidates": 1582,
-      "reviewed": 35,
+      "reviewed": 41,
       "clear_body": null,
-      "next": "第1録画36",
+      "next": "第1録画42",
       "image_verified": 0,
       "previous_auto_status": "候補6追加",
-      "remaining_review": 1547,
+      "remaining_review": 1541,
       "last_delta_reviewed": 6,
       "last_delta_pp": 0.37926675094816686,
-      "last_run_kind": "scheduled",
-      "last_verified_commit": "2e0f20f2336b9d38296905f843123e0679525d21",
+      "last_run_kind": "manual_immediate",
+      "last_verified_commit": "7091c66785c70cc173cc303a3386cd7e62aa4b66",
       "eta_hours": null,
-      "status_note": "定期実行で30–35保存・読戻し成功。重複1、部分読解1、主要本文4。",
+      "status_note": "即時実行で36–41を実読・2回保存と読戻しに成功。重複候補38、39一部欠落、原画像照合0。定期速度に算入しない。",
       "recordings": [
         {
           "recording": 1,
           "total": 465,
-          "reviewed": 35
+          "reviewed": 41
         },
         {
           "recording": 2,
@@ -52,7 +52,8 @@
           "total": 299,
           "reviewed": 0
         }
-      ]
+      ],
+      "last_delta_clear_body": null
     },
     {
       "key": "v_front",
@@ -68,7 +69,8 @@
       "last_delta_reviewed": 0,
       "eta_hours": null,
       "status_note": "再有効化後の次回予定前。停滞判定対象外。",
-      "last_delta_pp": 0
+      "last_delta_pp": 0,
+      "last_delta_clear_body": null
     },
     {
       "key": "v_back",
@@ -85,7 +87,8 @@
       "last_delta_reviewed": 0,
       "eta_hours": null,
       "status_note": "再有効化後の次回予定前。停滞判定対象外。",
-      "last_delta_pp": 0
+      "last_delta_pp": 0,
+      "last_delta_clear_body": 0
     },
     {
       "key": "legend_hitsuden",
@@ -104,7 +107,8 @@
       "last_delta_reviewed": 0,
       "eta_hours": null,
       "status_note": "再有効化後の次回予定前。停滞判定対象外。",
-      "last_delta_pp": 0
+      "last_delta_pp": 0,
+      "last_delta_clear_body": 0
     },
     {
       "key": "nisemonogatari_01_b",
@@ -121,7 +125,7 @@
       "manual_delta_clear_body": 2,
       "previous_auto_status": "追加原作担当0画面",
       "last_delta_reviewed": 0,
-      "last_delta_clear_body": 5,
+      "last_delta_clear_body": 0,
       "last_run_kind": "manual_immediate",
       "last_verified_commit": "8e8bbd087e138c2f8844cf16ac51d8c422506704",
       "eta_hours": null,
@@ -267,6 +271,66 @@
       ],
       "reviewed_delta": 6,
       "notes": "S&M 2小バッチ保存確認。他担当は次回予定前。日記当日分確認。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_immediate",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 35,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 10,
+          "clear_body": 7
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 41,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 10,
+          "clear_body": 7
+        }
+      ],
+      "reviewed_delta": 6,
+      "notes": "S&M 36–41の2小バッチ保存・読戻し確認。その他の台帳は前回から増分なし、タスクは有効。定期実績ログと台帳に差があり、定期安定性と実測時速は引き続き未確定。"
     }
   ]
 }
