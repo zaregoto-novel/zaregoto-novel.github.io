@@ -149,23 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 4,
-      "clear_body": 1,
+      "reviewed": 15,
+      "clear_body": 12,
       "non_body": 3,
       "pending": 0,
-      "image_verified": 4,
+      "image_verified": 15,
       "remaining_review": null,
-      "next": "超合本版1・000005.jpg",
+      "next": "超合本版1・000016.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 4,
+      "last_delta_reviewed": 15,
       "last_run_kind": "manual_focus_all",
-      "last_verified_commit": "475fac677e98cf56ceffd8b965761ad3394093c0",
+      "last_verified_commit": "2532cf141288618e3ac6a2454359769f6f79d1db",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 4
+          "reviewed": 15,
+          "remaining": 504,
+          "image_verified": 15
         },
         {
           "volume": 2,
@@ -188,7 +190,9 @@
           "reviewed": 0
         }
       ],
-      "status_note": "超合本版1,2,4,7,9の画像抽出フォルダ確認。全巻の収録状況未確定。原画像1–4確認。"
+      "status_note": "集中切替時1–4と4枠の5–15を原画像で直接確認。全15画面、序文含む本文12・非本文3。全巻分母未確定。超合本版1は519候補、残504。定期速度は未検証。",
+      "last_delta_pp": null,
+      "last_delta_clear_body": 12
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -514,6 +518,12 @@
       "kind": "manual_focus_switch",
       "reviewed_delta": 4,
       "notes": "海皇紀に集中対象を変更。初回画像1–4直接確認。既存精読結果保持。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_all",
+      "reviewed_delta": 11,
+      "notes": "海皇紀集中切替時4画面に加え4枠の即時実行で5–7、8–10、11–12、13–15を原画像確認・保存・読戻し成功。合計15画面確認。その他作品待機。定期実績とは区別。"
     }
   ],
   "focus_plan": {
