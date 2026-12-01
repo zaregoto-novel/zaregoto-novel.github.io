@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 69,
-      "clear_body": 65,
+      "reviewed": 106,
+      "clear_body": 102,
       "non_body": 4,
       "pending": 0,
-      "image_verified": 69,
+      "image_verified": 106,
       "remaining_review": null,
-      "next": "超合本版1・000070.jpg",
+      "next": "超合本版1・000107.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 24,
-      "last_run_kind": "manual_focus_batch12",
-      "last_verified_commit": "870c989d1804c5d2b0914c4a6c72676f9d544686",
+      "last_delta_reviewed": 37,
+      "last_run_kind": "manual_focus_batch18",
+      "last_verified_commit": "20e840dd640a580d6258ce1d2356a83b99e86d4a",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 69,
-          "remaining": 450,
-          "image_verified": 69,
+          "reviewed": 106,
+          "remaining": 413,
+          "image_verified": 106,
           "count_basis": "画像一覧全件確認"
         },
         {
@@ -203,11 +203,11 @@
           "count_basis": "画像一覧全件確認"
         }
       ],
-      "status_note": "46–69を12枚ずつ2回並列取得し、4枚ずつ画像を直接閲覧。24/24取得成功、取得時間合計13.885秒（閲覧・保存時間を除く）。2小バッチでGitHub保存・読み戻し成功。累計69/519、本文65、非本文4、残450。第1巻印刷頁86～133相当確認。全巻分母・定期時速未確定。",
+      "status_note": "70–106の37画像を直接閲覧・2回保存し読み戻し確認。24枚一括は呼出上限で中断、取得済み19枚を救済。18枚一括は18/18成功、取得11.171秒（閲覧・保存除外）。累計106/519、本文102、非本文4、残413。定期速度・全巻分母未確定。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 23,
+      "last_delta_clear_body": 37,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4638
+      "known_reported_remaining": 4601
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -749,6 +749,76 @@
       ],
       "reviewed_delta": 24,
       "notes": "46–69を12枚ずつ2回並列取得し、4枚ずつ画像を直接閲覧。24/24取得成功、取得時間合計13.885秒（閲覧・保存時間を除く）。2小バッチでGitHub保存・読み戻し成功。累計69/519、本文65、非本文4、残450。第1巻印刷頁86～133相当確認。全巻分母・定期時速未確定。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_batch18",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 69,
+          "clear_body": 65
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 106,
+          "clear_body": 102
+        }
+      ],
+      "reviewed_delta": 37,
+      "notes": "70–106の37画像を直接閲覧・2回保存し読み戻し確認。24枚一括は呼出上限で中断、取得済み19枚を救済。18枚一括は18/18成功、取得11.171秒（閲覧・保存除外）。累計106/519、本文102、非本文4、残413。定期速度・全巻分母未確定。"
     }
   ],
   "focus_plan": {
@@ -831,22 +901,24 @@
     ],
     "batch_policy": {
       "mode": "parallel_fetch_sequential_review",
-      "preferred_batch": 12,
+      "preferred_batch": 18,
       "fallback_batches": [
+        12,
         6,
         3,
         1
       ],
-      "visual_read_group": 4,
-      "verified": "手動で12枚×2バッチ成功",
+      "visual_read_group": 5,
+      "verified": "手動で18枚取得・全数直接閲覧・保存成功。24枚一括の上限エラーを救済",
       "fetch_benchmark": {
-        "images": 24,
-        "success": 24,
-        "seconds": 13.885,
+        "images": 18,
+        "success": 18,
+        "seconds": 11.171,
         "includes_review_and_save": false
       },
       "unique_progress_only": true,
-      "checkpoint_policy": "毎回台帳の最新保存位置を確認して取得、同じ範囲が保存済みなら計上しない。保存前の最新SHA確認、競合時再取得。明確な最新到達点を優先し重複記録を加算しない。"
+      "checkpoint_policy": "毎回台帳の最新保存位置を確認して取得、同じ範囲が保存済みなら計上しない。保存前の最新SHA確認、競合時再取得。明確な最新到達点を優先し重複記録を加算しない。",
+      "call_limit_note": "24枚一括で上限エラー。画像一覧1回と18件取得を同一処理に収め、次の取得は別処理。画像閲覧は最大5枚ずつ。失敗時は取得済み画像を確認・保存してから不足のみ再取得。"
     }
   }
 }
