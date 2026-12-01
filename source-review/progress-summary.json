@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 189,
-      "clear_body": 181,
+      "reviewed": 194,
+      "clear_body": 186,
       "non_body": 8,
       "pending": 0,
-      "image_verified": 189,
+      "image_verified": 194,
       "remaining_review": null,
-      "next": "超合本版1・000190.jpg",
+      "next": "超合本版1・000195.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 5,
-      "last_run_kind": "manual_recovery_validation",
+      "last_run_kind": "scheduled_reconciled",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 189,
-          "remaining": 330,
-          "image_verified": 189,
+          "reviewed": 194,
+          "remaining": 325,
+          "image_verified": 194,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,12 +214,12 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "定期175–184の10画像保存と統合同期確認。手動185–189の5画像直接表示・分析・保存読戻し成功。定期実績に加えない。統合枠の次回定刻復旧未検証。",
+      "status_note": "01:00定期統合枠190–194の直接精読保存を確認。統合JSONの同期は手動修復。新規精読ではない。",
       "last_delta_pp": null,
       "last_delta_clear_body": 5,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4518,
-      "last_verified_ledger_sha": "4c2e618893d7e7840104f6295c51f79d3590b9e1"
+      "known_reported_remaining": 4513,
+      "last_verified_ledger_sha": "ced0a9eb79721dd8ed2138c785c2571728d12647"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -959,6 +959,12 @@
       "after_reviewed": 189,
       "reviewed_delta": 5,
       "notes": "更新後の取得手順を現会話で実証。定期増分には加算しない。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "manual_reconciliation",
+      "reviewed_delta": 5,
+      "notes": "定期統合枠190–194の既存保存結果を同期、概読・日記現物を確認。手動精読増分0。"
     }
   ],
   "focus_plan": {
@@ -1024,7 +1030,7 @@
       "clear_body": 0,
       "pending": 0
     },
-    "reporting": "毎時00分：3精読枠の実績と48分高速概読の実績を分離集計。制作日記は従来通り。",
+    "reporting": "精読3枠の実績と48分概読を分離。各精読バッチ保存直後に統合JSONを同期、00分枠は集約報告。最新台帳を正とする。",
     "change_history": [
       {
         "date_jst": "2026-12-01",
@@ -1093,13 +1099,13 @@
   },
   "overview_status": {
     "ledger": "source-review/overview.md",
-    "known_source_folders": 33,
-    "started_sources": 23,
-    "remaining_unstarted": 10,
+    "known_source_folders": 37,
+    "started_sources": 36,
+    "remaining_unstarted": 1,
     "count_provisional": true,
-    "verified_ledger_sha": "2b71ad5a3531d21d626e5126ea607d5bc05d41e3",
+    "verified_ledger_sha": "6e8d47793ed918c7c7966e2f44f15470c90f4eb3",
     "last_run_kind": "manual_inline",
-    "note": "台帳記載の概読着手数。精読と別集計。重複録画の監査未完了。"
+    "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。"
   },
   "last_reconciliation": {
     "date_jst": "2026-12-02",
@@ -1108,5 +1114,11 @@
     "coordinator_last_saved": 0,
     "window_complete": false,
     "overview_separate": true
+  },
+  "diary_status": {
+    "date_jst": "2026-12-01",
+    "article_verified": true,
+    "history_verified": true,
+    "note": "12/1の既存記事・履歴はmainで確認済み。自動実行の書き込み成功とは別。12/2は18時予定。"
   }
 }
