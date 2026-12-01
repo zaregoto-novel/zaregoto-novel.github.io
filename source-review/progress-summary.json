@@ -14,23 +14,23 @@
       "title": "S&Mシリーズ",
       "ledger": "source-review/sm-series.md",
       "total_candidates": 1582,
-      "reviewed": 41,
+      "reviewed": 44,
       "clear_body": null,
-      "next": "第1録画42",
+      "next": "第1録画45",
       "image_verified": 0,
       "previous_auto_status": "候補6追加",
-      "remaining_review": 1541,
-      "last_delta_reviewed": 6,
-      "last_delta_pp": 0.37926675094816686,
+      "remaining_review": 1538,
+      "last_delta_reviewed": 3,
+      "last_delta_pp": 0.18963337547408343,
       "last_run_kind": "manual_immediate",
-      "last_verified_commit": "7091c66785c70cc173cc303a3386cd7e62aa4b66",
+      "last_verified_commit": "ad33bb5c2ee0ea04861187a1057c7dadb08ec805",
       "eta_hours": null,
-      "status_note": "即時実行で36–41を実読・2回保存と読戻しに成功。重複候補38、39一部欠落、原画像照合0。定期速度に算入しない。",
+      "status_note": "42–44確認、43重複候補、44混在。手動即時実行で保存・読み戻し確認済み。",
       "recordings": [
         {
           "recording": 1,
           "total": 465,
-          "reviewed": 41
+          "reviewed": 44
         },
         {
           "recording": 2,
@@ -60,78 +60,84 @@
       "title": "Vシリーズ前半",
       "ledger": "source-review/v-series-01-05.md",
       "total_candidates": 566,
-      "reviewed": 102,
+      "reviewed": 105,
       "clear_body": null,
-      "next": "103",
+      "next": "106",
       "image_verified": 0,
       "previous_auto_status": "5画面確認（うち明瞭2）",
-      "remaining_review": 464,
-      "last_delta_reviewed": 0,
+      "remaining_review": 461,
+      "last_delta_reviewed": 3,
       "eta_hours": null,
-      "status_note": "再有効化後の次回予定前。停滞判定対象外。",
-      "last_delta_pp": 0,
-      "last_delta_clear_body": null
+      "status_note": "103–105確認、103混在。手動即時実行で保存・読み戻し確認済み。",
+      "last_delta_pp": 0.5300353356890459,
+      "last_delta_clear_body": null,
+      "last_run_kind": "manual_immediate",
+      "last_verified_commit": "6ad1172420448fe0191cb7ceade37f3a0847640d"
     },
     {
       "key": "v_back",
       "title": "Vシリーズ後半",
       "ledger": "source-review/v-series-06-10.md",
       "total_candidates": 560,
-      "reviewed": 22,
-      "clear_body": 16,
+      "reviewed": 25,
+      "clear_body": 19,
       "pending": 6,
-      "next": "589",
+      "next": "592",
       "image_verified": 0,
       "previous_auto_status": "0画面",
-      "remaining_review": 538,
-      "last_delta_reviewed": 0,
+      "remaining_review": 535,
+      "last_delta_reviewed": 3,
       "eta_hours": null,
-      "status_note": "再有効化後の次回予定前。停滞判定対象外。",
-      "last_delta_pp": 0,
-      "last_delta_clear_body": 0
+      "status_note": "589–591明瞭本文。手動即時実行で保存・読み戻し確認済み。",
+      "last_delta_pp": 0.5357142857142857,
+      "last_delta_clear_body": 3,
+      "last_run_kind": "manual_immediate",
+      "last_verified_commit": "8b967df81b557d97631d2df4f62b87d97dc7bba6"
     },
     {
       "key": "legend_hitsuden",
       "title": "悲痛伝",
       "ledger": "source-review/legend-hitsuden.md",
       "total_candidates": 282,
-      "reviewed": 43,
-      "clear_body": 30,
-      "pending": 13,
-      "next": "44",
+      "reviewed": 46,
+      "clear_body": 32,
+      "pending": 14,
+      "next": "47",
       "image_verified": 0,
       "manual_delta_reviewed": 3,
       "manual_delta_clear_body": 2,
       "previous_auto_status": "0画面",
-      "remaining_review": 239,
-      "last_delta_reviewed": 0,
+      "remaining_review": 236,
+      "last_delta_reviewed": 3,
       "eta_hours": null,
-      "status_note": "再有効化後の次回予定前。停滞判定対象外。",
-      "last_delta_pp": 0,
-      "last_delta_clear_body": 0
+      "status_note": "44–46確認、44混在。手動即時実行で保存・読み戻し確認済み。",
+      "last_delta_pp": 1.0638297872340425,
+      "last_delta_clear_body": 2,
+      "last_run_kind": "manual_immediate",
+      "last_verified_commit": "cd57a7f8d0ebf210add8ecb7016bebccdc7ccd18"
     },
     {
       "key": "nisemonogatari_01_b",
       "title": "偽物語（上）録画B",
       "ledger": "source-review/nisemonogatari-01.md",
       "total_candidates": null,
-      "reviewed": 10,
-      "clear_body": 7,
+      "reviewed": 14,
+      "clear_body": 11,
       "non_body": 2,
       "pending": 1,
-      "next": "11",
+      "next": "15",
       "image_verified": 0,
       "manual_delta_reviewed": 5,
       "manual_delta_clear_body": 2,
       "previous_auto_status": "追加原作担当0画面",
-      "last_delta_reviewed": 0,
-      "last_delta_clear_body": 0,
+      "last_delta_reviewed": 4,
+      "last_delta_clear_body": 4,
       "last_run_kind": "manual_immediate",
-      "last_verified_commit": "8e8bbd087e138c2f8844cf16ac51d8c422506704",
+      "last_verified_commit": "f39d4e5b4cc78feeabe97e6f40ab9a57ba06de56",
       "eta_hours": null,
       "last_delta_pp": null,
       "remaining_review": null,
-      "status_note": "再有効化後の次回予定前。停滞判定対象外。"
+      "status_note": "11–14主要本文。手動即時実行で保存・読み戻し確認済み。"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -331,6 +337,66 @@
       ],
       "reviewed_delta": 6,
       "notes": "S&M 36–41の2小バッチ保存・読戻し確認。その他の台帳は前回から増分なし、タスクは有効。定期実績ログと台帳に差があり、定期安定性と実測時速は引き続き未確定。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_immediate_all",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 41,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 10,
+          "clear_body": 7
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 44,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        }
+      ],
+      "reviewed_delta": 16,
+      "notes": "4精読タスク・5台帳の新規確認16画面、各コミット保存と読み戻し確認済み。制作日記は当日ID・履歴リンク各1件で重複作成せず。自動実績とは別集計。原画像照合0。"
     }
   ]
 }
