@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "date_jst": "2026-12-01",
-  "type": "manual_immediate_verified",
+  "type": "scheduled_verified",
   "definitions": {
     "reviewed": "候補画面のOCR内容を実際に確認し、分類または要約を台帳へ保存した数。重複・保留・非本文を含む場合は区別する",
     "clear_body": "明瞭な本文として読解・保存確認した数。未知はnull。重複の完全排除と原本ページ照合は未完",
@@ -14,17 +14,45 @@
       "title": "S&Mシリーズ",
       "ledger": "source-review/sm-series.md",
       "total_candidates": 1582,
-      "reviewed": 29,
+      "reviewed": 35,
       "clear_body": null,
-      "next": "第1録画30",
+      "next": "第1録画36",
       "image_verified": 0,
-      "previous_auto_status": "未実行",
-      "remaining_review": 1553,
-      "last_delta_reviewed": 9,
-      "last_delta_pp": 0.5689001264222503,
-      "last_run_kind": "manual_immediate",
-      "last_verified_commit": "e727c8336ed6a2ea4a09d6e6ece2807254ef61d2",
-      "eta_hours": null
+      "previous_auto_status": "候補6追加",
+      "remaining_review": 1547,
+      "last_delta_reviewed": 6,
+      "last_delta_pp": 0.37926675094816686,
+      "last_run_kind": "scheduled",
+      "last_verified_commit": "2e0f20f2336b9d38296905f843123e0679525d21",
+      "eta_hours": null,
+      "status_note": "定期実行で30–35保存・読戻し成功。重複1、部分読解1、主要本文4。",
+      "recordings": [
+        {
+          "recording": 1,
+          "total": 465,
+          "reviewed": 35
+        },
+        {
+          "recording": 2,
+          "total": 406,
+          "reviewed": 0
+        },
+        {
+          "recording": 3,
+          "total": 398,
+          "reviewed": 0
+        },
+        {
+          "recording": 4,
+          "total": 14,
+          "reviewed": 0
+        },
+        {
+          "recording": 5,
+          "total": 299,
+          "reviewed": 0
+        }
+      ]
     },
     {
       "key": "v_front",
@@ -39,7 +67,8 @@
       "remaining_review": 464,
       "last_delta_reviewed": 0,
       "eta_hours": null,
-      "status_note": "今回未追加。予定自動実行前、停止状態から再有効化済み"
+      "status_note": "再有効化後の次回予定前。停滞判定対象外。",
+      "last_delta_pp": 0
     },
     {
       "key": "v_back",
@@ -55,7 +84,8 @@
       "remaining_review": 538,
       "last_delta_reviewed": 0,
       "eta_hours": null,
-      "status_note": "今回未追加。予定自動実行前、停止状態から再有効化済み"
+      "status_note": "再有効化後の次回予定前。停滞判定対象外。",
+      "last_delta_pp": 0
     },
     {
       "key": "legend_hitsuden",
@@ -73,7 +103,8 @@
       "remaining_review": 239,
       "last_delta_reviewed": 0,
       "eta_hours": null,
-      "status_note": "今回未追加。予定自動実行前、停止状態から再有効化済み"
+      "status_note": "再有効化後の次回予定前。停滞判定対象外。",
+      "last_delta_pp": 0
     },
     {
       "key": "nisemonogatari_01_b",
@@ -89,11 +120,14 @@
       "manual_delta_reviewed": 5,
       "manual_delta_clear_body": 2,
       "previous_auto_status": "追加原作担当0画面",
-      "last_delta_reviewed": 5,
+      "last_delta_reviewed": 0,
       "last_delta_clear_body": 5,
       "last_run_kind": "manual_immediate",
       "last_verified_commit": "8e8bbd087e138c2f8844cf16ac51d8c422506704",
-      "eta_hours": null
+      "eta_hours": null,
+      "last_delta_pp": null,
+      "remaining_review": null,
+      "status_note": "再有効化後の次回予定前。停滞判定対象外。"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -103,7 +137,15 @@
     "history_link_confirmed": true,
     "public_render_verified": null
   },
-  "auto_rate_history": [],
+  "auto_rate_history": [
+    {
+      "at_jst": "2026-12-01T22:09:49+09:00",
+      "reviewed_delta": 6,
+      "elapsed_hours": null,
+      "rate": null,
+      "notes": "初回定期実行。連続報告間隔の実測不足。"
+    }
+  ],
   "notes": "これは手動でGitHubの台帳を読み戻して作った初回比較基準。前半とS&Mの明瞭本文数は未確定なので全体の明瞭本文率を計算しない。全原作の完了日時は推定不能。OCR処理終了と精読終了を混同しない。\n今回の即時実行は自動定期処理速度と区別。",
   "report_history": [
     {
@@ -165,6 +207,66 @@
       ],
       "reviewed_delta": 14,
       "notes": "S&M +9、偽物語 +5（明瞭+5）、手動即時実行。V・伝説・追加原作の定期タスクを再有効化。停止理由は未特定。定期自動実行の実測速度はまだ未確定。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "scheduled",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 29,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 10,
+          "clear_body": 7
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 35,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 102,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 22,
+          "clear_body": 16
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 43,
+          "clear_body": 30
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 10,
+          "clear_body": 7
+        }
+      ],
+      "reviewed_delta": 6,
+      "notes": "S&M 2小バッチ保存確認。他担当は次回予定前。日記当日分確認。"
     }
   ]
 }
