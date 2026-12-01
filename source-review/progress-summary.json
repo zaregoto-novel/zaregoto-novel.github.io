@@ -149,26 +149,33 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 106,
-      "clear_body": 102,
-      "non_body": 4,
+      "reviewed": 124,
+      "clear_body": 119,
+      "non_body": 5,
       "pending": 0,
-      "image_verified": 106,
+      "image_verified": 124,
       "remaining_review": null,
-      "next": "超合本版1・000107.jpg",
+      "next": "超合本版1・000125.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 37,
-      "last_run_kind": "manual_focus_batch18",
-      "last_verified_commit": "20e840dd640a580d6258ce1d2356a83b99e86d4a",
+      "last_delta_reviewed": 18,
+      "last_run_kind": "manual_focus_volume_boundary",
+      "last_verified_commit": "939dd0aabcd8494bcb2976f8475fb063d3cbbd35",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 106,
-          "remaining": 413,
-          "image_verified": 106,
-          "count_basis": "画像一覧全件確認"
+          "reviewed": 124,
+          "remaining": 395,
+          "image_verified": 124,
+          "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
+          "inventory_verified": true,
+          "original_volume_boundary": {
+            "volume": 1,
+            "body_end_image": 123,
+            "afterword_end_image": 124,
+            "extraction_coverage_verified": false
+          }
         },
         {
           "volume": 2,
@@ -176,7 +183,8 @@
           "reviewed": 0,
           "remaining": 1047,
           "image_verified": 0,
-          "count_basis": "抽出完了報告と画像一覧の最大番号一致（一覧1000件上限、全画像存在未照合）"
+          "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
+          "inventory_verified": true
         },
         {
           "volume": 4,
@@ -184,7 +192,8 @@
           "reviewed": 0,
           "remaining": 1545,
           "image_verified": 0,
-          "count_basis": "抽出完了報告と画像一覧の最大番号一致（一覧1000件上限、全画像存在未照合）"
+          "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
+          "inventory_verified": true
         },
         {
           "volume": 7,
@@ -192,7 +201,8 @@
           "reviewed": 0,
           "remaining": 1050,
           "image_verified": 0,
-          "count_basis": "抽出完了報告と画像一覧の最大番号一致（一覧1000件上限、全画像存在未照合）"
+          "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
+          "inventory_verified": true
         },
         {
           "volume": 9,
@@ -200,14 +210,15 @@
           "reviewed": 0,
           "remaining": 546,
           "image_verified": 0,
-          "count_basis": "画像一覧全件確認"
+          "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
+          "inventory_verified": true
         }
       ],
-      "status_note": "70–106の37画像を直接閲覧・2回保存し読み戻し確認。24枚一括は呼出上限で中断、取得済み19枚を救済。18枚一括は18/18成功、取得11.171秒（閲覧・保存除外）。累計106/519、本文102、非本文4、残413。定期速度・全巻分母未確定。",
+      "status_note": "107–124の18画像直接確認・保存・読戻し。18枚取得9.437秒（閲覧・保存除外）。原作1巻本編終端とあとがき確認。人物設定索引追加。抽出漏れの完全照合は未完了。取得済み超合本版1・2・4・7・9の計4707画像はページトークンを末尾まで取得してファイル番号欠番・重複なしを確認。原作全巻の資料網羅・画像抽出漏れは未確認。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 37,
+      "last_delta_clear_body": 17,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4601
+      "known_reported_remaining": 4583
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -819,6 +830,76 @@
       ],
       "reviewed_delta": 37,
       "notes": "70–106の37画像を直接閲覧・2回保存し読み戻し確認。24枚一括は呼出上限で中断、取得済み19枚を救済。18枚一括は18/18成功、取得11.171秒（閲覧・保存除外）。累計106/519、本文102、非本文4、残413。定期速度・全巻分母未確定。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_volume_boundary",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 106,
+          "clear_body": 102
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 124,
+          "clear_body": 119
+        }
+      ],
+      "reviewed_delta": 18,
+      "notes": "107–124の18画像直接確認・保存・読戻し。18枚取得9.437秒（閲覧・保存除外）。原作1巻本編終端とあとがき確認。人物設定索引追加。抽出漏れの完全照合は未完了。取得済み超合本版1・2・4・7・9の計4707画像はページトークンを末尾まで取得してファイル番号欠番・重複なしを確認。原作全巻の資料網羅・画像抽出漏れは未確認。"
     }
   ],
   "focus_plan": {
@@ -913,12 +994,14 @@
       "fetch_benchmark": {
         "images": 18,
         "success": 18,
-        "seconds": 11.171,
+        "seconds": 9.437,
         "includes_review_and_save": false
       },
       "unique_progress_only": true,
       "checkpoint_policy": "毎回台帳の最新保存位置を確認して取得、同じ範囲が保存済みなら計上しない。保存前の最新SHA確認、競合時再取得。明確な最新到達点を優先し重複記録を加算しない。",
-      "call_limit_note": "24枚一括で上限エラー。画像一覧1回と18件取得を同一処理に収め、次の取得は別処理。画像閲覧は最大5枚ずつ。失敗時は取得済み画像を確認・保存してから不足のみ再取得。"
+      "call_limit_note": "24枚一括で上限エラー。画像一覧1回と18件取得を同一処理に収め、次の取得は別処理。画像閲覧は最大5枚ずつ。失敗時は取得済み画像を確認・保存してから不足のみ再取得。",
+      "inventory_policy": "list_folder_pageのnext_page_tokenがなくなるまで取得し、ファイル番号の欠番・重複を検査する。巻内の一覧は当該実行内で再利用。確認済み5フォルダの番号網羅と原作抽出網羅は区別。",
+      "volume_boundary_policy": "本文終端・あとがき・次巻開始を直接確認し、巻単位の人物・呼称・判断原理の根拠索引を作成。候補画像の連番と印刷頁の欠落は別検証。"
     }
   }
 }
