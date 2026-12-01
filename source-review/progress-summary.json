@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 45,
-      "clear_body": 42,
-      "non_body": 3,
+      "reviewed": 69,
+      "clear_body": 65,
+      "non_body": 4,
       "pending": 0,
-      "image_verified": 45,
+      "image_verified": 69,
       "remaining_review": null,
-      "next": "超合本版1・000046.jpg",
+      "next": "超合本版1・000070.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 18,
-      "last_run_kind": "manual_focus_batch",
-      "last_verified_commit": "325e9c48ad1d042e8b72ce336441ce99b4f213bf",
+      "last_delta_reviewed": 24,
+      "last_run_kind": "manual_focus_batch12",
+      "last_verified_commit": "870c989d1804c5d2b0914c4a6c72676f9d544686",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 45,
-          "remaining": 474,
-          "image_verified": 45,
+          "reviewed": 69,
+          "remaining": 450,
+          "image_verified": 69,
           "count_basis": "画像一覧全件確認"
         },
         {
@@ -203,11 +203,11 @@
           "count_basis": "画像一覧全件確認"
         }
       ],
-      "status_note": "6枚並列取得を3回実行、28–45を全画像直接閲覧し各6画像単位で独自分析保存・読み戻し。累計45/519、残474。定期実行との重複候補22–23は既存累計に加算せず。定期実績の時速・全巻分母は未確定。",
+      "status_note": "46–69を12枚ずつ2回並列取得し、4枚ずつ画像を直接閲覧。24/24取得成功、取得時間合計13.885秒（閲覧・保存時間を除く）。2小バッチでGitHub保存・読み戻し成功。累計69/519、本文65、非本文4、残450。第1巻印刷頁86～133相当確認。全巻分母・定期時速未確定。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 18,
+      "last_delta_clear_body": 23,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4662
+      "known_reported_remaining": 4638
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -679,6 +679,76 @@
       ],
       "reviewed_delta": 18,
       "notes": "6枚並列取得を3回実行、28–45を全画像直接閲覧し各6画像単位で独自分析保存・読み戻し。累計45/519、残474。定期実行との重複候補22–23は既存累計に加算せず。定期実績の時速・全巻分母は未確定。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_batch12",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 45,
+          "clear_body": 42
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 69,
+          "clear_body": 65
+        }
+      ],
+      "reviewed_delta": 24,
+      "notes": "46–69を12枚ずつ2回並列取得し、4枚ずつ画像を直接閲覧。24/24取得成功、取得時間合計13.885秒（閲覧・保存時間を除く）。2小バッチでGitHub保存・読み戻し成功。累計69/519、本文65、非本文4、残450。第1巻印刷頁86～133相当確認。全巻分母・定期時速未確定。"
     }
   ],
   "focus_plan": {
@@ -761,10 +831,22 @@
     ],
     "batch_policy": {
       "mode": "parallel_fetch_sequential_review",
-      "preferred_batch": 6,
-      "fallback_batch": 1,
-      "verified": "手動で3バッチ成功",
-      "unique_progress_only": true
+      "preferred_batch": 12,
+      "fallback_batches": [
+        6,
+        3,
+        1
+      ],
+      "visual_read_group": 4,
+      "verified": "手動で12枚×2バッチ成功",
+      "fetch_benchmark": {
+        "images": 24,
+        "success": 24,
+        "seconds": 13.885,
+        "includes_review_and_save": false
+      },
+      "unique_progress_only": true,
+      "checkpoint_policy": "毎回台帳の最新保存位置を確認して取得、同じ範囲が保存済みなら計上しない。保存前の最新SHA確認、競合時再取得。明確な最新到達点を優先し重複記録を加算しない。"
     }
   }
 }
