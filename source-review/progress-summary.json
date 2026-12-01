@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 154,
-      "clear_body": 147,
-      "non_body": 7,
+      "reviewed": 159,
+      "clear_body": 151,
+      "non_body": 8,
       "pending": 0,
-      "image_verified": 154,
+      "image_verified": 159,
       "remaining_review": null,
-      "next": "超合本版1・000155.jpg",
+      "next": "超合本版1・000160.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 15,
-      "last_run_kind": "manual_reconciliation_and_batch",
-      "last_verified_commit": "983855f5a7770fb87d952ef016c7012171c9505c",
+      "last_delta_reviewed": 5,
+      "last_run_kind": "manual",
+      "last_verified_commit": "c4cba333a88ccf536871a2f1aed01b3990f53f76",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 154,
-          "remaining": 365,
-          "image_verified": 154,
+          "reviewed": 159,
+          "remaining": 360,
+          "image_verified": 159,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,11 +214,11 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "140–144の既存台帳5画像と今回145–154の新規10画像を同期。200件一覧取得5.103秒、直接閲覧5.150秒と5.220秒。定期実績は別集計。",
+      "status_note": "155–159直接閲覧・保存・読戻し確認。157は非本文（章扉）。200件一覧から5画像直接閲覧3.549秒。定期実績は別集計。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 15,
+      "last_delta_clear_body": 4,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4553
+      "known_reported_remaining": 4548
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -916,6 +916,13 @@
       "manual_new_reviewed": 10,
       "reconciled_prior_ledger": 5,
       "notes": "140–144の台帳差分を同期。145–154直接精読・保存読戻し済み。定期速度には加算しない。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual",
+      "reviewed_delta": 5,
+      "manual_new_reviewed": 5,
+      "notes": "155–159実読保存。本文4、章扉1。定期速度には加算しない。"
     }
   ],
   "focus_plan": {
@@ -1016,7 +1023,7 @@
       "unique_progress_only": true,
       "checkpoint_policy": "毎回台帳の最新保存位置を確認して取得、同じ範囲が保存済みなら計上しない。保存前の最新SHA確認、競合時再取得。明確な最新到達点を優先し重複記録を加算しない。",
       "call_limit_note": "24枚一括で上限エラー。画像一覧1回と18件取得を同一処理に収め、次の取得は別処理。画像閲覧は最大5枚ずつ。失敗時は取得済み画像を確認・保存してから不足のみ再取得。",
-      "inventory_policy": "list_folder_pageのnext_page_tokenがなくなるまで取得し、ファイル番号の欠番・重複を検査する。巻内の一覧は当該実行内で再利用。確認済み5フォルダの番号網羅と原作抽出網羅は区別。",
+      "inventory_policy": "list_folder_pageのnext_page_tokenがなくなるまで取得し、ファイル番号の欠番・重複を検査する。巻内の一覧は当該実行内で再利用。確認済み5フォルダの番号網羅と原作抽出網羅は区別。 直接閲覧は200件一覧を標準、継続カーソルを正規に利用。",
       "volume_boundary_policy": "本文終端・あとがき・次巻開始を直接確認し、巻単位の人物・呼称・判断原理の根拠索引を作成。候補画像の連番と印刷頁の欠落は別検証。",
       "combined_read_verified": {
         "group": 5,
@@ -1036,7 +1043,8 @@
           5.22
         ],
         "includes_save": false,
-        "inventory_note": "要求600に対し200件、next_cursorあり。必要範囲のみ取得し再利用。"
+        "inventory_note": "要求600に対し200件、next_cursorあり。必要範囲のみ取得し再利用。",
+        "latest_read_seconds": 3.549
       }
     }
   }
