@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 184,
-      "clear_body": 176,
+      "reviewed": 189,
+      "clear_body": 181,
       "non_body": 8,
       "pending": 0,
-      "image_verified": 184,
+      "image_verified": 189,
       "remaining_review": null,
-      "next": "超合本版1・000185.jpg",
+      "next": "超合本版1・000190.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 10,
-      "last_run_kind": "scheduled_reconciled",
-      "last_verified_commit": "43a5b74d56f28916959ef45ea831bee38344693d",
+      "last_delta_reviewed": 5,
+      "last_run_kind": "manual_recovery_validation",
+      "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 184,
-          "remaining": 335,
-          "image_verified": 184,
+          "reviewed": 189,
+          "remaining": 330,
+          "image_verified": 189,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,12 +214,12 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "定期第2枠175–179、第3枠180–184の保存済み範囲を台帳で照合。00:00枠0。統合JSON174→184は同期であり新規精読ではない。1時間周期未完了、時速・ETA未確定。",
+      "status_note": "定期175–184の10画像保存と統合同期確認。手動185–189の5画像直接表示・分析・保存読戻し成功。定期実績に加えない。統合枠の次回定刻復旧未検証。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 10,
+      "last_delta_clear_body": 5,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4523,
-      "last_verified_ledger_sha": "83867e12b0607104f0c190685c98cc0d6ccb16cb"
+      "known_reported_remaining": 4518,
+      "last_verified_ledger_sha": "4c2e618893d7e7840104f6295c51f79d3590b9e1"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -951,6 +951,14 @@
       "after_reviewed": 184,
       "reviewed_delta": 10,
       "notes": "00:00=0、第2枠=5、第3枠=5の既存保存済み定期実績を反映。00:48高速概読は別集計。手動精読の増分なし。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "manual_recovery_validation",
+      "before_reviewed": 184,
+      "after_reviewed": 189,
+      "reviewed_delta": 5,
+      "notes": "更新後の取得手順を現会話で実証。定期増分には加算しない。"
     }
   ],
   "focus_plan": {
@@ -1072,7 +1080,13 @@
         "inventory_note": "要求600に対し200件、next_cursorあり。必要範囲のみ取得し再利用。",
         "latest_read_seconds": 3.549
       },
-      "effort_target_per_run": 20
+      "effort_target_per_run": 20,
+      "last_manual_validation": {
+        "images": 5,
+        "list_seconds": 5.632,
+        "read_seconds": 7.984,
+        "saved": true
+      }
     },
     "precise_slots": 3,
     "overview_slots": 1
