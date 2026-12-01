@@ -1,0 +1,70 @@
+name: Source review audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 * * * *'
+  push:
+    paths:
+      - '.github/workflows/source-review-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: source-review-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check coverage and summary without modifying source files
+        shell: python
+        run: |
+          import json, pathlib, re, os
+          root = pathlib.Path("source-review")
+          summary = json.loads((root / "progress-summary.json").read_text(encoding="utf-8"))
+          focus = summary.get("focus_plan", {})
+          src = next((s for s in summary.get("sources", []) if s.get("key") == "kaiouki"), {})
+          ledger = (root / "kaiouki.md").read_text(encoding="utf-8")
+          # Legacy ledger ranges are only comparable within the first omnibus.
+          # Stop making range claims when a second omnibus enters the ledger.
+          multi = bool(re.search(r"(?m)^## .*超合本版[2-9]", ledger))
+          ranges = []
+          for line in ledger.splitlines():
+              if not line.startswith("## "):
+                  continue
+              m = re.search(r"(?<![0-9])([0-9]+)[–～-]([0-9]+)(?:（|$|）)", line)
+              if m:
+                  a, b = map(int, m.groups())
+                  if 1 <= a <= b <= 519:
+                      ranges.append((a, b))
+          covered = set()
+          overlaps = set()
+          for a, b in ranges:
+              nums = set(range(a, b+1))
+              overlaps.update(nums & covered)
+              covered.update(nums)
+          latest = re.findall(r"(?:累計|確認)\s*(\d+)/519", ledger)
+          end = int(latest[-1]) if latest else None
+          holes = sorted(set(range(1, end+1)) - covered) if end is not None and not multi else []
+          v1 = next((v for v in src.get("volumes", []) if v.get("volume") == 1), {})
+          synced = end == v1.get("reviewed") if end is not None and not multi else None
+          known = src.get("known_reported_candidates")
+          remaining = src.get("known_reported_remaining")
+          lines = [
+              "# Source review audit (read-only)",
+              f"- Active work: {focus.get('active_key', 'unknown')}",
+              f"- Summary reviewed: {src.get('reviewed', 'unknown')}",
+              f"- Known candidates / remaining: {known} / {remaining}",
+              f"- First omnibus ledger checkpoint: {end if not multi else 'manual verification needed'}",
+              f"- First omnibus summary agrees: {synced}",
+              f"- Legacy range overlap candidates: {sorted(overlaps) if not multi else 'manual verification needed'}",
+              f"- Legacy range gap candidates: {holes if not multi else 'manual verification needed'}",
+              "- No original images, source text, or credentials read or exported.",
+              "- Range metadata checks are not proof of visual review or OCR accuracy.",
+              "- A stale summary or overlap is a warning, not a reason to halt reading.",
+          ]
+          output = "\n".join(lines) + "\n"
+          print(output)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(output)
