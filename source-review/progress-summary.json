@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 27,
-      "clear_body": 24,
+      "reviewed": 45,
+      "clear_body": 42,
       "non_body": 3,
       "pending": 0,
-      "image_verified": 27,
+      "image_verified": 45,
       "remaining_review": null,
-      "next": "超合本版1・000028.jpg",
+      "next": "超合本版1・000046.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 12,
-      "last_run_kind": "manual_focus_all",
-      "last_verified_commit": "9660361ebc11836a7b6b9c5858d9318664385019",
+      "last_delta_reviewed": 18,
+      "last_run_kind": "manual_focus_batch",
+      "last_verified_commit": "325e9c48ad1d042e8b72ce336441ce99b4f213bf",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 27,
-          "remaining": 492,
-          "image_verified": 27,
+          "reviewed": 45,
+          "remaining": 474,
+          "image_verified": 45,
           "count_basis": "画像一覧全件確認"
         },
         {
@@ -203,11 +203,11 @@
           "count_basis": "画像一覧全件確認"
         }
       ],
-      "status_note": "4枠の即時実行で16–27の12画像（原作1巻26–49頁）を直接確認し4小バッチ保存・読み戻し。超合本版1は27/519。抽出完了報告5件は計4707候補、遷移保留計38、coverage_verified=false。各巻の全原作収録は未検証、3・5・6・8未確認のため全巻分母と完了予測は未確定。定期速度に手動実績を混ぜない。",
+      "status_note": "6枚並列取得を3回実行、28–45を全画像直接閲覧し各6画像単位で独自分析保存・読み戻し。累計45/519、残474。定期実行との重複候補22–23は既存累計に加算せず。定期実績の時速・全巻分母は未確定。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 12,
+      "last_delta_clear_body": 18,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4680
+      "known_reported_remaining": 4662
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -609,6 +609,76 @@
       ],
       "reviewed_delta": 12,
       "notes": "4枠の即時実行で16–27の12画像（原作1巻26–49頁）を直接確認し4小バッチ保存・読み戻し。超合本版1は27/519。抽出完了報告5件は計4707候補、遷移保留計38、coverage_verified=false。各巻の全原作収録は未検証、3・5・6・8未確認のため全巻分母と完了予測は未確定。定期速度に手動実績を混ぜない。"
+    },
+    {
+      "date_jst": "2026-12-01",
+      "kind": "manual_focus_batch",
+      "before": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 27,
+          "clear_body": 24
+        }
+      ],
+      "after": [
+        {
+          "key": "sm",
+          "reviewed": 56,
+          "clear_body": null
+        },
+        {
+          "key": "v_front",
+          "reviewed": 105,
+          "clear_body": null
+        },
+        {
+          "key": "v_back",
+          "reviewed": 25,
+          "clear_body": 19
+        },
+        {
+          "key": "legend_hitsuden",
+          "reviewed": 46,
+          "clear_body": 32
+        },
+        {
+          "key": "nisemonogatari_01_b",
+          "reviewed": 14,
+          "clear_body": 11
+        },
+        {
+          "key": "kaiouki",
+          "reviewed": 45,
+          "clear_body": 42
+        }
+      ],
+      "reviewed_delta": 18,
+      "notes": "6枚並列取得を3回実行、28–45を全画像直接閲覧し各6画像単位で独自分析保存・読み戻し。累計45/519、残474。定期実行との重複候補22–23は既存累計に加算せず。定期実績の時速・全巻分母は未確定。"
     }
   ],
   "focus_plan": {
@@ -688,6 +758,13 @@
         "to": "kaiouki",
         "reason": "ユーザー指定"
       }
-    ]
+    ],
+    "batch_policy": {
+      "mode": "parallel_fetch_sequential_review",
+      "preferred_batch": 6,
+      "fallback_batch": 1,
+      "verified": "手動で3バッチ成功",
+      "unique_progress_only": true
+    }
   }
 }
