@@ -53,7 +53,8 @@
           "reviewed": 0
         }
       ],
-      "last_delta_clear_body": null
+      "last_delta_clear_body": null,
+      "focus_status": "active"
     },
     {
       "key": "v_front",
@@ -72,7 +73,8 @@
       "last_delta_pp": 0.5300353356890459,
       "last_delta_clear_body": null,
       "last_run_kind": "manual_immediate",
-      "last_verified_commit": "6ad1172420448fe0191cb7ceade37f3a0847640d"
+      "last_verified_commit": "6ad1172420448fe0191cb7ceade37f3a0847640d",
+      "focus_status": "intentional_wait"
     },
     {
       "key": "v_back",
@@ -92,7 +94,8 @@
       "last_delta_pp": 0.5357142857142857,
       "last_delta_clear_body": 3,
       "last_run_kind": "manual_immediate",
-      "last_verified_commit": "8b967df81b557d97631d2df4f62b87d97dc7bba6"
+      "last_verified_commit": "8b967df81b557d97631d2df4f62b87d97dc7bba6",
+      "focus_status": "intentional_wait"
     },
     {
       "key": "legend_hitsuden",
@@ -114,7 +117,8 @@
       "last_delta_pp": 1.0638297872340425,
       "last_delta_clear_body": 2,
       "last_run_kind": "manual_immediate",
-      "last_verified_commit": "cd57a7f8d0ebf210add8ecb7016bebccdc7ccd18"
+      "last_verified_commit": "cd57a7f8d0ebf210add8ecb7016bebccdc7ccd18",
+      "focus_status": "intentional_wait"
     },
     {
       "key": "nisemonogatari_01_b",
@@ -137,7 +141,8 @@
       "eta_hours": null,
       "last_delta_pp": null,
       "remaining_review": null,
-      "status_note": "11–14主要本文。手動即時実行で保存・読み戻し確認済み。"
+      "status_note": "11–14主要本文。手動即時実行で保存・読み戻し確認済み。",
+      "focus_status": "intentional_wait"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -402,11 +407,16 @@
   "focus_plan": {
     "version": 1,
     "mode": "one_work_at_a_time",
-    "active_key": "legend_hitsuden",
-    "active_title": "悲痛伝",
-    "active_ledger": "source-review/legend-hitsuden.md",
-    "selection_reason": "既知の対象総数が確定している精読中の作品のうち残り候補数が最少。ユーザーが一作品集中方式を希望。順序は暫定の運用判断。",
+    "active_key": "sm",
+    "active_title": "S&Mシリーズ",
+    "active_ledger": "source-review/sm-series.md",
+    "selection_reason": "ユーザー明示指定：S&Mシリーズ全10巻を先に完了させる。",
     "queue": [
+      {
+        "key": "sm",
+        "title": "S&Mシリーズ（巻順に一冊ずつ）",
+        "ledger": "source-review/sm-series.md"
+      },
       {
         "key": "legend_hitsuden",
         "title": "悲痛伝",
@@ -416,11 +426,6 @@
         "key": "legend_hihouden",
         "title": "悲報伝",
         "ledger": "source-review/legend-hihouden.md"
-      },
-      {
-        "key": "sm",
-        "title": "S&Mシリーズ（巻順に一冊ずつ）",
-        "ledger": "source-review/sm-series.md"
       },
       {
         "key": "v_front",
@@ -452,11 +457,19 @@
       "従来の手動実行と定期実行の履歴は保持。集中方式の実測速度は別集計。"
     ],
     "baseline": {
-      "reviewed": 46,
-      "total_candidates": 282,
-      "clear_body": 32,
-      "pending": 14
+      "reviewed": 44,
+      "total_candidates": 1582,
+      "clear_body": null,
+      "pending": null
     },
-    "reporting": "毎時05分の既存統合報告窓口。4枠の合計実測値で完了予測。制作日記は従来通り。"
+    "reporting": "毎時05分の既存統合報告窓口。4枠の合計実測値で完了予測。制作日記は従来通り。",
+    "change_history": [
+      {
+        "date_jst": "2026-12-01",
+        "from": "legend_hitsuden",
+        "to": "sm",
+        "reason": "ユーザー指定"
+      }
+    ]
   }
 }
