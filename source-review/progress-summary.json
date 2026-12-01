@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 174,
-      "clear_body": 166,
+      "reviewed": 184,
+      "clear_body": 176,
       "non_body": 8,
       "pending": 0,
-      "image_verified": 174,
+      "image_verified": 184,
       "remaining_review": null,
-      "next": "超合本版1・000175.jpg",
+      "next": "超合本版1・000185.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 5,
-      "last_run_kind": "manual_recovery_test",
+      "last_delta_reviewed": 10,
+      "last_run_kind": "scheduled_reconciled",
       "last_verified_commit": "43a5b74d56f28916959ef45ea831bee38344693d",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 174,
-          "remaining": 345,
-          "image_verified": 174,
+          "reviewed": 184,
+          "remaining": 335,
+          "image_verified": 184,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -214,11 +214,12 @@
           "inventory_verified": true
         }
       ],
-      "status_note": "00:00定刻枠新規0。個別エラー不明。現会話で台帳取得から画像表示まで一体化して170–174を直接精読、保存読戻し。定刻復旧未確認。",
+      "status_note": "定期第2枠175–179、第3枠180–184の保存済み範囲を台帳で照合。00:00枠0。統合JSON174→184は同期であり新規精読ではない。1時間周期未完了、時速・ETA未確定。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 5,
+      "last_delta_clear_body": 10,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4533
+      "known_reported_remaining": 4523,
+      "last_verified_ledger_sha": "83867e12b0607104f0c190685c98cc0d6ccb16cb"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -942,6 +943,14 @@
       "kind": "manual_recovery_test",
       "reviewed_delta": 5,
       "notes": "定刻00:00枠0画像、6.574秒で終了。手動で一体化処理170–174の5画像を精読保存確認。定刻実績には加算しない。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "scheduled_reconciliation",
+      "before_reviewed": 174,
+      "after_reviewed": 184,
+      "reviewed_delta": 10,
+      "notes": "00:00=0、第2枠=5、第3枠=5の既存保存済み定期実績を反映。00:48高速概読は別集計。手動精読の増分なし。"
     }
   ],
   "focus_plan": {
@@ -993,7 +1002,7 @@
       }
     ],
     "rules": [
-      "全4精読枠が同一のactive_keyに集中し最新台帳の続きから順次実読・保存する。",
+      "3精読枠（00・18・33分）が同一のactive_keyに集中し最新台帳の続きから順次実読・保存する。",
       "非集中作品は意図的な待機であり障害・停滞判定の対象外。",
       "全候補画面を順次確認後、重複・欠損・混在・巻境界・原画像照合・人物設定統合を点検し、未解決事項を明記。完全精読とOCR確認完了を区別。",
       "巻の境界は実データで確認し、シリーズ内も一冊ずつ進める。確認済みの巻は再読せず未確認の巻から継続。",
@@ -1007,7 +1016,7 @@
       "clear_body": 0,
       "pending": 0
     },
-    "reporting": "毎時05分の既存統合報告窓口。4枠の合計実測値で完了予測。制作日記は従来通り。",
+    "reporting": "毎時00分：3精読枠の実績と48分高速概読の実績を分離集計。制作日記は従来通り。",
     "change_history": [
       {
         "date_jst": "2026-12-01",
@@ -1023,16 +1032,14 @@
       }
     ],
     "batch_policy": {
-      "mode": "parallel_fetch_sequential_review",
-      "preferred_batch": 18,
+      "mode": "library_direct_read_checkpoint",
+      "preferred_batch": 5,
       "fallback_batches": [
-        12,
-        6,
         3,
         1
       ],
       "visual_read_group": 5,
-      "verified": "手動で18枚取得・全数直接閲覧・保存成功。24枚一括の上限エラーを救済",
+      "verified": "定期第2・第3枠で各5画像を直接閲覧・保存・読戻し",
       "fetch_benchmark": {
         "images": 18,
         "success": 18,
@@ -1040,7 +1047,7 @@
         "includes_review_and_save": false
       },
       "unique_progress_only": true,
-      "checkpoint_policy": "毎回台帳の最新保存位置を確認して取得、同じ範囲が保存済みなら計上しない。保存前の最新SHA確認、競合時再取得。明確な最新到達点を優先し重複記録を加算しない。",
+      "checkpoint_policy": "精読台帳末尾の実保存を正とし、同期前後の差分のみ反映。台帳更新時は最新SHA、重複範囲・途中欠番を確認。報告は保存後。未達時も集計を行う。",
       "call_limit_note": "24枚一括で上限エラー。画像一覧1回と18件取得を同一処理に収め、次の取得は別処理。画像閲覧は最大5枚ずつ。失敗時は取得済み画像を確認・保存してから不足のみ再取得。",
       "inventory_policy": "list_folder_pageのnext_page_tokenがなくなるまで取得し、ファイル番号の欠番・重複を検査する。巻内の一覧は当該実行内で再利用。確認済み5フォルダの番号網羅と原作抽出網羅は区別。 直接閲覧は200件一覧を標準、継続カーソルを正規に利用。",
       "volume_boundary_policy": "本文終端・あとがき・次巻開始を直接確認し、巻単位の人物・呼称・判断原理の根拠索引を作成。候補画像の連番と印刷頁の欠落は別検証。",
@@ -1064,7 +1071,28 @@
         "includes_save": false,
         "inventory_note": "要求600に対し200件、next_cursorあり。必要範囲のみ取得し再利用。",
         "latest_read_seconds": 3.549
-      }
-    }
+      },
+      "effort_target_per_run": 20
+    },
+    "precise_slots": 3,
+    "overview_slots": 1
+  },
+  "overview_status": {
+    "ledger": "source-review/overview.md",
+    "known_source_folders": 33,
+    "started_sources": 23,
+    "remaining_unstarted": 10,
+    "count_provisional": true,
+    "verified_ledger_sha": "2b71ad5a3531d21d626e5126ea607d5bc05d41e3",
+    "last_run_kind": "manual_inline",
+    "note": "台帳記載の概読着手数。精読と別集計。重複録画の監査未完了。"
+  },
+  "last_reconciliation": {
+    "date_jst": "2026-12-02",
+    "ledger_sha": "83867e12b0607104f0c190685c98cc0d6ccb16cb",
+    "scheduled_verified_images": 10,
+    "coordinator_last_saved": 0,
+    "window_complete": false,
+    "overview_separate": true
   }
 }
