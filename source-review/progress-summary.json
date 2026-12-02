@@ -149,13 +149,13 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 260,
-      "clear_body": 249,
+      "reviewed": 261,
+      "clear_body": 250,
       "non_body": 11,
       "pending": 0,
-      "image_verified": 260,
+      "image_verified": 261,
       "remaining_review": null,
-      "next": "超合本版1・000261.jpg",
+      "next": "超合本版1・000262.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 1,
       "last_run_kind": "checkpoint_reconciled",
@@ -165,9 +165,9 @@
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 260,
-          "remaining": 259,
-          "image_verified": 260,
+          "reviewed": 261,
+          "remaining": 258,
+          "image_verified": 261,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "2026-12-02 13時台 統合枠 定期",
+      "status_note": "2026-12-02 15:00 統合枠 定刻 261",
       "last_delta_pp": null,
       "last_delta_clear_body": 2,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4447,
-      "last_verified_ledger_sha": "e5089ef7eecde2a918f9c2cc37525498b0f5f0e9",
+      "known_reported_remaining": 4446,
+      "last_verified_ledger_sha": "5f92e6912d4a4006158e35846061641615911f5d",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1074,6 +1074,12 @@
       "kind": "checkpoint_sync",
       "reviewed_delta": 1,
       "notes": "2026-12-02 13時台 統合枠 定期"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "checkpoint_sync",
+      "reviewed_delta": 1,
+      "notes": "15:00 統合枠 同期差分"
     }
   ],
   "focus_plan": {
