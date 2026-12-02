@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 254,
-      "clear_body": 243,
+      "reviewed": 259,
+      "clear_body": 248,
       "non_body": 11,
       "pending": 0,
-      "image_verified": 254,
+      "image_verified": 259,
       "remaining_review": null,
-      "next": "超合本版1・000255.jpg",
+      "next": "超合本版1・000260.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 3,
-      "last_run_kind": "manual_recovery",
+      "last_delta_reviewed": 5,
+      "last_run_kind": "checkpoint_reconciled",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 254,
-          "remaining": 265,
-          "image_verified": 254,
+          "reviewed": 259,
+          "remaining": 260,
+          "image_verified": 259,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "第3枠調査の手動3画像保存・同期（定刻昇格対象外）",
+      "status_note": "2026-12-02 10:18 第2枠 定刻",
       "last_delta_pp": null,
       "last_delta_clear_body": 2,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4453,
-      "last_verified_ledger_sha": "58ba406cf5947dbed8dc0e397ce8d1c454d1b22d",
+      "known_reported_remaining": 4448,
+      "last_verified_ledger_sha": "075713080b3bfc2b9e1e95580dce5e0669f7d398",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1062,6 +1062,12 @@
       "kind": "scheduled_sync",
       "reviewed_delta": 3,
       "notes": "第2枠台帳読戻し済み。今回新規 3。"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "checkpoint_sync",
+      "reviewed_delta": 5,
+      "notes": "2026-12-02 10:18 第2枠 定刻"
     }
   ],
   "focus_plan": {
