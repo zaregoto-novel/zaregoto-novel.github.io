@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 261,
-      "clear_body": 250,
+      "reviewed": 262,
+      "clear_body": 251,
       "non_body": 11,
       "pending": 0,
-      "image_verified": 261,
+      "image_verified": 262,
       "remaining_review": null,
-      "next": "超合本版1・000262.jpg",
+      "next": "超合本版1・000263.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 1,
-      "last_run_kind": "checkpoint_reconciled",
+      "last_run_kind": "manual_recovery_reconciled",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 261,
-          "remaining": 258,
-          "image_verified": 261,
+          "reviewed": 262,
+          "remaining": 257,
+          "image_verified": 262,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "2026-12-02 15:00 統合枠 定刻 261",
+      "status_note": "第2枠手動保存復旧検証。定刻実績と区別。",
       "last_delta_pp": null,
       "last_delta_clear_body": 2,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4446,
-      "last_verified_ledger_sha": "5f92e6912d4a4006158e35846061641615911f5d",
+      "known_reported_remaining": 4445,
+      "last_verified_ledger_sha": "78da84222ab5f2fe2c06e4b8149de4df4727139e",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1080,6 +1080,12 @@
       "kind": "checkpoint_sync",
       "reviewed_delta": 1,
       "notes": "15:00 統合枠 同期差分"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "checkpoint_sync",
+      "reviewed_delta": 1,
+      "notes": "手動復旧同期差分。定刻実績とは別。"
     }
   ],
   "focus_plan": {
@@ -1233,11 +1239,11 @@
         "scheduled_10_verified": false,
         "discrepancies": "source-review/discrepancies.md",
         "current_slot_targets": {
-          "18": 5,
+          "18": 1,
           "33": 1,
           "00": 1
         },
-        "slot_target_basis": "2026-12-02 10時監査。18分3連続成功、00/33分復旧優先。"
+        "slot_target_basis": "2026-12-02 15時台 第2枠連続未達により1枚復旧へ。00/33枠維持。"
       }
     },
     "precise_slots": 3,
