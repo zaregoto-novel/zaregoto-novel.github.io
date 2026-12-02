@@ -149,15 +149,15 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 259,
-      "clear_body": 248,
+      "reviewed": 260,
+      "clear_body": 249,
       "non_body": 11,
       "pending": 0,
-      "image_verified": 259,
+      "image_verified": 260,
       "remaining_review": null,
-      "next": "超合本版1・000260.jpg",
+      "next": "超合本版1・000261.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 5,
+      "last_delta_reviewed": 1,
       "last_run_kind": "checkpoint_reconciled",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
@@ -165,9 +165,9 @@
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 259,
-          "remaining": 260,
-          "image_verified": 259,
+          "reviewed": 260,
+          "remaining": 259,
+          "image_verified": 260,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "2026-12-02 10:18 第2枠 定刻",
+      "status_note": "2026-12-02 13時台 統合枠 定期",
       "last_delta_pp": null,
       "last_delta_clear_body": 2,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4448,
-      "last_verified_ledger_sha": "075713080b3bfc2b9e1e95580dce5e0669f7d398",
+      "known_reported_remaining": 4447,
+      "last_verified_ledger_sha": "e5089ef7eecde2a918f9c2cc37525498b0f5f0e9",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1068,6 +1068,12 @@
       "kind": "checkpoint_sync",
       "reviewed_delta": 5,
       "notes": "2026-12-02 10:18 第2枠 定刻"
+    },
+    {
+      "date_jst": "2026-12-02",
+      "kind": "checkpoint_sync",
+      "reviewed_delta": 1,
+      "notes": "2026-12-02 13時台 統合枠 定期"
     }
   ],
   "focus_plan": {
