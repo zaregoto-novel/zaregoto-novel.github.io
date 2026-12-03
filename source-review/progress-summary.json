@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "date_jst": "2026-12-01",
+  "date_jst": "2026-12-03",
   "type": "scheduled_verified",
   "definitions": {
     "reviewed": "候補画面のOCR内容を実際に確認し、分類または要約を台帳へ保存した数。重複・保留・非本文を含む場合は区別する",
@@ -1326,38 +1326,30 @@
     "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。"
   },
   "last_reconciliation": {
-    "date_jst": "2026-12-02",
-    "ledger_sha": "83867e12b0607104f0c190685c98cc0d6ccb16cb",
-    "scheduled_verified_images": 10,
-    "coordinator_last_saved": 0,
+    "date_jst": "2026-12-03",
+    "ledger_sha": "e021a4fa2fdae2b0f913dbb4cb0710119ac97b27",
     "window_complete": false,
-    "overview_separate": true
+    "overview_separate": true,
+    "mode": "deterministic_v6",
+    "scheduled_claims": 0
   },
   "diary_status": {
-    "date_jst": "2026-12-01",
-    "article_verified": true,
-    "history_verified": true,
-    "note": "12/1の既存記事・履歴はmainで確認済み。自動実行の書き込み成功とは別。12/2は18時予定。"
+    "date_jst": "2026-12-03",
+    "article_verified": false,
+    "history_verified": false,
+    "note": "main HTML verification only; not proof of automatic publication"
   },
   "eta_actual": {
-    "as_of_jst": "2026-12-02T01:22:00+09:00",
-    "observation_start_jst": "2026-12-02T00:00:00+09:00",
-    "observation_end_jst": "2026-12-02T01:00:00+09:00",
-    "scheduled_slots": 3,
-    "successful_slots": 2,
-    "new_reviewed": 10,
-    "rate_per_hour": 10,
-    "rate_per_day": 240,
-    "provisional": true,
-    "kaiouki_known_remaining": 4493,
-    "kaiouki_known_days": 18.720833333333335,
-    "kaiouki_known_eta_jst": "2026-12-20T18:40:00+09:00",
-    "other_known_remaining": 2758,
-    "all_known_remaining": 7251,
-    "all_known_days": 30.212500000000002,
-    "all_known_eta_jst": "2027-01-01T06:28:00+09:00",
+    "as_of_jst": "2026-12-03",
+    "rate_per_hour": null,
+    "rate_per_day": null,
+    "kaiouki_known_remaining": 4423,
+    "kaiouki_known_days": null,
+    "kaiouki_known_eta_jst": null,
+    "all_known_days": null,
+    "all_known_eta_jst": null,
     "all_works_eta_jst": null,
-    "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
+    "limitations": "v6: independent scheduled run evidence not yet sufficient; previous ETA invalidated"
   },
   "ww_inventory": {
     "confirmed_recordings": [
@@ -1381,5 +1373,25 @@
     "precise_reviewed": 0,
     "overview_started": true,
     "appearance_hold": true
+  },
+  "eta_previous_v6": {
+    "as_of_jst": "2026-12-02T01:22:00+09:00",
+    "observation_start_jst": "2026-12-02T00:00:00+09:00",
+    "observation_end_jst": "2026-12-02T01:00:00+09:00",
+    "scheduled_slots": 3,
+    "successful_slots": 2,
+    "new_reviewed": 10,
+    "rate_per_hour": 10,
+    "rate_per_day": 240,
+    "provisional": true,
+    "kaiouki_known_remaining": 4493,
+    "kaiouki_known_days": 18.720833333333335,
+    "kaiouki_known_eta_jst": "2026-12-20T18:40:00+09:00",
+    "other_known_remaining": 2758,
+    "all_known_remaining": 7251,
+    "all_known_days": 30.212500000000002,
+    "all_known_eta_jst": "2027-01-01T06:28:00+09:00",
+    "all_works_eta_jst": null,
+    "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   }
 }
