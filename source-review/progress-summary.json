@@ -1323,7 +1323,10 @@
     "count_provisional": true,
     "verified_ledger_sha": "6e8d47793ed918c7c7966e2f44f15470c90f4eb3",
     "last_run_kind": "manual_inline",
-    "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。"
+    "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。",
+    "observed_ledger_sha": "7c37ab53ea51def8c014a0330bd3a2f5417ff7cd",
+    "observed_date_jst": "2026-12-03",
+    "semantic_review_pending": true
   },
   "last_reconciliation": {
     "date_jst": "2026-12-03",
