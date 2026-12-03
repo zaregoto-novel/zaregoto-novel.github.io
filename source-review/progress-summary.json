@@ -1338,8 +1338,8 @@
   },
   "diary_status": {
     "date_jst": "2026-12-03",
-    "article_verified": false,
-    "history_verified": false,
+    "article_verified": true,
+    "history_verified": true,
     "note": "main HTML verification only; not proof of automatic publication"
   },
   "eta_actual": {
