@@ -1324,7 +1324,7 @@
     "verified_ledger_sha": "6e8d47793ed918c7c7966e2f44f15470c90f4eb3",
     "last_run_kind": "manual_inline",
     "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。",
-    "observed_ledger_sha": "b6a2b9cb769746b87ff9692e91c300eecedb309a",
+    "observed_ledger_sha": "6d32229263dc26263ac6a4c38ca2236ea89c98c7",
     "observed_date_jst": "2026-12-04",
     "semantic_review_pending": true
   },
@@ -1399,20 +1399,20 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-04T06:14:50+09:00",
+    "as_of_jst": "2026-12-04T06:48:30+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
         "slot": "00",
         "first_expected_jst": "2026-12-03T23:00:00+09:00",
         "grace_minutes": 15,
-        "elapsed_slots_24h": 7,
-        "saved_slots_24h": 3,
+        "elapsed_slots_24h": 8,
+        "saved_slots_24h": 4,
         "missing_slots_24h": 4,
-        "consecutive_matured_saved_slots": 0,
+        "consecutive_matured_saved_slots": 1,
         "latest_saved_claim_jst": "2026-12-04T06:00:00+09:00",
         "latest_expected_state": "saved_claim",
-        "last_matured_expected_state": "missing",
+        "last_matured_expected_state": "saved_claim",
         "mismatched_metadata": 0,
         "eligible_for_review_of_3_image_trial": false,
         "independent_scheduler_verification_required": true
@@ -1421,10 +1421,10 @@
         "slot": "18",
         "first_expected_jst": "2026-12-04T00:18:00+09:00",
         "grace_minutes": 15,
-        "elapsed_slots_24h": 6,
-        "saved_slots_24h": 6,
+        "elapsed_slots_24h": 7,
+        "saved_slots_24h": 7,
         "missing_slots_24h": 0,
-        "consecutive_matured_saved_slots": 6,
+        "consecutive_matured_saved_slots": 7,
         "latest_saved_claim_jst": "2026-12-04T06:18:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
