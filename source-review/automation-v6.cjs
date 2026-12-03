@@ -74,8 +74,14 @@ function slotHealth(metas,nowMs){
   for(let i=windowStart;i<=last;i++){if(counts.get(i)>0){observed++;streak++}else{missed++;streak=0}}
   const latest=[...counts.keys()].sort((a,b)=>b-a)[0];
   const current=Math.floor((nowMs-from)/H);
-  return {slot,first_expected_jst:start,grace_minutes:15,elapsed_slots_24h:observed+missed,saved_slots_24h:observed,missing_slots_24h:missed,consecutive_matured_saved_slots:streak,latest_saved_claim_jst:latest===undefined?null:new Date(from+latest*H+9*H).toISOString().slice(0,19)+"+09:00",latest_expected_state:current<0?"not_started":counts.get(current)>0?"saved_claim":nowMs-(from+current*H)<grace?"grace_period":"missing",mismatched_metadata:mismatched,eligible_for_review_of_3_image_trial:streak>=3,independent_scheduler_verification_required:true};
+  return {slot,first_expected_jst:start,grace_minutes:15,elapsed_slots_24h:observed+missed,saved_slots_24h:observed,missing_slots_24h:missed,consecutive_matured_saved_slots:streak,latest_saved_claim_jst:latest===undefined?null:new Date(from+latest*H+9*H).toISOString().slice(0,19)+"+09:00",latest_expected_state:current<0?"not_started":counts.get(current)>0?"saved_claim":nowMs-(from+current*H)<grace?"grace_period":"missing",last_matured_expected_state:last<0?"not_started":counts.get(last)>0?"saved_claim":"missing",mismatched_metadata:mismatched,eligible_for_review_of_3_image_trial:streak>=3&&mismatched===0,independent_scheduler_verification_required:true};
  });
+}
+function slotHealthIssues(health){
+ return health.flatMap(s=>[
+  ...(s.last_matured_expected_state==="missing"?["missing_scheduled_checkpoint_slot_"+s.slot]:[]),
+  ...(s.mismatched_metadata>0?["invalid_scheduled_metadata_slot_"+s.slot]:[])
+ ]);
 }
 function slotHealthTest(slotHealth){
  const m=(slot,t,kind="scheduled")=>({slot,scheduled_jst:t,kind});
@@ -93,6 +99,10 @@ function slotHealthTest(slotHealth){
  const three=[x,m("55","2026-12-03T23:55:00+09:00"),m("55","2026-12-04T00:55:00+09:00")];
  test("three consecutive candidate",get(run("2026-12-04T01:15:00+09:00",three),"55").eligible_for_review_of_3_image_trial);
  test("wrong minute not counted",get(run("2026-12-03T23:45:00+09:00",[m("55","2026-12-03T22:54:00+09:00")]),"55").mismatched_metadata===1);
+ test("failed mature slot triggers independent alarm",slotHealthIssues(run("2026-12-04T00:15:00+09:00",[x])).includes("missing_scheduled_checkpoint_slot_55"));
+ test("new grace period cannot hide prior mature miss",slotHealthIssues(run("2026-12-04T00:58:00+09:00",[x])).includes("missing_scheduled_checkpoint_slot_55"));
+ test("unstarted slot has no missing alarm",!slotHealthIssues(run("2026-12-03T23:45:00+09:00",[x])).includes("missing_scheduled_checkpoint_slot_18"));
+ test("metadata mismatch triggers alarm",slotHealthIssues(run("2026-12-03T23:45:00+09:00",[m("55","2026-12-03T22:54:00+09:00")])).includes("invalid_scheduled_metadata_slot_55"));
  test("manual evidence gate stays on",get(run("2026-12-04T01:15:00+09:00",three),"55").independent_scheduler_verification_required);
  return checks;
 }
@@ -113,6 +123,7 @@ if(progress.overview_status?.observed_ledger_sha!==overviewSha)issues.push("over
 if(Number(jst.slice(11,13))>=19&&(article!==1||link!==1))issues.push("diary_missing_or_duplicate");
 const checkpointMeta=[...ledger.matchAll(/<!-- review-v6 (\{[^\n]+\}) -->/g)].map(m=>JSON.parse(m[1]));
 const slot_checkpoint_health=slotHealth(checkpointMeta,now.getTime());
+issues.push(...slotHealthIssues(slot_checkpoint_health));
 const recentScheduled=checkpointMeta.filter(m=>m.kind==="scheduled").at(-1);
 if(!recentScheduled||now.getTime()-Date.parse(recentScheduled.scheduled_jst)>3*3600000||Date.parse(recentScheduled.scheduled_jst)>now.getTime()+120000)issues.push("no_recent_scheduled_checkpoint");
 const overviewMarker=[...overview.matchAll(/<!-- overview-v6 kind=scheduled date=([^\n]+?) -->/g)].at(-1);
