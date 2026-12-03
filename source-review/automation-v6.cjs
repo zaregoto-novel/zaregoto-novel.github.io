@@ -56,11 +56,51 @@ function selfTest(derive){
  return passed;
 }
 
+function slotHealth(metas,nowMs){
+ const H=3600000, grace=15*60000;
+ const cfg=[["00","2026-12-03T23:00:00+09:00"],["18","2026-12-04T00:18:00+09:00"],["55","2026-12-03T22:55:00+09:00"]];
+ const scheduled=metas.filter(m=>m.kind==="scheduled");
+ return cfg.map(([slot,start])=>{
+  const from=Date.parse(start), horizon=nowMs-grace;
+  const counts=new Map();let mismatched=0;
+  for(const m of scheduled.filter(m=>m.slot===slot)){
+   const t=Date.parse(m.scheduled_jst);
+   if(!Number.isFinite(t)||t<from||m.scheduled_jst.slice(14,16)!==slot){mismatched++;continue}
+   const i=Math.floor((t-from)/H);counts.set(i,(counts.get(i)||0)+1);
+  }
+  const last=Math.floor((horizon-from)/H);
+  const windowStart=Math.max(0,last-23);
+  let observed=0,missed=0,streak=0;
+  for(let i=windowStart;i<=last;i++){if(counts.get(i)>0){observed++;streak++}else{missed++;streak=0}}
+  const latest=[...counts.keys()].sort((a,b)=>b-a)[0];
+  const current=Math.floor((nowMs-from)/H);
+  return {slot,first_expected_jst:start,grace_minutes:15,elapsed_slots_24h:observed+missed,saved_slots_24h:observed,missing_slots_24h:missed,consecutive_matured_saved_slots:streak,latest_saved_claim_jst:latest===undefined?null:new Date(from+latest*H+9*H).toISOString().slice(0,19)+"+09:00",latest_expected_state:current<0?"not_started":counts.get(current)>0?"saved_claim":nowMs-(from+current*H)<grace?"grace_period":"missing",mismatched_metadata:mismatched,eligible_for_review_of_3_image_trial:streak>=3,independent_scheduler_verification_required:true};
+ });
+}
+function slotHealthTest(slotHealth){
+ const m=(slot,t,kind="scheduled")=>({slot,scheduled_jst:t,kind});
+ const run=(ms,meta)=>slotHealth(meta,Date.parse(ms));
+ const get=(a,s)=>a.find(x=>x.slot===s);
+ const checks=[];
+ function test(name,ok){if(!ok)throw Error("slot test failed "+name);checks.push(name)}
+ const x=m("55","2026-12-03T22:55:00+09:00");
+ test("first slot pending",get(run("2026-12-03T23:45:00+09:00",[x]),"18").latest_expected_state==="not_started");
+ test("one save",get(run("2026-12-03T23:45:00+09:00",[x]),"55").consecutive_matured_saved_slots===1);
+ test("duplicates not extra runs",get(run("2026-12-03T23:45:00+09:00",[x,x]),"55").saved_slots_24h===1);
+ test("manual not counted",get(run("2026-12-03T23:45:00+09:00",[{...x,kind:"manual"}]),"55").saved_slots_24h===0);
+ test("grace avoids early alarms",get(run("2026-12-03T23:58:00+09:00",[x]),"55").latest_expected_state==="grace_period");
+ test("missing breaks streak",get(run("2026-12-04T00:15:00+09:00",[x]),"55").consecutive_matured_saved_slots===0);
+ const three=[x,m("55","2026-12-03T23:55:00+09:00"),m("55","2026-12-04T00:55:00+09:00")];
+ test("three consecutive candidate",get(run("2026-12-04T01:15:00+09:00",three),"55").eligible_for_review_of_3_image_trial);
+ test("wrong minute not counted",get(run("2026-12-03T23:45:00+09:00",[m("55","2026-12-03T22:54:00+09:00")]),"55").mismatched_metadata===1);
+ test("manual evidence gate stays on",get(run("2026-12-04T01:15:00+09:00",three),"55").independent_scheduler_verification_required);
+ return checks;
+}
 const fs=require("node:fs"), crypto=require("node:crypto");
 const read=p=>fs.readFileSync(p,"utf8");
 const sha=s=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0").update(s).digest("hex");
 const count=(s,q)=>s.split(q).length-1;
-if(process.argv.includes("--test")){console.log(JSON.stringify({passed:selfTest(derive)},null,2));process.exit(0);}
+if(process.argv.includes("--test")){console.log(JSON.stringify({passed:[...selfTest(derive),...slotHealthTest(slotHealth)]},null,2));process.exit(0);}
 const root="source-review/", ledger=read(root+"kaiouki.md"), progress=JSON.parse(read(root+"progress-summary.json"));
 const state=derive(ledger,progress), k=progress.sources.find(s=>s.key==="kaiouki"), ledgerSha=sha(ledger);
 const overview=read(root+"overview.md"), overviewSha=sha(overview);
@@ -72,11 +112,12 @@ if(k.reviewed!==state.reviewed||k.last_verified_ledger_sha!==ledgerSha)issues.pu
 if(progress.overview_status?.observed_ledger_sha!==overviewSha)issues.push("overview_observation_stale");
 if(Number(jst.slice(11,13))>=19&&(article!==1||link!==1))issues.push("diary_missing_or_duplicate");
 const checkpointMeta=[...ledger.matchAll(/<!-- review-v6 (\{[^\n]+\}) -->/g)].map(m=>JSON.parse(m[1]));
+const slot_checkpoint_health=slotHealth(checkpointMeta,now.getTime());
 const recentScheduled=checkpointMeta.filter(m=>m.kind==="scheduled").at(-1);
 if(!recentScheduled||now.getTime()-Date.parse(recentScheduled.scheduled_jst)>3*3600000||Date.parse(recentScheduled.scheduled_jst)>now.getTime()+120000)issues.push("no_recent_scheduled_checkpoint");
 const overviewMarker=[...overview.matchAll(/<!-- overview-v6 kind=scheduled date=([^\n]+?) -->/g)].at(-1);
 if(!overviewMarker||!Number.isFinite(Date.parse(overviewMarker[1]))||now.getTime()-Date.parse(overviewMarker[1])>3*3600000)issues.push("no_recent_scheduled_overview");
-const report={checked_at_utc:now.toISOString(),reviewed:state.reviewed,remaining:state.remaining,next:state.next,new_checkpoint_count:state.count,scheduled_claims_not_independently_verified:state.scheduled_claims,ledger_sha:ledgerSha,issues,diary:{date:day,article,link},overview_sha:overviewSha,eta:null};
+const report={slot_checkpoint_health,checked_at_utc:now.toISOString(),reviewed:state.reviewed,remaining:state.remaining,next:state.next,new_checkpoint_count:state.count,scheduled_claims_not_independently_verified:state.scheduled_claims,ledger_sha:ledgerSha,issues,diary:{date:day,article,link},overview_sha:overviewSha,eta:null};
 console.log(JSON.stringify(report,null,2));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Independent ledger audit\n\n\x60\x60\x60json\n"+JSON.stringify(report,null,2)+"\n\x60\x60\x60\n");
 if(process.argv.includes("--sync")){
@@ -88,6 +129,7 @@ if(process.argv.includes("--sync")){
  if(progress.eta_actual?.rate_per_hour!=null){progress.eta_previous_v6=progress.eta_actual;}
  progress.eta_actual={as_of_jst:day,rate_per_hour:null,rate_per_day:null,kaiouki_known_remaining:state.remaining,kaiouki_known_days:null,kaiouki_known_eta_jst:null,all_known_days:null,all_known_eta_jst:null,all_works_eta_jst:null,limitations:"v6: independent scheduled run evidence not yet sufficient; previous ETA invalidated"};
  progress.date_jst=day;
+ progress.slot_checkpoint_health={as_of_jst:jst.slice(0,19)+"+09:00",basis:"saved checkpoint metadata only; corroborate with actual task run history before promotion",slots:slot_checkpoint_health};
  progress.last_reconciliation={date_jst:day,ledger_sha:ledgerSha,window_complete:false,overview_separate:true,mode:"deterministic_v6",scheduled_claims:state.scheduled_claims};
  // Record existence/checksum without claiming semantic review or changing prior verified SHA.
  progress.overview_status={...progress.overview_status,observed_ledger_sha:overviewSha,observed_date_jst:day,semantic_review_pending:progress.overview_status?.verified_ledger_sha!==overviewSha};
