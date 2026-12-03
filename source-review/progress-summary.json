@@ -149,15 +149,15 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 291,
-      "clear_body": 279,
+      "reviewed": 294,
+      "clear_body": 282,
       "non_body": 12,
       "pending": 0,
-      "image_verified": 291,
+      "image_verified": 294,
       "remaining_review": null,
-      "next": "超合本版1・000292.jpg",
+      "next": "超合本版1・000295.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 1,
+      "last_delta_reviewed": 3,
       "last_run_kind": "deterministic_reconciliation",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
@@ -165,9 +165,9 @@
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 291,
-          "remaining": 228,
-          "image_verified": 291,
+          "reviewed": 294,
+          "remaining": 225,
+          "image_verified": 294,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -247,8 +247,8 @@
       "last_delta_pp": null,
       "last_delta_clear_body": 1,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4416,
-      "last_verified_ledger_sha": "adf36819950b9d1c360be6515dbda3df1ce0c836",
+      "known_reported_remaining": 4413,
+      "last_verified_ledger_sha": "f62e847f7ada6d8e638fd45889fb26bb3e0cf834",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1330,7 +1330,7 @@
   },
   "last_reconciliation": {
     "date_jst": "2026-12-04",
-    "ledger_sha": "adf36819950b9d1c360be6515dbda3df1ce0c836",
+    "ledger_sha": "f62e847f7ada6d8e638fd45889fb26bb3e0cf834",
     "window_complete": false,
     "overview_separate": true,
     "mode": "deterministic_v6",
@@ -1346,7 +1346,7 @@
     "as_of_jst": "2026-12-04",
     "rate_per_hour": null,
     "rate_per_day": null,
-    "kaiouki_known_remaining": 4416,
+    "kaiouki_known_remaining": 4413,
     "kaiouki_known_days": null,
     "kaiouki_known_eta_jst": null,
     "all_known_days": null,
@@ -1398,7 +1398,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-04T00:21:17+09:00",
+    "as_of_jst": "2026-12-04T00:28:05+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
