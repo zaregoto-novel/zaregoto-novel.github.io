@@ -20,7 +20,9 @@ function derive(ledger, progress) {
     const id=x.recording+":"+x.image;if(seen.has(id))throw Error("duplicate image");seen.add(id);
     index++;state.reviewed++;state[x.classification]++;count++;
     if(x.kind==="scheduled")scheduled++;
-    const n=m[2].match(/累計(\d+)\/(\d+)、本文(\d+)、非本文(\d+)、保留(\d+)/);
+    const matches=[...m[2].matchAll(/累計(\d+)\/(\d+)、本文(\d+)、非本文(\d+)、保留(\d+)/g)];
+    if(matches.length!==1)throw Error("unmarked or missing cumulative checkpoint");
+    const n=matches[0];
     if(!n || n.slice(1).map(Number).join(",")!==[index,totals[rec],state.body,state.non_body,state.pending].join(","))throw Error("cumulative mismatch");
   }
   const k=progress.sources.find(s=>s.key==="kaiouki");
@@ -45,6 +47,7 @@ function selfTest(derive){
  check("wrong classification rejected",()=>rejects(base+mark(285,274,1,"scheduled","unknown")));
  check("wrong cumulative rejected",()=>rejects(base+mark(285,275)));
  check("manual excluded",()=>derive(base+mark(285,274,1,"manual"),p).scheduled_claims===0);
+ check("unmarked append rejected",()=>rejects(base+mark()+"累計286/519、本文275、非本文11、保留0\n"));
  check("legacy drift rejected",()=>rejects(base+"累計285/519、本文274、非本文11、保留0\n"));
  check("rollback refused",()=>rejects(base,{sources:[{...p.sources[0],reviewed:285}]}));
  check("missing analysis rejected",()=>rejects(base+mark().split("\n").slice(0,2).join("\n")));
