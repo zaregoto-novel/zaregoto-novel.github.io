@@ -14,7 +14,7 @@ function derive(ledger, progress) {
     const x=JSON.parse(m[1]);
     if(index===totals[rec]){rec++;index=0;}
     if(rec>=totals.length||x.recording!==recordings[rec]||x.image!==index+1)throw Error("duplicate, gap or recording mismatch");
-    if(!["body","non_body","pending"].includes(x.classification)||!["scheduled","manual"].includes(x.kind)||!["00","18","33"].includes(x.slot))throw Error("invalid checkpoint metadata");
+    if(!["body","non_body","pending"].includes(x.classification)||!["scheduled","manual"].includes(x.kind)||!["00","18","33","55"].includes(x.slot))throw Error("invalid checkpoint metadata");
     if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00$/.test(x.scheduled_jst)||!Number.isFinite(Date.parse(x.scheduled_jst)))throw Error("invalid timestamp");
     if(!m[2].trim()||m[2].trim().length<30||m[2].includes("<!-- review-v6"))throw Error("missing analysis");
     const id=x.recording+":"+x.image;if(seen.has(id))throw Error("duplicate image");seen.add(id);
@@ -40,6 +40,8 @@ function selfTest(derive){
  function rejects(l,pr=p){try{derive(l,pr);return false}catch{return true}}
  check("baseline",()=>derive(base,p).reviewed===284);
  check("valid one",()=>derive(base+mark(),p).reviewed===285);
+ check("rescheduled slot 55 accepted",()=>derive(base+mark().replace('"slot":"33"','"slot":"55"').replace("T22:33:41+09:00","T22:55:00+09:00"),p).reviewed===285);
+ check("invalid slot rejected",()=>rejects(base+mark().replace('"slot":"33"','"slot":"99"')));
  check("valid two",()=>derive(base+mark()+mark(286,275),p).reviewed===286);
  check("duplicate rejected",()=>rejects(base+mark()+mark()));
  check("gap rejected",()=>rejects(base+mark(286,274)));
