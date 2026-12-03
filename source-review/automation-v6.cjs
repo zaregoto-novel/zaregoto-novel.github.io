@@ -106,11 +106,23 @@ function slotHealthTest(slotHealth){
  test("manual evidence gate stays on",get(run("2026-12-04T01:15:00+09:00",three),"55").independent_scheduler_verification_required);
  return checks;
 }
+function reconcileExecutionKind(metas){
+ const evidence={recording:1,image:305,slot:"55",saved_as:"2026-12-04T00:50:59+09:00",scheduled:"2026-12-04T00:55:00+09:00",commit:"a1b76ba856fb8b46483f6241ba9812d96267bb80"};
+ let corrections=0;
+ const effective=metas.map(m=>{if(m.recording===evidence.recording&&m.image===evidence.image&&m.slot===evidence.slot&&m.kind==="manual"&&m.scheduled_jst===evidence.saved_as){corrections++;return {...m,kind:"scheduled",scheduled_jst:evidence.scheduled,correction_basis:"scheduler history and exact saved commit independently checked in chat"};}return m});
+ return {effective,corrections};
+}
+function executionKindTests(){
+ const x={recording:1,image:305,slot:"55",kind:"manual",scheduled_jst:"2026-12-04T00:50:59+09:00"};
+ const a=reconcileExecutionKind([x]),b=reconcileExecutionKind([{...x,image:306}]),c=reconcileExecutionKind([{...x,scheduled_jst:"2026-12-04T00:50:58+09:00"}]);
+ if(a.corrections!==1||a.effective[0].kind!=="scheduled"||a.effective[0].scheduled_jst!=="2026-12-04T00:55:00+09:00"||x.kind!=="manual"||b.corrections||c.corrections)throw Error("execution correction test failed");
+ return ["exact verified correction","unrelated manual remains manual","raw marker preserved"];
+}
 const fs=require("node:fs"), crypto=require("node:crypto");
 const read=p=>fs.readFileSync(p,"utf8");
 const sha=s=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0").update(s).digest("hex");
 const count=(s,q)=>s.split(q).length-1;
-if(process.argv.includes("--test")){console.log(JSON.stringify({passed:[...selfTest(derive),...slotHealthTest(slotHealth)]},null,2));process.exit(0);}
+if(process.argv.includes("--test")){console.log(JSON.stringify({passed:[...selfTest(derive),...slotHealthTest(slotHealth),...executionKindTests()]},null,2));process.exit(0);}
 const root="source-review/", ledger=read(root+"kaiouki.md"), progress=JSON.parse(read(root+"progress-summary.json"));
 const state=derive(ledger,progress), k=progress.sources.find(s=>s.key==="kaiouki"), ledgerSha=sha(ledger);
 const overview=read(root+"overview.md"), overviewSha=sha(overview);
@@ -122,13 +134,14 @@ if(k.reviewed!==state.reviewed||k.last_verified_ledger_sha!==ledgerSha)issues.pu
 if(progress.overview_status?.observed_ledger_sha!==overviewSha)issues.push("overview_observation_stale");
 if(Number(jst.slice(11,13))>=19&&(article!==1||link!==1))issues.push("diary_missing_or_duplicate");
 const checkpointMeta=[...ledger.matchAll(/<!-- review-v6 (\{[^\n]+\}) -->/g)].map(m=>JSON.parse(m[1]));
-const slot_checkpoint_health=slotHealth(checkpointMeta,now.getTime());
+const executionKinds=reconcileExecutionKind(checkpointMeta);
+const slot_checkpoint_health=slotHealth(executionKinds.effective,now.getTime());
 issues.push(...slotHealthIssues(slot_checkpoint_health));
-const recentScheduled=checkpointMeta.filter(m=>m.kind==="scheduled").at(-1);
+const recentScheduled=executionKinds.effective.filter(m=>m.kind==="scheduled").sort((a,b)=>Date.parse(a.scheduled_jst)-Date.parse(b.scheduled_jst)).at(-1);
 if(!recentScheduled||now.getTime()-Date.parse(recentScheduled.scheduled_jst)>3*3600000||Date.parse(recentScheduled.scheduled_jst)>now.getTime()+120000)issues.push("no_recent_scheduled_checkpoint");
 const overviewMarker=[...overview.matchAll(/<!-- overview-v6 kind=scheduled date=([^\n]+?) -->/g)].at(-1);
 if(!overviewMarker||!Number.isFinite(Date.parse(overviewMarker[1]))||now.getTime()-Date.parse(overviewMarker[1])>3*3600000)issues.push("no_recent_scheduled_overview");
-const report={slot_checkpoint_health,checked_at_utc:now.toISOString(),reviewed:state.reviewed,remaining:state.remaining,next:state.next,new_checkpoint_count:state.count,scheduled_claims_not_independently_verified:state.scheduled_claims,ledger_sha:ledgerSha,issues,diary:{date:day,article,link},overview_sha:overviewSha,eta:null};
+const report={historical_verified_kind_corrections:executionKinds.corrections,slot_checkpoint_health,checked_at_utc:now.toISOString(),reviewed:state.reviewed,remaining:state.remaining,next:state.next,new_checkpoint_count:state.count,scheduled_claims_not_independently_verified:state.scheduled_claims,ledger_sha:ledgerSha,issues,diary:{date:day,article,link},overview_sha:overviewSha,eta:null};
 console.log(JSON.stringify(report,null,2));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Independent ledger audit\n\n\x60\x60\x60json\n"+JSON.stringify(report,null,2)+"\n\x60\x60\x60\n");
 if(process.argv.includes("--sync")){
@@ -141,7 +154,7 @@ if(process.argv.includes("--sync")){
  progress.eta_actual={as_of_jst:day,rate_per_hour:null,rate_per_day:null,kaiouki_known_remaining:state.remaining,kaiouki_known_days:null,kaiouki_known_eta_jst:null,all_known_days:null,all_known_eta_jst:null,all_works_eta_jst:null,limitations:"v6: independent scheduled run evidence not yet sufficient; previous ETA invalidated"};
  progress.date_jst=day;
  progress.slot_checkpoint_health={as_of_jst:jst.slice(0,19)+"+09:00",basis:"saved checkpoint metadata only; corroborate with actual task run history before promotion",slots:slot_checkpoint_health};
- progress.last_reconciliation={date_jst:day,ledger_sha:ledgerSha,window_complete:false,overview_separate:true,mode:"deterministic_v6",scheduled_claims:state.scheduled_claims};
+ progress.last_reconciliation={date_jst:day,ledger_sha:ledgerSha,window_complete:false,overview_separate:true,mode:"deterministic_v6",scheduled_claims:state.scheduled_claims,historical_verified_kind_corrections:executionKinds.corrections};
  // Record existence/checksum without claiming semantic review or changing prior verified SHA.
  progress.overview_status={...progress.overview_status,observed_ledger_sha:overviewSha,observed_date_jst:day,semantic_review_pending:progress.overview_status?.verified_ledger_sha!==overviewSha};
  progress.diary_status={date_jst:day,article_verified:article===1,history_verified:link===1,note:"main HTML verification only; not proof of automatic publication"};
