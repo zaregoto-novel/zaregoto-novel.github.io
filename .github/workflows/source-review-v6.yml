@@ -1,0 +1,45 @@
+name: Source review independent audit v6
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '57 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-review-v6.yml'
+      - 'source-review/automation-v6.cjs'
+      - 'source-review/kaiouki.md'
+      - 'source-review/overview.md'
+      - 'diary.html'
+      - 'history.html'
+permissions:
+  contents: write
+concurrency:
+  group: source-review-v6-main
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.repository == 'zaregoto-novel/zaregoto-novel.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unit tests
+        run: node source-review/automation-v6.cjs --test
+      - name: Reconcile saved evidence
+        run: node source-review/automation-v6.cjs --sync
+      - name: Persist summary only, never overwrite concurrent edits
+        run: |
+          if git diff --quiet -- source-review/progress-summary.json; then
+            echo 'No summary change'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- source-review/progress-summary.json
+          git commit -m 'Reconcile review evidence v6'
+          git push origin HEAD:main
+      - name: Independent health check
+        run: node source-review/automation-v6.cjs --strict
