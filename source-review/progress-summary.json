@@ -149,25 +149,25 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 282,
-      "clear_body": 271,
+      "reviewed": 283,
+      "clear_body": 272,
       "non_body": 11,
       "pending": 0,
-      "image_verified": 282,
+      "image_verified": 283,
       "remaining_review": null,
-      "next": "超合本版1・000283.jpg",
+      "next": "超合本版1・000284.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 1,
-      "last_run_kind": "manual_recovery",
+      "last_run_kind": "manual_review",
       "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
       "eta_hours": null,
       "volumes": [
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 282,
-          "remaining": 237,
-          "image_verified": 282,
+          "reviewed": 283,
+          "remaining": 236,
+          "image_verified": 283,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "手動復旧検証。定刻実績から除外。",
+      "status_note": "2026-12-03 15:36台 手動・統合復旧検証",
       "last_delta_pp": null,
       "last_delta_clear_body": 1,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4425,
-      "last_verified_ledger_sha": "bfed643540e9b9d1b29b9c7a8750d888f8440935",
+      "known_reported_remaining": 4424,
+      "last_verified_ledger_sha": "c808d643825d8db6ecbd810432ee98032a3d15e9",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1146,6 +1146,12 @@
       "kind": "manual_recovery",
       "reviewed_delta": 1,
       "notes": "台帳同期差分。定刻実績外。"
+    },
+    {
+      "date_jst": "2026-12-03",
+      "kind": "checkpoint_sync",
+      "reviewed_delta": 1,
+      "notes": "2026-12-03 15:36台 手動・統合復旧検証 手動・定刻実績除外"
     }
   ],
   "focus_plan": {
