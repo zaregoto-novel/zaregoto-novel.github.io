@@ -67,11 +67,13 @@ const diary=read("diary.html"), history=read("history.html");
 const article=count(diary,'id="day-'+day+'"'), link=count(history,'href="diary.html#day-'+day+'"');
 const issues=[];
 if(k.reviewed!==state.reviewed||k.last_verified_ledger_sha!==ledgerSha)issues.push("precision_summary_stale");
-if(progress.overview_status?.verified_ledger_sha!==overviewSha)issues.push("overview_summary_stale");
+if(progress.overview_status?.observed_ledger_sha!==overviewSha)issues.push("overview_observation_stale");
 if(Number(jst.slice(11,13))>=19&&(article!==1||link!==1))issues.push("diary_missing_or_duplicate");
-const last=ledger.match(/<!-- review-v6 (\{[^\n]+\}) -->/g)?.at(-1);
-const lastMeta=last?JSON.parse(last.slice("<!-- review-v6 ".length,-4)):null;
-if(!lastMeta||now.getTime()-Date.parse(lastMeta.scheduled_jst)>3*3600000)issues.push("no_recent_checkpoint");
+const checkpointMeta=[...ledger.matchAll(/<!-- review-v6 (\{[^\n]+\}) -->/g)].map(m=>JSON.parse(m[1]));
+const recentScheduled=checkpointMeta.filter(m=>m.kind==="scheduled").at(-1);
+if(!recentScheduled||now.getTime()-Date.parse(recentScheduled.scheduled_jst)>3*3600000||Date.parse(recentScheduled.scheduled_jst)>now.getTime()+120000)issues.push("no_recent_scheduled_checkpoint");
+const overviewMarker=[...overview.matchAll(/<!-- overview-v6 kind=scheduled date=([^\n]+?) -->/g)].at(-1);
+if(!overviewMarker||!Number.isFinite(Date.parse(overviewMarker[1]))||now.getTime()-Date.parse(overviewMarker[1])>3*3600000)issues.push("no_recent_scheduled_overview");
 const report={checked_at_utc:now.toISOString(),reviewed:state.reviewed,remaining:state.remaining,next:state.next,new_checkpoint_count:state.count,scheduled_claims_not_independently_verified:state.scheduled_claims,ledger_sha:ledgerSha,issues,diary:{date:day,article,link},overview_sha:overviewSha,eta:null};
 console.log(JSON.stringify(report,null,2));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Independent ledger audit\n\n\x60\x60\x60json\n"+JSON.stringify(report,null,2)+"\n\x60\x60\x60\n");
@@ -85,7 +87,8 @@ if(process.argv.includes("--sync")){
  progress.eta_actual={as_of_jst:day,rate_per_hour:null,rate_per_day:null,kaiouki_known_remaining:state.remaining,kaiouki_known_days:null,kaiouki_known_eta_jst:null,all_known_days:null,all_known_eta_jst:null,all_works_eta_jst:null,limitations:"v6: independent scheduled run evidence not yet sufficient; previous ETA invalidated"};
  progress.date_jst=day;
  progress.last_reconciliation={date_jst:day,ledger_sha:ledgerSha,window_complete:false,overview_separate:true,mode:"deterministic_v6",scheduled_claims:state.scheduled_claims};
- // Keep the previous overview status intact; checksum drift is not semantic validation.
+ // Record existence/checksum without claiming semantic review or changing prior verified SHA.
+ progress.overview_status={...progress.overview_status,observed_ledger_sha:overviewSha,observed_date_jst:day,semantic_review_pending:progress.overview_status?.verified_ledger_sha!==overviewSha};
  progress.diary_status={date_jst:day,article_verified:article===1,history_verified:link===1,note:"main HTML verification only; not proof of automatic publication"};
  fs.writeFileSync(root+"progress-summary.json",JSON.stringify(progress,null,2)+"\n");
 }
