@@ -1334,7 +1334,8 @@
     "window_complete": false,
     "overview_separate": true,
     "mode": "deterministic_v6",
-    "scheduled_claims": 4
+    "scheduled_claims": 4,
+    "historical_verified_kind_corrections": 1
   },
   "diary_status": {
     "date_jst": "2026-12-04",
@@ -1398,7 +1399,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-04T00:51:49+09:00",
+    "as_of_jst": "2026-12-04T00:57:33+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
@@ -1439,8 +1440,8 @@
         "saved_slots_24h": 1,
         "missing_slots_24h": 1,
         "consecutive_matured_saved_slots": 0,
-        "latest_saved_claim_jst": "2026-12-03T22:55:00+09:00",
-        "latest_expected_state": "missing",
+        "latest_saved_claim_jst": "2026-12-04T00:55:00+09:00",
+        "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "missing",
         "mismatched_metadata": 0,
         "eligible_for_review_of_3_image_trial": false,
