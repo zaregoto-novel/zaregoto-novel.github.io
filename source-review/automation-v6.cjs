@@ -1,0 +1,89 @@
+"use strict";
+function derive(ledger, progress) {
+  const base={reviewed:284,body:273,non_body:11,pending:0};
+  const totals=[519,1047,1545,1050,546], recordings=[1,2,4,7,9];
+  let state={...base}, rec=0, index=284, seen=new Set(), count=0, scheduled=0;
+  const start=ledger.indexOf("<!-- review-v6 ");
+  const legacy=start<0?ledger:ledger.slice(0,start);
+  const legacyLast=[...legacy.matchAll(/累計(\d+)\/(\d+)、本文(\d+)、非本文(\d+)、保留(\d+)/g)].at(-1);
+  if(!legacyLast || legacyLast.slice(1).map(Number).join(",")!=="284,519,273,11,0")throw Error("legacy baseline changed; migration review required");
+  const blocks=start<0?[]:ledger.slice(start).split(/(?=<!-- review-v6 )/);
+  for(const block of blocks){
+    const m=block.match(/^<!-- review-v6 (\{[^\n]+\}) -->\r?\n([\s\S]+)$/);
+    if(!m)throw Error("malformed checkpoint");
+    const x=JSON.parse(m[1]);
+    if(index===totals[rec]){rec++;index=0;}
+    if(rec>=totals.length||x.recording!==recordings[rec]||x.image!==index+1)throw Error("duplicate, gap or recording mismatch");
+    if(!["body","non_body","pending"].includes(x.classification)||!["scheduled","manual"].includes(x.kind)||!["00","18","33"].includes(x.slot))throw Error("invalid checkpoint metadata");
+    if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00$/.test(x.scheduled_jst)||!Number.isFinite(Date.parse(x.scheduled_jst)))throw Error("invalid timestamp");
+    if(!m[2].trim()||m[2].trim().length<30||m[2].includes("<!-- review-v6"))throw Error("missing analysis");
+    const id=x.recording+":"+x.image;if(seen.has(id))throw Error("duplicate image");seen.add(id);
+    index++;state.reviewed++;state[x.classification]++;count++;
+    if(x.kind==="scheduled")scheduled++;
+    const n=m[2].match(/累計(\d+)\/(\d+)、本文(\d+)、非本文(\d+)、保留(\d+)/);
+    if(!n || n.slice(1).map(Number).join(",")!==[index,totals[rec],state.body,state.non_body,state.pending].join(","))throw Error("cumulative mismatch");
+  }
+  const k=progress.sources.find(s=>s.key==="kaiouki");
+  if(!k||!Array.isArray(k.volumes)||k.volumes.length!==5||k.volumes.some((v,i)=>v.volume!==recordings[i]||v.total!==totals[i]))throw Error("inventory mismatch");
+  if(k.reviewed>state.reviewed)throw Error("refusing rollback");
+  let left=state.reviewed;
+  const volumes=totals.map((total,i)=>{const reviewed=Math.min(total,left);left-=reviewed;return {volume:recordings[i],total,reviewed,remaining:total-reviewed,image_verified:reviewed};});
+  let ni=rec, next=index+1;if(next>totals[ni]){ni++;next=1;}
+  return {...state,count,scheduled_claims:scheduled,total:4707,remaining:4707-state.reviewed,next:ni>=totals.length?null:`超合本版${recordings[ni]}・${String(next).padStart(6,"0")}.jpg`,volumes};
+}
+function selfTest(derive){
+ const base="累計284/519、本文273、非本文11、保留0\n", p={sources:[{key:"kaiouki",reviewed:284,volumes:[1,2,4,7,9].map((volume,i)=>({volume,total:[519,1047,1545,1050,546][i]}))}]};
+ const mark=(image=285,body=274,recording=1,kind="scheduled",cl="body",index=image)=>`<!-- review-v6 ${JSON.stringify({recording,image,kind,slot:"33",scheduled_jst:"2026-12-03T22:33:41+09:00",classification:cl})} -->\n累計${index}/519、本文${body}、非本文11、保留0\n独自分析のテスト用の内容。原画像の実読を示すものではない。\n`;
+ let passed=[];function check(name,fn){if(!fn())throw Error("test failed: "+name);passed.push(name);}
+ function rejects(l,pr=p){try{derive(l,pr);return false}catch{return true}}
+ check("baseline",()=>derive(base,p).reviewed===284);
+ check("valid one",()=>derive(base+mark(),p).reviewed===285);
+ check("valid two",()=>derive(base+mark()+mark(286,275),p).reviewed===286);
+ check("duplicate rejected",()=>rejects(base+mark()+mark()));
+ check("gap rejected",()=>rejects(base+mark(286,274)));
+ check("wrong recording rejected",()=>rejects(base+mark(285,274,2)));
+ check("wrong classification rejected",()=>rejects(base+mark(285,274,1,"scheduled","unknown")));
+ check("wrong cumulative rejected",()=>rejects(base+mark(285,275)));
+ check("manual excluded",()=>derive(base+mark(285,274,1,"manual"),p).scheduled_claims===0);
+ check("legacy drift rejected",()=>rejects(base+"累計285/519、本文274、非本文11、保留0\n"));
+ check("rollback refused",()=>rejects(base,{sources:[{...p.sources[0],reviewed:285}]}));
+ check("missing analysis rejected",()=>rejects(base+mark().split("\n").slice(0,2).join("\n")));
+ return passed;
+}
+
+const fs=require("node:fs"), crypto=require("node:crypto");
+const read=p=>fs.readFileSync(p,"utf8");
+const sha=s=>crypto.createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0").update(s).digest("hex");
+const count=(s,q)=>s.split(q).length-1;
+if(process.argv.includes("--test")){console.log(JSON.stringify({passed:selfTest(derive)},null,2));process.exit(0);}
+const root="source-review/", ledger=read(root+"kaiouki.md"), progress=JSON.parse(read(root+"progress-summary.json"));
+const state=derive(ledger,progress), k=progress.sources.find(s=>s.key==="kaiouki"), ledgerSha=sha(ledger);
+const overview=read(root+"overview.md"), overviewSha=sha(overview);
+const now=new Date(), jst=new Date(now.getTime()+32400000).toISOString(), day=jst.slice(0,10);
+const diary=read("diary.html"), history=read("history.html");
+const article=count(diary,'id="day-'+day+'"'), link=count(history,'href="diary.html#day-'+day+'"');
+const issues=[];
+if(k.reviewed!==state.reviewed||k.last_verified_ledger_sha!==ledgerSha)issues.push("precision_summary_stale");
+if(progress.overview_status?.verified_ledger_sha!==overviewSha)issues.push("overview_summary_stale");
+if(Number(jst.slice(11,13))>=19&&(article!==1||link!==1))issues.push("diary_missing_or_duplicate");
+const last=ledger.match(/<!-- review-v6 (\{[^\n]+\}) -->/g)?.at(-1);
+const lastMeta=last?JSON.parse(last.slice("<!-- review-v6 ".length,-4)):null;
+if(!lastMeta||now.getTime()-Date.parse(lastMeta.scheduled_jst)>3*3600000)issues.push("no_recent_checkpoint");
+const report={checked_at_utc:now.toISOString(),reviewed:state.reviewed,remaining:state.remaining,next:state.next,new_checkpoint_count:state.count,scheduled_claims_not_independently_verified:state.scheduled_claims,ledger_sha:ledgerSha,issues,diary:{date:day,article,link},overview_sha:overviewSha,eta:null};
+console.log(JSON.stringify(report,null,2));
+if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## Independent ledger audit\n\n\x60\x60\x60json\n"+JSON.stringify(report,null,2)+"\n\x60\x60\x60\n");
+if(process.argv.includes("--sync")){
+ if(k.reviewed!==state.reviewed||k.last_verified_ledger_sha!==ledgerSha){
+  const delta=state.reviewed-k.reviewed;
+  Object.assign(k,{reviewed:state.reviewed,clear_body:state.body,non_body:state.non_body,pending:state.pending,image_verified:state.reviewed,next:state.next,known_reported_remaining:state.remaining,last_verified_ledger_sha:ledgerSha,last_delta_reviewed:delta,last_run_kind:"deterministic_reconciliation",eta_hours:null});
+  k.volumes.forEach((v,i)=>Object.assign(v,state.volumes[i]));
+ }
+ if(progress.eta_actual?.rate_per_hour!=null){progress.eta_previous_v6=progress.eta_actual;}
+ progress.eta_actual={as_of_jst:day,rate_per_hour:null,rate_per_day:null,kaiouki_known_remaining:state.remaining,kaiouki_known_days:null,kaiouki_known_eta_jst:null,all_known_days:null,all_known_eta_jst:null,all_works_eta_jst:null,limitations:"v6: independent scheduled run evidence not yet sufficient; previous ETA invalidated"};
+ progress.date_jst=day;
+ progress.last_reconciliation={date_jst:day,ledger_sha:ledgerSha,window_complete:false,overview_separate:true,mode:"deterministic_v6",scheduled_claims:state.scheduled_claims};
+ // Keep the previous overview status intact; checksum drift is not semantic validation.
+ progress.diary_status={date_jst:day,article_verified:article===1,history_verified:link===1,note:"main HTML verification only; not proof of automatic publication"};
+ fs.writeFileSync(root+"progress-summary.json",JSON.stringify(progress,null,2)+"\n");
+}
+if(process.argv.includes("--strict")&&issues.length)process.exitCode=1;
