@@ -149,13 +149,13 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 354,
+      "reviewed": 355,
       "clear_body": 340,
-      "non_body": 14,
+      "non_body": 15,
       "pending": 0,
-      "image_verified": 354,
+      "image_verified": 355,
       "remaining_review": null,
-      "next": "超合本版1・000355.jpg",
+      "next": "超合本版1・000356.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 1,
       "last_run_kind": "deterministic_reconciliation",
@@ -165,9 +165,9 @@
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 354,
-          "remaining": 165,
-          "image_verified": 354,
+          "reviewed": 355,
+          "remaining": 164,
+          "image_verified": 355,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -247,8 +247,8 @@
       "last_delta_pp": null,
       "last_delta_clear_body": 1,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4353,
-      "last_verified_ledger_sha": "0ca0a36c88c487e4d09d6ed7e98a75467fa999d8",
+      "known_reported_remaining": 4352,
+      "last_verified_ledger_sha": "ddfd392e162ee31899416e47be66b419ff85d96d",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1330,11 +1330,11 @@
   },
   "last_reconciliation": {
     "date_jst": "2026-12-05",
-    "ledger_sha": "0ca0a36c88c487e4d09d6ed7e98a75467fa999d8",
+    "ledger_sha": "ddfd392e162ee31899416e47be66b419ff85d96d",
     "window_complete": false,
     "overview_separate": true,
     "mode": "deterministic_v6",
-    "scheduled_claims": 47,
+    "scheduled_claims": 48,
     "historical_verified_kind_corrections": 1
   },
   "diary_status": {
@@ -1347,7 +1347,7 @@
     "as_of_jst": "2026-12-05",
     "rate_per_hour": null,
     "rate_per_day": null,
-    "kaiouki_known_remaining": 4353,
+    "kaiouki_known_remaining": 4352,
     "kaiouki_known_days": null,
     "kaiouki_known_eta_jst": null,
     "all_known_days": null,
@@ -1399,7 +1399,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-05T01:04:17+09:00",
+    "as_of_jst": "2026-12-05T01:16:56+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
@@ -1407,9 +1407,9 @@
         "first_expected_jst": "2026-12-03T23:00:00+09:00",
         "grace_minutes": 15,
         "elapsed_slots_24h": 24,
-        "saved_slots_24h": 9,
-        "missing_slots_24h": 15,
-        "consecutive_matured_saved_slots": 3,
+        "saved_slots_24h": 10,
+        "missing_slots_24h": 14,
+        "consecutive_matured_saved_slots": 4,
         "latest_saved_claim_jst": "2026-12-05T01:00:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
@@ -1425,7 +1425,7 @@
         "saved_slots_24h": 18,
         "missing_slots_24h": 6,
         "consecutive_matured_saved_slots": 4,
-        "latest_saved_claim_jst": "2026-12-05T00:18:00+09:00",
+        "latest_saved_claim_jst": "2026-12-05T01:18:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
         "mismatched_metadata": 0,
@@ -1439,12 +1439,12 @@
         "elapsed_slots_24h": 24,
         "saved_slots_24h": 15,
         "missing_slots_24h": 9,
-        "consecutive_matured_saved_slots": 2,
+        "consecutive_matured_saved_slots": 3,
         "latest_saved_claim_jst": "2026-12-05T00:55:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
         "mismatched_metadata": 0,
-        "eligible_for_review_of_3_image_trial": false,
+        "eligible_for_review_of_3_image_trial": true,
         "independent_scheduler_verification_required": true
       }
     ]
