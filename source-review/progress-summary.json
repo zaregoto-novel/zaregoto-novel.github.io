@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "date_jst": "2026-12-04",
+  "date_jst": "2026-12-05",
   "type": "scheduled_verified",
   "definitions": {
     "reviewed": "候補画面のOCR内容を実際に確認し、分類または要約を台帳へ保存した数。重複・保留・非本文を含む場合は区別する",
@@ -149,13 +149,13 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 350,
-      "clear_body": 336,
+      "reviewed": 351,
+      "clear_body": 337,
       "non_body": 14,
       "pending": 0,
-      "image_verified": 350,
+      "image_verified": 351,
       "remaining_review": null,
-      "next": "超合本版1・000351.jpg",
+      "next": "超合本版1・000352.jpg",
       "focus_status": "active",
       "last_delta_reviewed": 1,
       "last_run_kind": "deterministic_reconciliation",
@@ -165,9 +165,9 @@
         {
           "volume": 1,
           "total": 519,
-          "reviewed": 350,
-          "remaining": 169,
-          "image_verified": 350,
+          "reviewed": 351,
+          "remaining": 168,
+          "image_verified": 351,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "original_volume_boundary": {
@@ -247,8 +247,8 @@
       "last_delta_pp": null,
       "last_delta_clear_body": 1,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4357,
-      "last_verified_ledger_sha": "a602a3f1a90cbc539b38e7389928c2114286a82d",
+      "known_reported_remaining": 4356,
+      "last_verified_ledger_sha": "d16c9716e517a989c1512c53def0fe7c4ec12d88",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -1325,29 +1325,29 @@
     "last_run_kind": "manual_inline",
     "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。",
     "observed_ledger_sha": "72318beb8374ef64bb70d48fb1aa3c58dd3fdb0f",
-    "observed_date_jst": "2026-12-04",
+    "observed_date_jst": "2026-12-05",
     "semantic_review_pending": true
   },
   "last_reconciliation": {
-    "date_jst": "2026-12-04",
-    "ledger_sha": "a602a3f1a90cbc539b38e7389928c2114286a82d",
+    "date_jst": "2026-12-05",
+    "ledger_sha": "d16c9716e517a989c1512c53def0fe7c4ec12d88",
     "window_complete": false,
     "overview_separate": true,
     "mode": "deterministic_v6",
-    "scheduled_claims": 43,
+    "scheduled_claims": 44,
     "historical_verified_kind_corrections": 1
   },
   "diary_status": {
-    "date_jst": "2026-12-04",
-    "article_verified": true,
-    "history_verified": true,
+    "date_jst": "2026-12-05",
+    "article_verified": false,
+    "history_verified": false,
     "note": "main HTML verification only; not proof of automatic publication"
   },
   "eta_actual": {
-    "as_of_jst": "2026-12-04",
+    "as_of_jst": "2026-12-05",
     "rate_per_hour": null,
     "rate_per_day": null,
-    "kaiouki_known_remaining": 4357,
+    "kaiouki_known_remaining": 4356,
     "kaiouki_known_days": null,
     "kaiouki_known_eta_jst": null,
     "all_known_days": null,
@@ -1399,7 +1399,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-04T23:52:47+09:00",
+    "as_of_jst": "2026-12-05T00:00:35+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
@@ -1410,7 +1410,7 @@
         "saved_slots_24h": 9,
         "missing_slots_24h": 15,
         "consecutive_matured_saved_slots": 2,
-        "latest_saved_claim_jst": "2026-12-04T23:00:00+09:00",
+        "latest_saved_claim_jst": "2026-12-05T00:00:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
         "mismatched_metadata": 0,
