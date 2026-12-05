@@ -1399,7 +1399,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-05T17:14:21+09:00",
+    "as_of_jst": "2026-12-05T17:32:52+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
@@ -1407,9 +1407,9 @@
         "first_expected_jst": "2026-12-03T23:00:00+09:00",
         "grace_minutes": 15,
         "elapsed_slots_24h": 24,
-        "saved_slots_24h": 18,
-        "missing_slots_24h": 6,
-        "consecutive_matured_saved_slots": 4,
+        "saved_slots_24h": 19,
+        "missing_slots_24h": 5,
+        "consecutive_matured_saved_slots": 5,
         "latest_saved_claim_jst": "2026-12-05T17:00:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
