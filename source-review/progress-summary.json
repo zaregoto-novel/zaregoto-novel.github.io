@@ -1339,8 +1339,8 @@
   },
   "diary_status": {
     "date_jst": "2026-12-06",
-    "article_verified": false,
-    "history_verified": false,
+    "article_verified": true,
+    "history_verified": true,
     "note": "main HTML verification only; not proof of automatic publication"
   },
   "eta_actual": {
@@ -1399,7 +1399,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-06T17:01:57+09:00",
+    "as_of_jst": "2026-12-06T18:00:47+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
@@ -1409,12 +1409,12 @@
         "elapsed_slots_24h": 24,
         "saved_slots_24h": 18,
         "missing_slots_24h": 6,
-        "consecutive_matured_saved_slots": 2,
+        "consecutive_matured_saved_slots": 3,
         "latest_saved_claim_jst": "2026-12-06T17:00:00+09:00",
-        "latest_expected_state": "saved_claim",
+        "latest_expected_state": "grace_period",
         "last_matured_expected_state": "saved_claim",
         "mismatched_metadata": 0,
-        "eligible_for_review_of_3_image_trial": false,
+        "eligible_for_review_of_3_image_trial": true,
         "independent_scheduler_verification_required": true
       },
       {
@@ -1422,14 +1422,14 @@
         "first_expected_jst": "2026-12-04T00:18:00+09:00",
         "grace_minutes": 15,
         "elapsed_slots_24h": 24,
-        "saved_slots_24h": 24,
-        "missing_slots_24h": 0,
-        "consecutive_matured_saved_slots": 24,
+        "saved_slots_24h": 23,
+        "missing_slots_24h": 1,
+        "consecutive_matured_saved_slots": 0,
         "latest_saved_claim_jst": "2026-12-06T16:18:00+09:00",
-        "latest_expected_state": "saved_claim",
-        "last_matured_expected_state": "saved_claim",
+        "latest_expected_state": "missing",
+        "last_matured_expected_state": "missing",
         "mismatched_metadata": 0,
-        "eligible_for_review_of_3_image_trial": true,
+        "eligible_for_review_of_3_image_trial": false,
         "independent_scheduler_verification_required": true
       },
       {
@@ -1439,10 +1439,10 @@
         "elapsed_slots_24h": 24,
         "saved_slots_24h": 13,
         "missing_slots_24h": 11,
-        "consecutive_matured_saved_slots": 0,
+        "consecutive_matured_saved_slots": 1,
         "latest_saved_claim_jst": "2026-12-06T16:55:00+09:00",
-        "latest_expected_state": "saved_claim",
-        "last_matured_expected_state": "missing",
+        "latest_expected_state": "grace_period",
+        "last_matured_expected_state": "saved_claim",
         "mismatched_metadata": 0,
         "eligible_for_review_of_3_image_trial": false,
         "independent_scheduler_verification_required": true
