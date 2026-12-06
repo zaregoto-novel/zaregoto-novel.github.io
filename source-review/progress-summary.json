@@ -1324,7 +1324,7 @@
     "verified_ledger_sha": "6e8d47793ed918c7c7966e2f44f15470c90f4eb3",
     "last_run_kind": "manual_inline",
     "note": "最新台帳36/37フォルダ着手。1件は同一録画補足。独立36/36は暫定着手のみ。設定統合・根拠照合は未完了。定期00:48保存成功。",
-    "observed_ledger_sha": "1126d2a7e1c91cd7780c96c9176b2d81c18500b6",
+    "observed_ledger_sha": "c9bb947a09124ddd203005a467cf0861577b3a96",
     "observed_date_jst": "2026-12-07",
     "semantic_review_pending": true
   },
@@ -1399,7 +1399,7 @@
     "limitations": "1時間のみの定刻観測、手動・同期差分・概読除外。欠巻・未集計・資料種別の速度差未反映。全作品総数不明。実測の更新は品質台帳に従う。"
   },
   "slot_checkpoint_health": {
-    "as_of_jst": "2026-12-07T02:00:29+09:00",
+    "as_of_jst": "2026-12-07T02:10:58+09:00",
     "basis": "saved checkpoint metadata only; corroborate with actual task run history before promotion",
     "slots": [
       {
@@ -1437,9 +1437,9 @@
         "first_expected_jst": "2026-12-03T22:55:00+09:00",
         "grace_minutes": 15,
         "elapsed_slots_24h": 24,
-        "saved_slots_24h": 17,
-        "missing_slots_24h": 7,
-        "consecutive_matured_saved_slots": 7,
+        "saved_slots_24h": 18,
+        "missing_slots_24h": 6,
+        "consecutive_matured_saved_slots": 8,
         "latest_saved_claim_jst": "2026-12-07T01:55:00+09:00",
         "latest_expected_state": "saved_claim",
         "last_matured_expected_state": "saved_claim",
