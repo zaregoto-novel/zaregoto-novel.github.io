@@ -1,0 +1,42 @@
+name: Novel quality audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'episode*.html'
+      - 'source-review/**'
+      - 'USER-DIRECTIONS.md'
+      - 'SITE-UPDATE-GUIDE.md'
+      - 'tools/novel-quality.cjs'
+      - '.github/workflows/novel-quality.yml'
+permissions:
+  contents: read
+concurrency:
+  group: novel-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Scan and validate
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            mapfile -t changed < <(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'episode*.html')
+          else
+            changed=()
+          fi
+          node tools/novel-quality.cjs "${changed[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: novel-quality-report
+          path: quality-output/report.json

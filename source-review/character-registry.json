@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "asOf": "e703b36f5e6d757186eafbda813c0188100e2b38",
+  "note": "原作全巻確認済みではない。voice/behaviorはユーザー指定・ガイド案と根拠付き分析を含む。evidenceは既存台帳の再利用で新規原画像確認ではない。空欄は未確認。holdは人物別解除記録が必要。",
+  "profiles": [
+    {
+      "id": "fan",
+      "name": "ファン・ガンマ・ビゼン",
+      "series": "海皇紀",
+      "aliases": [
+        "ファン"
+      ],
+      "ids": [
+        "U09"
+      ],
+      "voice": "オレ。軽い語調。老人風語尾を避ける。トゥバンへの呼称は場面別に確認。",
+      "behavior": "観察と解釈を分離し、笑みと交渉、実地検証を組み合わせる。策を説明だけで示さない。",
+      "unknown": "原作全巻の呼称、航海時期、能力の上限。",
+      "evidence": [
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "- 50：印刷頁94・95",
+          "level": "image-reviewed-summary",
+          "note": "目撃と事実を区別。"
+        },
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "- 52：印刷頁98・99",
+          "level": "image-reviewed-summary",
+          "note": "軽口と勝算、権威への懐疑。"
+        },
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "- 49：印刷頁92・93",
+          "level": "image-reviewed-summary",
+          "note": "自ら交渉条件を提示。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "nikka",
+      "name": "ニッカ・タンブラ",
+      "series": "海皇紀",
+      "aliases": [
+        "ニッカ"
+      ],
+      "ids": [
+        "U10"
+      ],
+      "voice": "ファンを艦長と呼ばない。必要ならファン。過剰な敬語を避ける。",
+      "behavior": "実務判断、独立した観察と信頼関係。",
+      "unknown": "原作の呼称・役職の時期別詳細。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "tuban",
+      "name": "トゥバン・サノオ",
+      "series": "海皇紀",
+      "aliases": [
+        "トゥバン",
+        "テュバン"
+      ],
+      "ids": [
+        "U11"
+      ],
+      "voice": "穏やかな語調。儂はガイド上の基本案で場面別に確認。",
+      "behavior": "未知の能力を率直に評価し、戦闘を常に求めない。",
+      "unknown": "一人称の使い分け、各時期の能力。",
+      "evidence": [
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "- 40：印刷頁74・75",
+          "level": "image-reviewed-summary",
+          "note": "未知の能力に慎重な評価。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "maia",
+      "name": "マイア・スアル",
+      "series": "海皇紀",
+      "aliases": [
+        "マイア"
+      ],
+      "ids": [],
+      "voice": "若い女性。詳細な口調は未確定。",
+      "behavior": "ガイド上のカガクへの関心・故国復興という目的を暫定使用。",
+      "unknown": "相手別呼称、時期、原作直接根拠の補強。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "nao",
+      "name": "ナオ",
+      "series": "海皇紀",
+      "aliases": [
+        "ナオ"
+      ],
+      "ids": [
+        "U12"
+      ],
+      "voice": "未確定。",
+      "behavior": "操舵等の必要な脇役に限定。",
+      "unknown": "具体的な役職・口調の原作裏付け。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "kazal",
+      "name": "カザル・シェイ・ロン",
+      "series": "海皇紀",
+      "aliases": [
+        "カザル"
+      ],
+      "ids": [],
+      "voice": "未確定。",
+      "behavior": "ガイド上の陸の王としての立場は暫定。",
+      "unknown": "原作時点と人物像。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "ii",
+      "name": "いーちゃん",
+      "series": "戯言",
+      "aliases": [
+        "いーちゃん",
+        "戯言遣い"
+      ],
+      "ids": [
+        "U02",
+        "U20"
+      ],
+      "voice": "ぼく。玖渚、潤さんを基本とするガイド案。",
+      "behavior": "自己矛盾、皮肉、自己防衛、独自の観察。",
+      "unknown": "相手・巻による呼称変化。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "tomo",
+      "name": "玖渚友",
+      "series": "戯言",
+      "aliases": [
+        "玖渚友",
+        "玖渚"
+      ],
+      "ids": [
+        "U20"
+      ],
+      "voice": "僕様ちゃん、いーちゃん。",
+      "behavior": "情報処理の才能と独自の生活感覚。",
+      "unknown": "原作時期別の変化。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "jun",
+      "name": "哀川潤",
+      "series": "戯言",
+      "aliases": [
+        "哀川潤",
+        "潤さん"
+      ],
+      "ids": [
+        "U02",
+        "U18",
+        "U20"
+      ],
+      "voice": "あたし。名前での呼称訂正は適度に。",
+      "behavior": "独立して依頼を判断し行動する。使い走りにしない。",
+      "unknown": "各巻の能力・口調の裏付け。",
+      "evidence": [
+        {
+          "file": "source-review/overview.md",
+          "anchor": "- 戯言関連15:56録画：24",
+          "level": "ocr-candidate",
+          "note": "組織と個人の評価、請負人としての回顧。話者未確定。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "mikoko",
+      "name": "葵井巫女子",
+      "series": "戯言",
+      "aliases": [
+        "葵井巫女子",
+        "巫女子"
+      ],
+      "ids": [
+        "U13"
+      ],
+      "voice": "いっくん。超比喩はガイド暫定。",
+      "behavior": "明るさだけでなく繊細さを描く。",
+      "unknown": "一人称・超比喩の具体的な原作確認。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "ichihime",
+      "name": "紫木一姫",
+      "series": "戯言",
+      "aliases": [
+        "紫木一姫",
+        "一姫",
+        "姫ちゃん"
+      ],
+      "ids": [
+        "U14"
+      ],
+      "voice": "師匠、姫ちゃん。慣用句の誤用は適度に（ガイド案）。",
+      "behavior": "曲絃糸と妖糸を区別し、秋せつらとの交流を継続。",
+      "unknown": "原作時期・技法・能力限界。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "saikawa",
+      "name": "犀川創平",
+      "series": "S&M",
+      "aliases": [
+        "犀川創平",
+        "犀川"
+      ],
+      "ids": [
+        "U01",
+        "U16",
+        "U19",
+        "U20"
+      ],
+      "voice": "僕、西之園君。幼少期との区別。",
+      "behavior": "独立した洞察・仮説検証。専門外は専門家から学ぶ。",
+      "unknown": "原作時期別口調、能力。",
+      "evidence": [
+        {
+          "file": "source-review/sm-series.md",
+          "anchor": "- 45–46: 萌絵",
+          "level": "ocr-reviewed-summary",
+          "note": "萌絵の反証を受け仮説撤回。"
+        },
+        {
+          "file": "source-review/sm-series.md",
+          "anchor": "- 48–49: 弓永",
+          "level": "ocr-reviewed-summary",
+          "note": "説明可能性と真相を区別。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "moe",
+      "name": "西之園萌絵",
+      "series": "S&M",
+      "aliases": [
+        "西之園萌絵",
+        "萌絵"
+      ],
+      "ids": [
+        "U01"
+      ],
+      "voice": "相手別の呼称は原作時点を確認。",
+      "behavior": "自ら反証を提示、行動する。恐怖や疲労と知性を両立。",
+      "unknown": "技術技能を時期で区別。",
+      "evidence": [
+        {
+          "file": "source-review/sm-series.md",
+          "anchor": "- 45–46: 萌絵",
+          "level": "ocr-reviewed-summary",
+          "note": "犀川への反証。"
+        },
+        {
+          "file": "source-review/sm-series.md",
+          "anchor": "- 50: 第4章開始",
+          "level": "ocr-reviewed-summary",
+          "note": "恐怖・記憶と積極行動。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "shiki",
+      "name": "真賀田四季",
+      "series": "四季/S&M",
+      "aliases": [
+        "真賀田四季",
+        "四季"
+      ],
+      "ids": [
+        "U15",
+        "U20"
+      ],
+      "voice": "私、簡潔（ガイド案）。",
+      "behavior": "登場頻度を抑え、格と独立した知性を保つ。文字通り万能とは断定しない。",
+      "unknown": "人格・年代、直接発言の精査。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "beniko",
+      "name": "瀬在丸紅子",
+      "series": "V",
+      "aliases": [
+        "瀬在丸紅子",
+        "紅子"
+      ],
+      "ids": [
+        "U17",
+        "U19"
+      ],
+      "voice": "小鳥遊君等は台帳の場面別根拠を参照。",
+      "behavior": "自作機器、独立した研究・推理。日常のくだけた面。",
+      "unknown": "OCR正字と全関係の確認。",
+      "evidence": [
+        {
+          "file": "source-review/v-series-01-05.md",
+          "anchor": "- 94: 紅子は資金不足",
+          "level": "ocr-reviewed-summary",
+          "note": "機器自作と専門説明。"
+        },
+        {
+          "file": "source-review/v-series-01-05.md",
+          "anchor": "- 93: 根来は",
+          "level": "ocr-reviewed-summary",
+          "note": "場面別呼称と生活空間。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "horo",
+      "name": "保呂草",
+      "series": "V",
+      "aliases": [
+        "保呂草"
+      ],
+      "ids": [],
+      "voice": "紫子への呼称は前半台帳の場面を参照。",
+      "behavior": "複数の仕事、観察と推測の区別、自己評価の揺れ。",
+      "unknown": "原画像・時系列の補強。",
+      "evidence": [
+        {
+          "file": "source-review/v-series-01-05.md",
+          "anchor": "- 95: 保呂草は",
+          "level": "ocr-reviewed-summary",
+          "note": "観察と意図の推測を分離。"
+        },
+        {
+          "file": "source-review/v-series-01-05.md",
+          "anchor": "- 102: 紫子は",
+          "level": "ocr-reviewed-summary",
+          "note": "日常と仕事の両立。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "shiko",
+      "name": "香具山紫子",
+      "series": "V",
+      "aliases": [
+        "香具山紫子",
+        "紫子"
+      ],
+      "ids": [],
+      "voice": "練無に対する呼称は台帳参照。",
+      "behavior": "恐怖や喜びを表現し、自分の観察から質問する。",
+      "unknown": "原画像と場面別呼称。",
+      "evidence": [
+        {
+          "file": "source-review/v-series-01-05.md",
+          "anchor": "- 88: 練無は紫子",
+          "level": "ocr-reviewed-summary",
+          "note": "仮説への具体的質問。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "renmu",
+      "name": "小鳥遊練無",
+      "series": "V",
+      "aliases": [
+        "小鳥遊練無",
+        "練無"
+      ],
+      "ids": [],
+      "voice": "呼称は前半台帳参照。",
+      "behavior": "医学知識と独自仮説、友人との日常。常に正解する人物ではない。",
+      "unknown": "原画像と時期。",
+      "evidence": [
+        {
+          "file": "source-review/v-series-01-05.md",
+          "anchor": "- 88: 練無は紫子",
+          "level": "ocr-reviewed-summary",
+          "note": "仮説と日常の切替。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "sora",
+      "name": "空々空",
+      "series": "伝説",
+      "aliases": [
+        "空々空",
+        "空々"
+      ],
+      "ids": [],
+      "voice": "僕は執筆ガイド案。",
+      "behavior": "対人認識に不確かさがあり自己保存も考える。読心・無感情の機械としない。",
+      "unknown": "巻と年齢の違い、OCR正字。",
+      "evidence": [
+        {
+          "file": "source-review/legend-hitsuden.md",
+          "anchor": "- 42: 少女は自ら",
+          "level": "ocr-reviewed-summary",
+          "note": "呼称の距離と相手への配慮。"
+        },
+        {
+          "file": "source-review/legend-hitsuden.md",
+          "anchor": "- 43: 空々は",
+          "level": "ocr-reviewed-summary",
+          "note": "推測と相手の面子。"
+        }
+      ],
+      "hold": false
+    },
+    {
+      "id": "setsura",
+      "name": "秋せつら",
+      "series": "魔界都市",
+      "aliases": [
+        "秋せつら",
+        "せつら"
+      ],
+      "ids": [
+        "U03",
+        "U05",
+        "U14"
+      ],
+      "voice": "通常は僕、ドクター。〈私〉と区別。",
+      "behavior": "妖糸、人捜し、異常な美貌。メフィストへの感情を相互と断定しない。",
+      "unknown": "原作本文による能力・人格の確認。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "mephisto",
+      "name": "メフィスト",
+      "series": "魔界都市",
+      "aliases": [
+        "メフィスト"
+      ],
+      "ids": [
+        "U04",
+        "U05"
+      ],
+      "voice": "秋君。",
+      "behavior": "神々しい美貌。医師として独立した判断。〈私〉への執着と協力・対立。",
+      "unknown": "具体的原作場面・口調の補強。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "shiki-tohno",
+      "name": "遠野志貴",
+      "series": "月姫",
+      "aliases": [
+        "遠野志貴",
+        "志貴"
+      ],
+      "ids": [
+        "U08"
+      ],
+      "voice": "俺、シエル先輩、アルクェイド。",
+      "behavior": "旧作基準。魔眼殺しと能力使用を区別。",
+      "unknown": "原作ルート・時期。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "pai",
+      "name": "パイ",
+      "series": "3×3 EYES",
+      "aliases": [
+        "パイ"
+      ],
+      "ids": [
+        "U06"
+      ],
+      "voice": "後半原作の口調は未確定。",
+      "behavior": "後半の成長と八雲への信頼、三只眼との区別。",
+      "unknown": "原作後半の具体的能力・時期。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "marbo",
+      "name": "鮎川真里",
+      "series": "特攻の拓",
+      "aliases": [
+        "鮎川真里",
+        "マー坊"
+      ],
+      "ids": [
+        "U07"
+      ],
+      "voice": "原作確認待ち。",
+      "behavior": "人懐こさと激怒時の豹変。",
+      "unknown": "能力・所属・呼称の時期。",
+      "evidence": [],
+      "hold": false
+    },
+    {
+      "id": "w0",
+      "name": "ハギリ",
+      "series": "W",
+      "aliases": [
+        "ハギリ"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "w1",
+      "name": "ウグイ",
+      "series": "W",
+      "aliases": [
+        "ウグイ"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "w2",
+      "name": "アネバネ",
+      "series": "W",
+      "aliases": [
+        "アネバネ"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "w3",
+      "name": "ヴォッシュ",
+      "series": "W",
+      "aliases": [
+        "ヴォッシュ"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "ww0",
+      "name": "グアト",
+      "series": "WW",
+      "aliases": [
+        "グアト"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "ww1",
+      "name": "ロジ",
+      "series": "WW",
+      "aliases": [
+        "ロジ"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "ww2",
+      "name": "デミアン",
+      "series": "WW",
+      "aliases": [
+        "デミアン"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    },
+    {
+      "id": "ww3",
+      "name": "ゾフィ",
+      "series": "WW",
+      "aliases": [
+        "ゾフィ"
+      ],
+      "ids": [
+        "U26"
+      ],
+      "voice": "未確定。",
+      "behavior": "精査まで出演保留。",
+      "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
+      "evidence": [],
+      "hold": true
+    }
+  ]
+}

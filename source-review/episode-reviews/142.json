@@ -1,0 +1,82 @@
+{
+  "episode": 142,
+  "blob": "44574c3982d6b32919735137d85565547397985e",
+  "reviewedAt": "2026-12-09",
+  "reviewType": "retrospective",
+  "cast": [
+    "fan",
+    "nikka",
+    "tuban",
+    "maia"
+  ],
+  "checks": {
+    "voice": "ニッカ→ファン、ファンの老人語尾なし。全台詞の原作照合ではない。",
+    "motivation": "マイアの関心、ニッカの実務、ファンの観察、トゥバンの慎重さ。",
+    "ability": "新規能力を付与していない。",
+    "timeline": "第141話救助の翌日。原作年代の全照合は未実施。",
+    "continuity": "塔、修繕記録、金具を保持。",
+    "pacing": "食事・見送り・船上の日常で締める。",
+    "userDirections": "U09–12を確認。U26の人物は出ていない。"
+  },
+  "sources": [
+    {
+      "file": "source-review/kaiouki.md",
+      "anchors": [
+        "録画2画像40",
+        "録画2画像49–53"
+      ],
+      "sha": "f1581118de3a0ec8f3ecd74d5b9761b2b3729719"
+    },
+    {
+      "file": "USER-DIRECTIONS.md",
+      "anchors": [
+        "U09–U12",
+        "U26"
+      ],
+      "sha": "28d78717cbfdd4ee9384c2a172d512d8a867d4da"
+    },
+    {
+      "file": "SITE-UPDATE-GUIDE.md",
+      "anchors": [
+        "第142話の到達点"
+      ],
+      "sha": "ccf1009f82397e7cebd23ad93a8b19d88768e13e"
+    }
+  ],
+  "applications": [
+    {
+      "character": "fan",
+      "scene": "船大工の仕事場",
+      "anchor": "これを外したのは、どっちの仕事だろうね",
+      "basis": "録画2画像49–53の検証姿勢。創作上の応用。",
+      "result": "軽い問いと物証で矛盾を示す。",
+      "status": "applied"
+    },
+    {
+      "character": "tuban",
+      "scene": "岬",
+      "anchor": "だが、帳面に二つの仕事があった理由は、それではわからぬぞ",
+      "basis": "録画2画像40の慎重な評価。",
+      "result": "仮説を確定せず反論。",
+      "status": "applied"
+    },
+    {
+      "character": "nikka",
+      "scene": "港　昼過ぎ",
+      "anchor": "ファン。ここの帳面には、前後の仕事も残っています",
+      "basis": "U10",
+      "result": "呼称、独立した実務判断。",
+      "status": "applied"
+    },
+    {
+      "character": "maia",
+      "scene": "岬",
+      "anchor": "こっちにも穴がある",
+      "basis": "既存ガイドの暫定方針",
+      "result": "主体的観察。",
+      "status": "provisional"
+    }
+  ],
+  "limitations": "話者別口調の原作全量照合は未完。ニッカ・マイアの原作根拠追加が必要。高速概読の未校正情報は今回の確定設定に採用しない。過去話は別途点検。",
+  "dispositions": []
+}
