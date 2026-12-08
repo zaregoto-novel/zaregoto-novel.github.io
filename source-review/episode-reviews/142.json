@@ -78,5 +78,7 @@
     }
   ],
   "limitations": "話者別口調の原作全量照合は未完。ニッカ・マイアの原作根拠追加が必要。高速概読の未校正情報は今回の確定設定に採用しない。過去話は別途点検。",
-  "dispositions": []
+  "dispositions": [],
+  "bodySha": "6562bbcad18036bc548f2cc78492bbccc44debb1",
+  "excludedCandidates": []
 }
