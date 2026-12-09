@@ -2639,3 +2639,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-66-66 kind=scheduled slot=00 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":67,"classification":"body","kind":"scheduled","slot":"00","scheduled_jst":"2026-12-09T17:00:00+09:00"} -->
+## 2026-12-09 第00枠・scheduled 録画2・画像67
+累計67/1047、本文558、非本文28、保留0、残980、次000068.jpg。全録画累計586/4707。
+- 67：印刷128–129頁、本文。人物の認識を惑わせる仕掛けについて、剣士は自らの観察による検証を促す。知覚と先入観の区別が人物造形の重要な要素となる。原画像直接確認。実開始：2026-12-09T17:00:46.429+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-67-67 kind=scheduled slot=00 count=1 -->
