@@ -1,0 +1,4 @@
+# v8.3 diagnostic C
+# Diagnostic only; no source content, private IDs or review progress.
+seed=manual_setup
+MANUAL_DRIVE_OK elapsed_ms=5000
