@@ -1,3 +1,4 @@
 # v8.3 diagnostic B
 # Diagnostic only; not review progress.
 seed=manual_setup
+DIAG_B 2026-12-09T06:44:22.617Z
