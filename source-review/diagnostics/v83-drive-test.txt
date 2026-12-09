@@ -3,3 +3,4 @@
 seed=manual_setup
 MANUAL_DRIVE_OK elapsed_ms=5000
 DIAG_C 2026-12-09T19:48:50.894Z drive_payload_ok=1 drive_ms=2673
+DIAG_C 2026-12-09T20:47:34.518Z drive_payload_ok=1 drive_ms=2746
