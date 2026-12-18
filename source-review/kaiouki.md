@@ -6743,3 +6743,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-522-522 kind=scheduled slot=00 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":523,"classification":"non_body","kind":"scheduled","slot":"18","scheduled_jst":"2026-12-18T22:18:00+09:00"} -->
+## 2026-12-18 第18枠・scheduled 録画2・画像523
+累計523/1047、本文999、非本文43、保留0、残524、次000524.jpg。全録画累計1042/4707。
+- 523：電子書籍超合本版2の巻末案内画面。表紙への復帰、超合本版3への続巻案内、他作品の推薦欄を確認。印刷頁・漫画本文なし。人物・設定の追加分析なし。非本文と分類。原画像直接確認。実開始：2026-12-18T22:14:15.065+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-523-523 kind=scheduled slot=18 count=1 -->
