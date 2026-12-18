@@ -6761,3 +6761,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-524-524 kind=scheduled slot=00 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":525,"classification":"non_body","kind":"scheduled","slot":"55","scheduled_jst":"2026-12-18T22:55:00+09:00"} -->
+## 2026-12-18 第55枠・scheduled 録画2・画像525
+累計525/1047、本文999、非本文45、保留0、残522、次000526.jpg。全録画累計1044/4707。
+- 525：超合本版第3巻の書籍詳細・閲覧開始画面。川原正敏、講談社の表記と表紙サムネイルを確認。印刷頁・漫画本文なし。巻の切替を示す非本文であり、人物・世界設定の新規分析なし。原画像直接確認。実開始：2026-12-18T23:00:01.993+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-525-525 kind=scheduled slot=55 count=1 -->
