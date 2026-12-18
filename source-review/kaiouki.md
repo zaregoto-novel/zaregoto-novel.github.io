@@ -6788,3 +6788,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-527-527 kind=scheduled slot=00 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":528,"classification":"non_body","kind":"scheduled","slot":"18","scheduled_jst":"2026-12-19T00:18:00+09:00"} -->
+## 2026-12-19 第18枠・scheduled 録画2・画像528
+累計528/1047、本文999、非本文48、保留0、残519、次000529.jpg。全録画累計1047/4707。
+- 528：黒い画面中央に緑色の読み込み表示、下端付近にカーソルを視認。印刷頁・漫画本文なし。人物・設定の追加分析なし。原画像直接確認。実開始：2026-12-19T00:18:17.407+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-528-528 kind=scheduled slot=18 count=1 -->
