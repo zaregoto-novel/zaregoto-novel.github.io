@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "asOf": "e703b36f5e6d757186eafbda813c0188100e2b38",
-  "note": "原作全巻確認済みではない。voice/behaviorはユーザー指定・ガイド案と根拠付き分析を含む。evidenceは既存台帳の再利用で新規原画像確認ではない。空欄は未確認。holdは人物別解除記録が必要。",
+  "asOf": "f899da3e57dbd7a6c7e508486e1b90254e961711",
+  "note": "原作全巻確認済みではない。voice/behaviorはユーザー指定・ガイド案と根拠付き分析を含む。evidenceは既存台帳の再利用で新規原画像確認ではない。空欄は未確認。holdは人物別解除記録が必要。 第143話の反映に伴う海皇紀3人物の根拠更新と本作独自AIナギの登録。",
   "profiles": [
     {
       "id": "fan",
@@ -34,6 +34,12 @@
           "anchor": "- 49：印刷頁92・93",
           "level": "image-reviewed-summary",
           "note": "自ら交渉条件を提示。"
+        },
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "録画2・画像499–500、504",
+          "level": "image-reviewed-summary",
+          "note": "軽妙な会話から実務への切替、相手の立場を考えた判断、技量への信頼を権限委譲で示す。"
         }
       ],
       "hold": false
@@ -51,7 +57,14 @@
       "voice": "ファンを艦長と呼ばない。必要ならファン。過剰な敬語を避ける。",
       "behavior": "実務判断、独立した観察と信頼関係。",
       "unknown": "原作の呼称・役職の時期別詳細。",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "録画1・画像34–37、録画2・画像499–500",
+          "level": "image-reviewed-summary",
+          "note": "ファンと相互に名前を呼ぶ。丁寧語を交えつつ率直に応答、実務・警備上の懸念を独立して示す。"
+        }
+      ],
       "hold": false
     },
     {
@@ -89,7 +102,14 @@
       "voice": "若い女性。詳細な口調は未確定。",
       "behavior": "ガイド上のカガクへの関心・故国復興という目的を暫定使用。",
       "unknown": "相手別呼称、時期、原作直接根拠の補強。",
-      "evidence": [],
+      "evidence": [
+        {
+          "file": "source-review/kaiouki.md",
+          "anchor": "録画1・画像34–35",
+          "level": "image-reviewed-summary",
+          "note": "一人称「私」、情報を自ら求める。相手別呼称と全巻時期は未確認。"
+        }
+      ],
       "hold": false
     },
     {
@@ -642,6 +662,29 @@
       "unknown": "一人称・呼称・話し方・関係・能力・原作時点の複数場面確認。",
       "evidence": [],
       "hold": true
+    },
+    {
+      "id": "nagi-ai",
+      "name": "ナギ（電子のナギ）",
+      "series": "本作独自",
+      "aliases": [
+        "ナギ"
+      ],
+      "ids": [
+        "U21"
+      ],
+      "voice": "本作の既出描写に基づく。電子のナギと少女のナギを別の存在として扱い、同一個体と断定しない。",
+      "behavior": "観測記録と欠損を区別し、推論・目的の更新を自ら行う。",
+      "unknown": "少女との個体関係、第三経路の送信者、各世界の時間接続の原理は未確定。",
+      "evidence": [
+        {
+          "file": "episode141.html",
+          "anchor": "観測されなかったことと、観測した結果何もなかったことは区別する",
+          "level": "original-story-continuity",
+          "note": "本作の固有設定。原作根拠ではない。"
+        }
+      ],
+      "hold": false
     }
   ]
 }
