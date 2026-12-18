@@ -6770,3 +6770,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-525-525 kind=scheduled slot=55 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":526,"classification":"non_body","kind":"scheduled","slot":"55","scheduled_jst":"2026-12-18T23:55:00+09:00"} -->
+## 2026-12-18 第55枠・scheduled 録画2・画像526
+累計526/1047、本文999、非本文46、保留0、残521、次000527.jpg。全録画累計1045/4707。
+- 526：超合本版第3巻の閲覧開始画面。書籍情報と青い閲覧ボタン、下部の推薦書籍欄を確認。印刷頁・漫画本文なし。人物・設定の追加分析なし。原画像直接確認。実開始：2026-12-18T23:58:40.886+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-526-526 kind=scheduled slot=55 count=1 -->
