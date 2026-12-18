@@ -6716,3 +6716,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-519-519 kind=scheduled slot=55 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":520,"classification":"non_body","kind":"scheduled","slot":"18","scheduled_jst":"2026-12-18T21:18:00+09:00"} -->
+## 2026-12-18 第18枠・scheduled 録画2・画像520
+累計520/1047、本文999、非本文40、保留0、残527、次000521.jpg。全録画累計1039/4707。
+- 520：黒い画面中央に読み込み中の回転表示、左下寄りにカーソル。漫画本文・印刷頁・人物・設定は確認できないため非本文と分類し、人物分析は追加しない。原画像直接確認。実開始：2026-12-18T21:19:59.153+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-520-520 kind=scheduled slot=18 count=1 -->
