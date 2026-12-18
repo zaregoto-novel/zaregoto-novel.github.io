@@ -6752,3 +6752,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-523-523 kind=scheduled slot=18 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":524,"classification":"non_body","kind":"scheduled","slot":"00","scheduled_jst":"2026-12-18T23:00:00+09:00"} -->
+## 2026-12-18 第00枠・scheduled 録画2・画像524
+累計524/1047、本文999、非本文44、保留0、残523、次000525.jpg。全録画累計1043/4707。
+- 524：暗色背景中央に読み込み表示、左側にカーソルを確認。漫画本文・印刷頁なし。人物・設定の追加分析なし。非本文と分類。原画像直接確認。実開始：2026-12-18T22:57:37.244+09:00。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-524-524 kind=scheduled slot=00 count=1 -->
