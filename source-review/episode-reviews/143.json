@@ -154,5 +154,14 @@
   ],
   "limitations": "海皇紀原作の全巻精読、各台詞の原作時点ごとの直接照合は未完。新規原画像取得なし、精読数加算なし。原作要約とガイドを用いて独自の航海場面を執筆。無名船員は原作人物と断定しない。OCR概読内容は確定事実とせず、W/WW解除なし。",
   "dispositions": [],
-  "excludedCandidates": []
+  "excludedCandidates": [],
+  "postPublicationReview": {
+    "date": "2026-12-18",
+    "userFeedback": "ファンのマイアに対する話し方が不自然。精読結果の反映に疑問。",
+    "finding": "行動・指揮力の原作根拠は反映済みだが、相手別口調の直接的根拠が不足。前回のvoiceチェックは一般的特徴のみで、ファン→マイアの口調一致を保証しない。",
+    "newEvidence": "source-review/fan-maia-voice.md",
+    "discrepancy": "K143-1",
+    "status": "correction_pending_user_approval",
+    "bodyChanged": false
+  }
 }
