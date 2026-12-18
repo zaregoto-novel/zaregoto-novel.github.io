@@ -1,0 +1,156 @@
+{
+  "episode": 147,
+  "blob": "48b5c7f25e372b2ed6b71faf99270aadbe919428",
+  "bodySha": "5b7c4f411994f750c02ca03be18d2f2509252da4",
+  "reviewedAt": "2026-12-18",
+  "reviewType": "prepublication",
+  "baseHead": "9a7134b3707e1302179afc15ad65991a16cb34de",
+  "cast": [
+    "beniko",
+    "horo",
+    "shiko",
+    "renmu",
+    "nagi-ai"
+  ],
+  "supportingCast": [],
+  "checks": {
+    "voice": "紅子：V597・925–926、台帳93–94・98–99、練無へ小鳥遊君、紫子へ香具山さん（共通ガイド39・44・53・56・69、時期差）。練無・紫子：V595・597・926および前半88–90、関西弁と日常の冗談、独自の問い。保呂草と紅子：V925–926・四季171（状況差に注意）およびV589–591、専門上の情報・適切な敬体と冗談。",
+    "motivation": "紅子が別の観測仮説を自作機器で試し、紫子の違和感、練無の質問、保呂草の独立した過去の調査情報を活かす。ナギが観測項目を拡張する。",
+    "ability": "物理模型による類似現象の検証、本作独自。測定可能性と実際の原因を区別。",
+    "timeline": "146話の記録が後日届いた後、24日観測の準備期。",
+    "continuity": "137–138話の古い通りと鞄返還、146話の石壁の目撃を比較するが同じ原因と断定しない。マイアは資料作成者の言及のみ。",
+    "pacing": "本文約3424字。144話の伏線を調査・観測・検証の連続として進める。 ",
+    "userDirections": "U01・U09–13・U16–17・U19–21・U23–31の該当項目、12/18の相手別ルールを照合。W/WW個別解除なし、四季・ナオ不登場。"
+  },
+  "sources": [
+    {
+      "file": "SITE-UPDATE-GUIDE.md",
+      "sha": "e3c4b55b1ab72d4f2ec6e7e953e321b675bdfb8f",
+      "anchors": [
+        "直近143・144話到達点",
+        "相手別根拠の必須化",
+        "品質接続 v1.1"
+      ]
+    },
+    {
+      "file": "USER-DIRECTIONS.md",
+      "sha": "92507ee7521c5417a39ce186e530b7a7177f1e7b",
+      "anchors": [
+        "U01・U09–13・U16–17・U19–21・U23–31",
+        "12/18 U09・U31再点検"
+      ]
+    },
+    {
+      "file": "source-review/character-registry.json",
+      "sha": "2c49e078044a3413a66f15c6d5729b98ce9841a4",
+      "anchors": [
+        "人物別設定・根拠レベル・hold"
+      ]
+    },
+    {
+      "file": "source-review/overview.md",
+      "sha": "9942d6407d90a6828b0141cada4079a2938d4413",
+      "anchors": [
+        "2026-12-02 段階3 第1回・第2回／段階4 場面別索引",
+        "S&M19・46、戯言1録画12–13・211–213、2録画23・25–26・185–186、V595・597・925–926・754–755",
+        "2026-12-17T22:44:54.314Z 画面159・331",
+        "2026-12-18T01:50:25.351Z・07:46:12.587Z"
+      ],
+      "note": "原画像照合済み索引の記録と暫定OCRの創作応用を区別。新規原画像取得なし。"
+    },
+    {
+      "file": "source-review/v-series-01-05.md",
+      "sha": "a2562dc324873281855fe9b1b9b1058199f9ef4c",
+      "anchors": [
+        "71–73・78–80・81–83・88–90・92–95・102–105"
+      ],
+      "note": "OCR確認済み要約。相手別口調はoverviewの直接画像索引も照合。"
+    },
+    {
+      "file": "source-review/v-series-06-10.md",
+      "sha": "7778684cf13a46fa3530a5a2885098183cd2c714",
+      "anchors": [
+        "568–570・581–583・586–587・589–591"
+      ],
+      "note": "具体的生活・対人関係の暫定OCR確認。"
+    },
+    {
+      "file": "episode137.html",
+      "sha": "52da4f57102efe0a93db3e02eb96216c7e10a73b",
+      "anchors": [
+        "紅子・保呂草の古い通りの調査"
+      ]
+    },
+    {
+      "file": "episode138.html",
+      "sha": "4845c373bb14fc6f132b852ceefe2efd64178cf6",
+      "anchors": [
+        "入口と位置の記録"
+      ]
+    },
+    {
+      "file": "episode145.html",
+      "sha": "98437167bd94aae0e2a4448dcf2e7482c53380bf",
+      "anchors": [
+        "透明板"
+      ]
+    },
+    {
+      "file": "episode146.html",
+      "sha": "cd1acd1ac4f8f977de0f0574c442b5d97a06cf14",
+      "anchors": [
+        "石壁と標識の観測"
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "character": "beniko",
+      "scene": "二枚の板",
+      "anchor": "これを調べればいいのね",
+      "basis": "V597・925–926、V前半93–94",
+      "result": "自作機器と別の観測仮説で独立した成果",
+      "status": "applied"
+    },
+    {
+      "character": "shiko",
+      "scene": "無言亭",
+      "anchor": "船が動いたら、こっちも動くでしょう？",
+      "basis": "V595・597、前半88–90",
+      "result": "生活者の違和感が測定誤認修正につながる",
+      "status": "applied"
+    },
+    {
+      "character": "renmu",
+      "scene": "無言亭",
+      "anchor": "じゃあ、船に乗ってる人は動いたのに、紙は動いてないんですね",
+      "basis": "V595・597・926・前半88",
+      "result": "自発的な観察と質問",
+      "status": "applied"
+    },
+    {
+      "character": "horo",
+      "scene": "夕刻",
+      "anchor": "位置を正確に測ってはいません",
+      "basis": "V925–926・589–591、既出137–138",
+      "result": "自分の調査範囲を区別し、紅子の補佐に固定しない",
+      "status": "applied"
+    },
+    {
+      "character": "nagi-ai",
+      "scene": "研究施設",
+      "anchor": "見える順序と、触れられる位置だった",
+      "basis": "145–146話、U21",
+      "result": "次の共同観測条件を選定",
+      "status": "applied"
+    }
+  ],
+  "limitations": "既存の原画像照合済みの分析・相手別索引および未校正OCR要約、既出本文を再点検。新規原画像の取得・精読進捗加算なし。全巻・全台詞の一致保証なし。原作の事件・原文の再現ではなく本作独自の筋。原作根拠が足りない相手別語調は未確定に留めた。",
+  "dispositions": [],
+  "excludedCandidates": [
+    {
+      "id": "maia",
+      "reason": "船上の絵の作成者としての言及のみ。本人の出演・新規台詞なし。"
+    }
+  ]
+}

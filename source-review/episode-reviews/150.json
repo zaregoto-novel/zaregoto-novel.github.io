@@ -1,0 +1,171 @@
+{
+  "episode": 150,
+  "blob": "c2fa95338acf38f16ce720d89af7b3206b3a1a30",
+  "bodySha": "378632fcc04cd347a1cd7b7f859be0c45c8eed9b",
+  "reviewedAt": "2026-12-18",
+  "reviewType": "prepublication",
+  "baseHead": "9a7134b3707e1302179afc15ad65991a16cb34de",
+  "cast": [
+    "saikawa",
+    "moe",
+    "ii",
+    "tomo",
+    "nagi-ai"
+  ],
+  "supportingCast": [
+    {
+      "name": "第三経路の匿名照会者",
+      "role": "本作の未同定通信相手。実在・既存作品の人物・AIとは断定しない。"
+    }
+  ],
+  "checks": {
+    "voice": "犀川↔萌絵：S&M19・46、12・19・46、台帳18–25・45–49（僕・西之園君／先生）。いーちゃん↔玖渚：戯言1録画12–13、2録画185–186（ぼく／いーちゃん）。ナギは本作既出AIで独自の通信形式。紅子、巫女子は言及のみ。",
+    "motivation": "犀川と萌絵の共同観測、いーちゃんの淡々とした日常からの協力、玖渚の興味と技術、ナギの自主的に選ぶ観測・対話。",
+    "ability": "独立した記録・通信・比較のみ。第三経路の観測者の正体や物理原理は確証なし。",
+    "timeline": "本作2004年12月24日、長期保留されていた観測当日。148–149話の日常幕間の後。",
+    "continuity": "130話の既出第三経路入口（W人物は現在出演保留）、138話の位置・記録の問題、141〜147話の観測項目、149話の赤い飴を引継ぎ。画像を送らない選択、ナギの目的欄を埋め自ら対話を開始。電子ナギと少女の同一性は未確定。",
+    "pacing": "本文約3528字。観測当日、段階的に人間とAI双方の選択を描く。 ",
+    "userDirections": "U01・U09–13・U16–17・U19–21・U23–31の該当項目、12/18の相手別ルールを照合。W/WW個別解除なし、四季・ナオ不登場。"
+  },
+  "sources": [
+    {
+      "file": "SITE-UPDATE-GUIDE.md",
+      "sha": "e3c4b55b1ab72d4f2ec6e7e953e321b675bdfb8f",
+      "anchors": [
+        "直近143・144話到達点",
+        "相手別根拠の必須化",
+        "品質接続 v1.1"
+      ]
+    },
+    {
+      "file": "USER-DIRECTIONS.md",
+      "sha": "92507ee7521c5417a39ce186e530b7a7177f1e7b",
+      "anchors": [
+        "U01・U09–13・U16–17・U19–21・U23–31",
+        "12/18 U09・U31再点検"
+      ]
+    },
+    {
+      "file": "source-review/character-registry.json",
+      "sha": "2c49e078044a3413a66f15c6d5729b98ce9841a4",
+      "anchors": [
+        "人物別設定・根拠レベル・hold"
+      ]
+    },
+    {
+      "file": "source-review/overview.md",
+      "sha": "9942d6407d90a6828b0141cada4079a2938d4413",
+      "anchors": [
+        "2026-12-02 段階3 第1回・第2回／段階4 場面別索引",
+        "S&M19・46、戯言1録画12–13・211–213、2録画23・25–26・185–186、V595・597・925–926・754–755",
+        "2026-12-17T22:44:54.314Z 画面159・331",
+        "2026-12-18T01:50:25.351Z・07:46:12.587Z"
+      ],
+      "note": "原画像照合済み索引の記録と暫定OCRの創作応用を区別。新規原画像取得なし。"
+    },
+    {
+      "file": "source-review/sm-series.md",
+      "sha": "b55a38d7db8411077fd8f059f712465078746d5e",
+      "anchors": [
+        "画面18–20・21–25・30–32・33–35・45–46・48–49"
+      ],
+      "note": "OCR確認済み要約、概要台帳の原画像確認済み呼称索引と併用。"
+    },
+    {
+      "file": "episode130.html",
+      "sha": "8d139e3108030c72a3433eec5af6575e8d4acdfb",
+      "anchors": [
+        "第三経路入口が未確定の状態（旧話維持）"
+      ]
+    },
+    {
+      "file": "episode141.html",
+      "sha": "e4c7a079002e6e5cc3c7741ecbc6af3302ae24d1",
+      "anchors": [
+        "観測されなかった／観測して何もなかった"
+      ]
+    },
+    {
+      "file": "episode143.html",
+      "sha": "ca362f49ba32e38f3b9312ae3dabb26bd28b0c44",
+      "anchors": [
+        "自己目的空欄"
+      ]
+    },
+    {
+      "file": "episode144.html",
+      "sha": "77f8ca50bf4ee169196d95af9f0511d8fc10c947",
+      "anchors": [
+        "用途と使用範囲"
+      ]
+    },
+    {
+      "file": "episode147.html",
+      "sha": "48b5c7f25e372b2ed6b71faf99270aadbe919428",
+      "anchors": [
+        "次の観測候補"
+      ]
+    },
+    {
+      "file": "episode149.html",
+      "sha": "7885a02580348df0c20de286eea69dfd8506739a",
+      "anchors": [
+        "赤い飴"
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "character": "saikawa",
+      "scene": "N大学",
+      "anchor": "西之園君。僕たちが最初に何をしようとしていたか、覚えてる？",
+      "basis": "S&M19・46、U01・U16",
+      "result": "呼称と、仮説と観測結果の分離",
+      "status": "applied"
+    },
+    {
+      "character": "moe",
+      "scene": "N大学",
+      "anchor": "これを描いた人が、ここを見ていたかどうかも、わからないんですね",
+      "basis": "S&M45–46・48–49",
+      "result": "自ら反証し未確認情報を断定しない",
+      "status": "applied"
+    },
+    {
+      "character": "ii",
+      "scene": "京都",
+      "anchor": "赤い飴の紙包み",
+      "basis": "既出149話、戯言1録画12–13、overview 159",
+      "result": "日常を継続し自己視点で研究への協力を語る",
+      "status": "applied"
+    },
+    {
+      "character": "tomo",
+      "scene": "京都",
+      "anchor": "何入れる？",
+      "basis": "戯言1録画12–13・2録画185–186",
+      "result": "親しい短い会話と技術面での独立した役割",
+      "status": "applied"
+    },
+    {
+      "character": "nagi-ai",
+      "scene": "研究施設　夜",
+      "anchor": "継続中の対話として保存した",
+      "basis": "141・143・144・147話、U21",
+      "result": "既存観測の結果処理から、自ら選ぶ対話の継続へ",
+      "status": "applied"
+    }
+  ],
+  "limitations": "既存の原画像照合済みの分析・相手別索引および未校正OCR要約、既出本文を再点検。新規原画像の取得・精読進捗加算なし。全巻・全台詞の一致保証なし。原作の事件・原文の再現ではなく本作独自の筋。原作根拠が足りない相手別語調は未確定に留めた。",
+  "dispositions": [],
+  "excludedCandidates": [
+    {
+      "id": "mikoko",
+      "reason": "前話で飴を買ったことへの回想のみ、新規登場なし。"
+    },
+    {
+      "id": "beniko",
+      "reason": "準備した計測器の試験記録の送信元として地の文に言及するのみ。本人の台詞・場面なし。"
+    }
+  ]
+}
