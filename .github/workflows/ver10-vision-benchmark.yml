@@ -1,0 +1,102 @@
+name: Ver10 external vision synthetic benchmark
+on:
+  push:
+    branches: [ver10-vision-benchmark-20261219]
+    paths: [.github/workflows/ver10-vision-benchmark.yml]
+permissions:
+  contents: read
+jobs:
+  synthetic-vision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download pinned public CPU runtime and model
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          mkdir -p "$RUNNER_TEMP/ver10"
+          cd "$RUNNER_TEMP/ver10"
+          curl -fsSL --retry 2 --max-time 150 https://github.com/ggml-org/llama.cpp/releases/download/b13433/llama-b13433-bin-ubuntu-x64.tar.gz -o runtime.tar.gz
+          tar -xzf runtime.tar.gz
+          base=https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503
+          curl -fsSL --retry 2 --max-time 240 "$base/Qwen3VL-2B-Instruct-Q4_K_M.gguf" -o model.gguf &
+          p1=$!
+          curl -fsSL --retry 2 --max-time 240 "$base/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf" -o vision.gguf &
+          p2=$!
+          wait "$p1"
+          wait "$p2"
+          sha256sum model.gguf vision.gguf
+          echo "Download/setup seconds: $(($(date +%s)-start))"
+          nproc
+          free -h
+      - name: Generate original Japanese test images and score actual inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ver10"
+          start=$(date +%s)
+          if ! fc-list :lang=ja | grep -qi noto; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y fonts-noto-cjk
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          server=$(find "$PWD" -name llama-server -type f -print -quit)
+          test -n "$server"
+          export LD_LIBRARY_PATH="$(dirname "$server"):${LD_LIBRARY_PATH:-}"
+          "$server" -m model.gguf --mmproj vision.gguf -ngl 0 -t 4 -c 4096 --host 127.0.0.1 --port 8080 >server.log 2>&1 &
+          serverpid=$!
+          trap 'kill "$serverpid" 2>/dev/null || true; tail -40 server.log' EXIT
+          for n in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then break; fi
+            kill -0 "$serverpid"
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/health
+          echo "Model startup and image dependencies seconds: $(($(date +%s)-start))"
+          python3 - <<'PY'
+          import base64, json, re, subprocess, time, urllib.request
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          fontpath = subprocess.check_output(['fc-match','-f','%{file}','Noto Sans CJK JP'],text=True).strip()
+          font = ImageFont.truetype(fontpath, 38)
+          small = ImageFont.truetype(fontpath, 28)
+          cases = [
+              ('アキ','北の港','北の港へ行こう。','ミナ','今は危険です。'),
+              ('レン','白い塔','白い塔へ向かう。','ユイ','明日なら安全です。'),
+          ]
+          total = 0
+          times = []
+          for i,(a,dest,first,b,reply) in enumerate(cases):
+              im=Image.new('RGB',(960,500),'white')
+              dr=ImageDraw.Draw(im)
+              for y,name,words,color in [(65,a,first,'#3976ad'),(260,b,reply,'#bb6e33')]:
+                  dr.ellipse((30,y,166,y+136),fill=color,outline='black',width=2)
+                  dr.text((42,y+43), name, fill='white', font=small)
+                  dr.rounded_rectangle((200,y,922,y+140),radius=25,fill='#f7f7f7',outline='black',width=3)
+                  dr.polygon([(200,y+62),(169,y+77),(200,y+94)],fill='black')
+                  dr.text((230,y+45),words,fill='black',font=font)
+              p=Path(f'case-{i}.png')
+              im.save(p)
+              data=base64.b64encode(p.read_bytes()).decode()
+              prompt='画像の会話を読み、上の話者名 speaker、目的地 destination、下の話者名 reply_speaker、下の発言 reply を日本語で答えてください。JSONオブジェクトだけを返してください。推測で補わないでください。'
+              body={'messages':[{'role':'user','content':[{'type':'text','text':prompt},{'type':'image_url','image_url':{'url':'data:image/png;base64,'+data}}]}],'temperature':0,'max_tokens':180,'stream':False}
+              t=time.monotonic()
+              req=urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=150) as f:
+                  response=json.load(f)
+              elapsed=round(time.monotonic()-t,2)
+              times.append(elapsed)
+              raw=response['choices'][0]['message']['content']
+              try:
+                  actual=json.loads(re.search(r'\{[\s\S]*\}',raw).group())
+              except Exception:
+                  actual={}
+              expected={'speaker':a,'destination':dest,'reply_speaker':b,'reply':reply}
+              score=sum(str(actual.get(k,'')).strip().rstrip('。')==v.rstrip('。') for k,v in expected.items()) if isinstance(actual,dict) else 0
+              total+=score
+              print(json.dumps({'case':i+1,'seconds':elapsed,'expected':expected,'answer':raw,'score':score,'maximum':4},ensure_ascii=False),flush=True)
+          print(json.dumps({'score':total,'maximum':8,'seconds_per_image':times,'production_qualified':False},ensure_ascii=False),flush=True)
+          if total != 8:
+              raise SystemExit('Synthetic quality gate failed: retain ChatGPT review; do not promote.')
+          PY
