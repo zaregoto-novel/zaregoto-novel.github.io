@@ -1,0 +1,138 @@
+name: Ver10 external vision complex synthetic challenge
+on:
+  push:
+    branches: [ver10-vision-benchmark-20261219]
+    paths: [.github/workflows/ver10-vision-challenge.yml]
+permissions:
+  contents: read
+jobs:
+  synthetic-vision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download pinned public CPU runtime and model
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          mkdir -p "$RUNNER_TEMP/ver10"
+          cd "$RUNNER_TEMP/ver10"
+          curl -fsSL --retry 2 --max-time 150 https://github.com/ggml-org/llama.cpp/releases/download/b13433/llama-b13433-bin-ubuntu-x64.tar.gz -o runtime.tar.gz
+          tar -xzf runtime.tar.gz
+          base=https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503
+          curl -fsSL --retry 2 --max-time 240 "$base/Qwen3VL-2B-Instruct-Q4_K_M.gguf" -o model.gguf &
+          p1=$!
+          curl -fsSL --retry 2 --max-time 240 "$base/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf" -o vision.gguf &
+          p2=$!
+          wait "$p1"
+          wait "$p2"
+          sha256sum model.gguf vision.gguf
+          echo "Download/setup seconds: $(($(date +%s)-start))"
+          nproc
+          free -h
+      - name: Generate four complex synthetic Japanese images and score actual inference
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ver10"
+          start=$(date +%s)
+          if ! fc-list :lang=ja | grep -qi noto; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y fonts-noto-cjk
+          fi
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          server=$(find "$PWD" -name llama-server -type f -print -quit)
+          test -n "$server"
+          export LD_LIBRARY_PATH="$(dirname "$server"):${LD_LIBRARY_PATH:-}"
+          "$server" -m model.gguf --mmproj vision.gguf -ngl 0 -t 4 -c 4096 --host 127.0.0.1 --port 8080 >server.log 2>&1 &
+          serverpid=$!
+          trap 'kill "$serverpid" 2>/dev/null || true; tail -40 server.log' EXIT
+          for n in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null 2>&1; then break; fi
+            kill -0 "$serverpid"
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/health
+          echo "Model startup and image dependencies seconds: $(($(date +%s)-start))"
+          python3 - <<'PY'
+          import base64, json, re, subprocess, time, urllib.request, unicodedata
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          fontpath=subprocess.check_output(['fc-match','-f','%{file}','Noto Sans CJK JP'],text=True).strip()
+          def font(n): return ImageFont.truetype(fontpath,n)
+          def canvas():
+              im=Image.new('RGB',(1040,720),'white')
+              return im,ImageDraw.Draw(im)
+          def person(d,x,y,name,color,shape='circle'):
+              if shape=='circle': d.ellipse((x-63,y-63,x+63,y+63),fill=color,outline='black',width=3)
+              else: d.rectangle((x-63,y-63,x+63,y+63),fill=color,outline='black',width=3)
+              d.text((x,y),name,font=font(29),fill='white',anchor='mm')
+          def bubble(d,rect,txt,tail,vertical=False,size=32):
+              x1,y1,x2,y2=rect
+              d.rounded_rectangle(rect,radius=22,fill='#f7f7f7',outline='black',width=3)
+              mx=(x1+x2)//2
+              d.polygon([(mx-14,y2-2),(mx+14,y2-2),tail],fill='#f7f7f7',outline='black')
+              if vertical:
+                  chars=list(txt)
+                  for j,c in enumerate(chars):
+                      d.text((mx,y1+14+j*(size+2)),c,font=font(size),fill='black',anchor='mt')
+              else:
+                  d.multiline_text((mx,(y1+y2)//2),txt,font=font(size),fill='black',anchor='mm',align='center',spacing=5)
+          cases=[]
+          # 1: two vertical bubbles, right-to-left reading order.
+          im,d=canvas()
+          person(d,805,610,'アオ','#276d9e'); person(d,225,610,'ユキ','#a15d39','square')
+          bubble(d,(710,45,900,490),'東の橋へ行く',(805,537),True,43)
+          bubble(d,(130,45,320,490),'昼まで待とう',(225,537),True,43)
+          d.text((520,25),'縦書きの会話',font=font(25),fill='black',anchor='mt')
+          cases.append((im,'右の人物名 speaker、行き先 place、左の人物名 reply_speaker、左の発言 reply を答えよ。',{'speaker':'アオ','place':'東の橋','reply_speaker':'ユキ','reply':'昼まで待とう'}))
+          # 2: three speakers, bubbles not in dialogue order; unrelated distractor.
+          im,d=canvas()
+          person(d,180,610,'セナ','#377e6a','square');person(d,520,610,'トワ','#315b9c');person(d,860,610,'キリ','#a4583e','square')
+          bubble(d,(35,130,315,400),'倉庫ではない。',(180,537),False,30)
+          bubble(d,(375,45,665,355),'西の門へ行こう。',(520,537),False,30)
+          bubble(d,(725,180,1005,430),'夜は閉まるよ。',(860,537),False,29)
+          cases.append((im,'行き先を提案した人物名 speaker、行き先 place、閉門の注意をした人物名 reply_speaker、その時間帯 time を答えよ。',{'speaker':'トワ','place':'西の門','reply_speaker':'キリ','time':'夜'}))
+          # 3: small print, correction and negation, relevant sign separated from speech.
+          im,d=canvas()
+          d.rectangle((35,25,1005,155),outline='black',width=3,fill='#eef2e9')
+          d.text((55,42),'案内板',font=font(25),fill='black')
+          d.text((55,90),'青の路地 → 工房      白の路地 → 市場',font=font(23),fill='black')
+          person(d,200,610,'ルカ','#315b9c');person(d,825,610,'メイ','#ad6a45','square')
+          bubble(d,(55,205,415,460),'市場ではなく工房へ。',(200,537),False,27)
+          bubble(d,(620,205,990,460),'なら青の路地だね。',(825,537),False,27)
+          cases.append((im,'市場を否定した話者 speaker、正しい目的地 place、案内板による道 route、返答者 reply_speaker を答えよ。',{'speaker':'ルカ','place':'工房','route':'青の路地','reply_speaker':'メイ'}))
+          # 4: two panels, identity carried by shape and colour, reversed positions.
+          im,d=canvas()
+          d.rectangle((10,10,1030,350),outline='black',width=4)
+          d.rectangle((10,365,1030,710),outline='black',width=4)
+          person(d,165,245,'ナギ','#3b7299');person(d,870,245,'ヒナ','#a55c38','square')
+          d.text((520,55),'上のコマ',font=font(25),fill='black',anchor='mt')
+          d.text((520,120),'青い丸と茶色の四角',font=font(28),fill='black',anchor='mt')
+          d.ellipse((810,565,936,691),fill='#3b7299',outline='black',width=3)
+          d.rectangle((100,565,226,691),fill='#a55c38',outline='black',width=3)
+          bubble(d,(690,385,1010,510),'鍵は机の上。',(873,555),False,30)
+          bubble(d,(30,385,350,510),'先に扉を確認する。',(163,555),False,28)
+          cases.append((im,'下のコマの人物は上のコマと同一。鍵の場所を言った人物名 speaker、鍵の場所 place、扉を確認する人物名 reply_speaker、先に確認する物 object を答えよ。',{'speaker':'ナギ','place':'机の上','reply_speaker':'ヒナ','object':'扉'}))
+          def norm(v):
+              return re.sub(r'[\s。．、，！!？?「」『』]','',unicodedata.normalize('NFKC',str(v)))
+          total=0
+          maximum=sum(len(e) for _,_,e in cases)
+          times=[]
+          for i,(im,prompt,expected) in enumerate(cases):
+              p=Path(f'complex-{i}.png'); im.save(p)
+              data=base64.b64encode(p.read_bytes()).decode()
+              body={'messages':[{'role':'user','content':[{'type':'text','text':prompt+' JSONオブジェクトだけを日本語で返す。キーは質問内に指定した英語。画像で確認不能な場合は不明とする。'},{'type':'image_url','image_url':{'url':'data:image/png;base64,'+data}}]}],'temperature':0,'max_tokens':180,'stream':False}
+              t=time.monotonic()
+              req=urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=150) as f: response=json.load(f)
+              elapsed=round(time.monotonic()-t,2);times.append(elapsed)
+              raw=response['choices'][0]['message']['content']
+              try: actual=json.loads(re.search(r'\{[\s\S]*\}',raw).group())
+              except Exception: actual={}
+              checks={k:norm(actual.get(k,''))==norm(v) for k,v in expected.items()} if isinstance(actual,dict) else {k:False for k in expected}
+              score=sum(checks.values());total+=score
+              print(json.dumps({'case':i+1,'seconds':elapsed,'expected':expected,'answer':raw,'checks':checks,'score':score,'maximum':len(expected)},ensure_ascii=False),flush=True)
+          print(json.dumps({'score':total,'maximum':maximum,'seconds_per_image':times,'production_qualified':False,'source_images_used':0},ensure_ascii=False),flush=True)
+          if total!=maximum: raise SystemExit('Complex synthetic quality gate failed: do not promote.')
+          PY
