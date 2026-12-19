@@ -1,0 +1,73 @@
+{
+  "version": "10.2",
+  "kind": "complex-synthetic-only",
+  "run_id": 50458083154,
+  "job_id": 155691096285,
+  "workflow_commit": "5689aea0d02c994e5e0cd050bfa533e41b3d347e",
+  "conclusion": "failure",
+  "score": 9,
+  "maximum": 16,
+  "seconds_per_image": [
+    27.12,
+    27.14,
+    28.66,
+    27.83
+  ],
+  "production_qualified": false,
+  "source_images_used": 0,
+  "setup_seconds": 6,
+  "startup_seconds": 15,
+  "mean_seconds": 27.6875,
+  "cases": [
+    {
+      "case": 1,
+      "seconds": 27.12,
+      "score": 3,
+      "maximum": 4,
+      "checks": {
+        "speaker": true,
+        "place": false,
+        "reply_speaker": true,
+        "reply": true
+      }
+    },
+    {
+      "case": 2,
+      "seconds": 27.14,
+      "score": 2,
+      "maximum": 4,
+      "checks": {
+        "speaker": false,
+        "place": false,
+        "reply_speaker": true,
+        "time": true
+      }
+    },
+    {
+      "case": 3,
+      "seconds": 28.66,
+      "score": 0,
+      "maximum": 4,
+      "checks": {
+        "speaker": false,
+        "place": false,
+        "route": false,
+        "reply_speaker": false
+      }
+    },
+    {
+      "case": 4,
+      "seconds": 27.83,
+      "score": 4,
+      "maximum": 4,
+      "checks": {
+        "speaker": true,
+        "place": true,
+        "reply_speaker": true,
+        "object": true
+      }
+    }
+  ],
+  "diagnosis": "Strict 9/16. One destination includes extra verb (semantic pass possible); speaker and place confusion in multi-speaker panel, negation/signboard errors in case 3. No production promotion.",
+  "next": "Compare a larger multilingual open visual model using the same synthetic test; do not use any private or original source images on public runner."
+}
