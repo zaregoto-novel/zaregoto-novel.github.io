@@ -1,0 +1,73 @@
+{
+  "version": "10.3",
+  "kind": "complex-synthetic-only",
+  "run_id": 50458419531,
+  "job_id": 155692149735,
+  "workflow_commit": "7100ae89f3e89a610ffebba722093db6fdc15526",
+  "conclusion": "failure",
+  "score": 13,
+  "maximum": 16,
+  "seconds_per_image": [
+    31.6,
+    30.79,
+    31.47,
+    31.37
+  ],
+  "production_qualified": false,
+  "source_images_used": 0,
+  "setup_seconds": 7,
+  "startup_seconds": 23,
+  "mean_seconds": 31.3075,
+  "cases": [
+    {
+      "case": 1,
+      "seconds": 31.6,
+      "score": 3,
+      "maximum": 4,
+      "checks": {
+        "speaker": true,
+        "place": false,
+        "reply_speaker": true,
+        "reply": true
+      }
+    },
+    {
+      "case": 2,
+      "seconds": 30.79,
+      "score": 2,
+      "maximum": 4,
+      "checks": {
+        "speaker": false,
+        "place": true,
+        "reply_speaker": true,
+        "time": false
+      }
+    },
+    {
+      "case": 3,
+      "seconds": 31.47,
+      "score": 4,
+      "maximum": 4,
+      "checks": {
+        "speaker": true,
+        "place": true,
+        "route": true,
+        "reply_speaker": true
+      }
+    },
+    {
+      "case": 4,
+      "seconds": 31.37,
+      "score": 4,
+      "maximum": 4,
+      "checks": {
+        "speaker": true,
+        "place": true,
+        "reply_speaker": true,
+        "object": true
+      }
+    }
+  ],
+  "comparison": "2B 9/16, 27.6875 seconds; 4B 13/16, 31.3075 seconds. Strict score still failed; no production promotion.",
+  "next": "Stop the serial external vision model comparisons; prioritize direct OCR overview and targeted ChatGPT image review."
+}
