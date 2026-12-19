@@ -1,0 +1,21 @@
+{
+  "version": "10.1",
+  "kind": "synthetic-only",
+  "run_id": 50442263973,
+  "job_id": 155641113026,
+  "workflow_commit": "9faed8c5de96e4361036d04df0665033049c1021",
+  "completed_jst": "2026-12-19T13:17:01+09:00",
+  "run_conclusion": "success",
+  "model": "Qwen3-VL-2B-Instruct GGUF Q4_K_M / mmproj Q8_0",
+  "setup_seconds": 5,
+  "startup_seconds": 14,
+  "image_seconds": [
+    17.27,
+    16.81
+  ],
+  "score": 8,
+  "maximum": 8,
+  "production_qualified": false,
+  "source_images_used": 0,
+  "next_stage": "one bounded complex synthetic-image challenge; then human/ChatGPT quality validation with authorized private data and no public disclosure; never automatically promote"
+}
