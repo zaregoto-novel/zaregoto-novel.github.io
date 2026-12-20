@@ -7639,3 +7639,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-625-625 kind=scheduled slot=18 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":626,"classification":"body","kind":"scheduled","slot":"55","scheduled_jst":"2026-12-20T13:55:00+09:00"} -->
+## 2026-12-20 第55枠・scheduled 録画2・画像626
+累計626/1047、本文1092、非本文53、保留0、残421、次000627.jpg。全録画累計1145/4707。
+- 626：印刷頁190・191。ファンは危機下でも仲間を安心させ、相手の救援能力を信頼する。自ら全てを解決する英雄としてではなく、仲間に任せる余裕を持つ指揮者として描くと人物像に合う。原画像直接確認。実開始：未計測（予定枠前の実行文脈）。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-626-626 kind=scheduled slot=55 count=1 -->
