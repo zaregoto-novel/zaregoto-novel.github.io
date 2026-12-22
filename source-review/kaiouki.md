@@ -7774,3 +7774,12 @@ Library直接表示5/5、警告なし、保存前SHA再取得済み。原文・�
 原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
 
 <!-- review-v68-batch id=scheduled-r2-640-640 kind=scheduled slot=00 count=1 -->
+
+
+<!-- review-v6 {"recording":2,"image":641,"classification":"non_body","kind":"scheduled","slot":"18","scheduled_jst":"2026-12-22T10:18:00+09:00"} -->
+## 2026-12-22 第18枠・scheduled 録画2・画像641
+累計641/1047、本文1106、非本文54、保留0、残406、次000642.jpg。全録画累計1160/4707。
+- 641：第12巻の表紙と題字ページ。印刷頁番号なし。表紙の人物は余裕ある笑顔と剣を携えた姿で描かれるが、表紙演出のみから人物の性格や口調を新規確定しない。巻の境界を確認。原画像直接確認。実開始：2026-12-22 10:21頃JST（秒単位未計測）。
+原文・画像転載なし。公開話変更なし。W/WW出演保留U26維持。
+
+<!-- review-v68-batch id=scheduled-r2-641-641 kind=scheduled slot=18 count=1 -->
