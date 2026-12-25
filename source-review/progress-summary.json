@@ -149,17 +149,17 @@
       "title": "海皇紀",
       "ledger": "source-review/kaiouki.md",
       "total_candidates": null,
-      "reviewed": 521,
-      "clear_body": 497,
-      "non_body": 24,
+      "reviewed": 1173,
+      "clear_body": 1118,
+      "non_body": 55,
       "pending": 0,
-      "image_verified": 521,
+      "image_verified": 1173,
       "remaining_review": null,
-      "next": "超合本版2・000003.jpg",
+      "next": "録画2・000655.jpg",
       "focus_status": "active",
-      "last_delta_reviewed": 1,
-      "last_run_kind": "deterministic_reconciliation",
-      "last_verified_commit": "692398ac6fdbd4e01dc961f7fce95868d19244ad",
+      "last_delta_reviewed": null,
+      "last_run_kind": "manual_summary_reconciliation",
+      "last_verified_commit": "c306cb55df3690fe2a91b870621fb07c96765a00",
       "eta_hours": null,
       "volumes": [
         {
@@ -185,9 +185,9 @@
         {
           "volume": 2,
           "total": 1047,
-          "reviewed": 2,
-          "remaining": 1045,
-          "image_verified": 2,
+          "reviewed": 654,
+          "remaining": 393,
+          "image_verified": 654,
           "count_basis": "ページトークン全件取得・連番欠番なし・番号重複なし。原作全頁収録とは別",
           "inventory_verified": true,
           "recording_label": 2,
@@ -243,12 +243,12 @@
           "coverage_status": "user_confirmed_source_set; internal_pages_not_fully_verified"
         }
       ],
-      "status_note": "第3枠v4手動復旧検証、定刻実績に含めない。",
+      "status_note": "2026-12-25：main精読台帳と保存commitを照合。集計差652件を修正（単一実行成果ではない）。Dot試験23画像は独立概読のため精読加算なし。全原作の頁網羅は未検証。",
       "last_delta_pp": null,
-      "last_delta_clear_body": 1,
+      "last_delta_clear_body": null,
       "known_reported_candidates": 4707,
-      "known_reported_remaining": 4186,
-      "last_verified_ledger_sha": "09ef07836af135ec1f64b377a77c36d2f0ec2a97",
+      "known_reported_remaining": 3534,
+      "last_verified_ledger_sha": "5c882f363544312b6f9d5f016f9f17a473d522e8",
       "source_coverage": {
         "user_confirmed_all_materials_provided": true,
         "recording_count": 5,
@@ -262,7 +262,8 @@
           9
         ],
         "all_pages_verified": false
-      }
+      },
+      "reviewed_as_of_jst": "2026-12-25"
     }
   ],
   "other_sources": "全作品の対象総数、追加原作・他の伝説シリーズの既存進捗は未確定。集計対象の追加・重複排除が必要",
@@ -1208,7 +1209,7 @@
       }
     ],
     "rules": [
-      "3精読枠（00・18・33分）が同一のactive_keyに集中し最新台帳の続きから順次実読・保存する。",
+      "2026-12-25 Dot移行第1段階：海皇紀の精読は14:00の00枠を安全網として維持。高速概読12:48のみ。18／55枠は一時停止。Dot概読は精読と独立し、人物・関係・世界観・全体像を優先。",
       "非集中作品は意図的な待機であり障害・停滞判定の対象外。",
       "全候補画面を順次確認後、重複・欠損・混在・巻境界・原画像照合・人物設定統合を点検し、未解決事項を明記。完全精読とOCR確認完了を区別。",
       "巻の境界は実データで確認し、シリーズ内も一冊ずつ進める。確認済みの巻は再読せず未確認の巻から継続。",
@@ -1312,7 +1313,7 @@
         "slot_target_basis": "2026-12-02 15時台 第2枠連続未達により1枚復旧へ。00/33枠維持。"
       }
     },
-    "precise_slots": 3,
+    "precise_slots": 1,
     "overview_slots": 1
   },
   "overview_status": {
@@ -1344,16 +1345,16 @@
     "note": "main HTML verification only; not proof of automatic publication"
   },
   "eta_actual": {
-    "as_of_jst": "2026-12-07",
+    "as_of_jst": "2026-12-25",
     "rate_per_hour": null,
     "rate_per_day": null,
-    "kaiouki_known_remaining": 4186,
+    "kaiouki_known_remaining": 3534,
     "kaiouki_known_days": null,
     "kaiouki_known_eta_jst": null,
     "all_known_days": null,
     "all_known_eta_jst": null,
     "all_works_eta_jst": null,
-    "limitations": "v6: independent scheduled run evidence not yet sufficient; previous ETA invalidated"
+    "limitations": "Dot移行で頻度変更、現行運用の実測速度未確定。旧頻度・手動集計差を速度に含めない。"
   },
   "ww_inventory": {
     "confirmed_recordings": [
@@ -1448,5 +1449,38 @@
         "independent_scheduler_verification_required": true
       }
     ]
+  },
+  "dot_migration": {
+    "date_jst": "2026-12-25",
+    "stage": "phase_1",
+    "auto_trial_verified": true,
+    "trial_images": 23,
+    "trial_body": 14,
+    "trial_non_body": 9,
+    "precise_addition_from_dot": 0,
+    "trial_commit": "fda8d2c3cbd59f396e649622e0a06e1b13c35f44",
+    "creative_reference_commit": "3944640a00dc346871a6bbf0ce3973ce6224347d",
+    "scheduled_chatgpt_runs_per_day": 4,
+    "scheduled_chatgpt_runs_before": 11,
+    "active_tasks": {
+      "precise": "14:00",
+      "overview": "12:48",
+      "diary_supervisor": [
+        "18:00",
+        "22:00"
+      ]
+    },
+    "dot_repeat_schedule_verified": false,
+    "usage_consumption_measured": false,
+    "notes": "集計修正対象は海皇紀のみ。他作品・過去履歴・既存監査の日時は旧状態を維持。創作反映の既存精読差分は未同期。"
+  },
+  "kaiouki_reconciliation": {
+    "date_jst": "2026-12-25",
+    "prior_summary": 521,
+    "verified_ledger_reviewed": 1173,
+    "corrected_difference": 652,
+    "ledger_sha": "5c882f363544312b6f9d5f016f9f17a473d522e8",
+    "ledger_commit": "c306cb55df3690fe2a91b870621fb07c96765a00",
+    "scope": "海皇紀のみ。他作品や旧監査を今回更新したとみなさない。Dot概読加算なし。"
   }
 }
